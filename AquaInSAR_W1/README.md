@@ -66,7 +66,7 @@ The repository CI workflow `.github/workflows/validate.yml` runs the same contra
 
 ## Validation behaviour at a glance
 
-`VR-001` required columns · `VR-002` unexpected columns / empty file (warning) · `VR-003` empty non-nullable field · `VR-004` type/non-finite/range · `VR-005` coordinate range · `VR-006` categorical values · `VR-007` string pattern · `VR-008` unique constraints · `VR-009` value/unit pairing · `VR-010` provenance completeness · `VR-011` contract internal consistency · `VR-012` value/quality flag consistency · `VR-013` no-value reason · `VR-014` row dataset id match · `VR-015` rainfall period order · `VR-016` per-field missing-reason map.
+`VR-001` required columns · `VR-002` unexpected columns / empty file (warning) · `VR-003` empty non-nullable field · `VR-004` type/non-finite/range · `VR-005` coordinate range · `VR-006` categorical values · `VR-007` string pattern · `VR-008` unique constraints · `VR-009` value/unit pairing · `VR-010` provenance completeness · `VR-011` contract internal consistency · `VR-012` value/quality flag consistency · `VR-013` no-value reason · `VR-014` row dataset id match · `VR-015` rainfall period order · `VR-016` reason reporting (shared reason or exact reason map).
 
 Passing validation means "structurally consistent with the provisional contract", not "scientifically valid" and not "comparable to another dataset".
 

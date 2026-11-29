@@ -509,6 +509,15 @@ def validate_dataset_csv(
                 except ValueError:
                     pass  # parse failures are already reported as VR-004
 
+            empty_optional = [
+                definition["name"]
+                for definition in field_defs
+                if definition["name"] in header
+                and not definition["required"]
+                and definition["name"] not in {"missing_reason", "missing_reason_map"}
+                and not present.get(definition["name"])
+            ]
+            single_reason = present.get("missing_reason", "")
             reason_map_raw = present.get("missing_reason_map", "")
             reason_map: dict[str, str] = {}
             if reason_map_raw:
@@ -525,18 +534,17 @@ def validate_dataset_csv(
                         Issue("ERROR", "VR-016", dataset_id, row_number, "missing_reason_map",
                               f"invalid missing_reason_map: {exc}")
                     )
-            empty_optional = [
-                definition["name"]
-                for definition in field_defs
-                if definition["name"] in header
-                and not definition["required"]
-                and definition["name"] not in {"missing_reason", "missing_reason_map"}
-                and not present.get(definition["name"])
-            ]
-            if len(empty_optional) > 1 and not reason_map:
+                    reason_map = {}
+            if reason_map and set(reason_map) != set(empty_optional):
                 report.issues.append(
                     Issue("ERROR", "VR-016", dataset_id, row_number, "missing_reason_map",
-                          "multiple empty optional fields require per-field missing_reason_map: "
+                          "missing_reason_map keys must exactly match empty optional fields; "
+                          "mismatch: " + ", ".join(sorted(set(reason_map) ^ set(empty_optional))))
+                )
+            if not single_reason and not reason_map and empty_optional:
+                report.issues.append(
+                    Issue("ERROR", "VR-016", dataset_id, row_number, "missing_reason",
+                          "empty optional fields require missing_reason or missing_reason_map: "
                           + ", ".join(empty_optional))
                 )
 

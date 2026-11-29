@@ -349,6 +349,12 @@ class ValueQualityAndProvenanceTests(unittest.TestCase):
         report = self.report(HEADER, row)
         self.assertEqual("PASS", report.status)
 
+    def test_dataset_id_leading_zero_semver_fails_vr007(self):
+        row = list(VALID_ROW)
+        row[13] = "AQS-GW-CGWB-WELL-v01.2.3"
+        report = self.report(HEADER, row)
+        self.assertIn("VR-007", self.rules(report))
+
     def test_multiple_empty_optional_fields_require_map(self):
         header = HEADER + ["datum", "screen_depth_m", "aquifer", "missing_reason_map"]
         row = list(VALID_ROW) + ["", "", "", ""]
@@ -367,6 +373,44 @@ class ValueQualityAndProvenanceTests(unittest.TestCase):
     def test_invalid_reason_map_json_fails_vr016(self):
         header = HEADER + ["datum", "missing_reason_map"]
         row = list(VALID_ROW) + ["", "{not json"]
+        report = self.report(header, row)
+        self.assertIn("VR-016", self.rules(report))
+
+    def test_one_empty_optional_without_reason_fails_vr016(self):
+        header = HEADER + ["datum"]
+        row = list(VALID_ROW) + [""]
+        report = self.report(header, row)
+        self.assertIn("VR-016", self.rules(report))
+
+    def test_one_empty_optional_with_reason_passes(self):
+        header = HEADER + ["datum", "missing_reason"]
+        row = list(VALID_ROW) + ["", "UNAVAILABLE"]
+        report = self.report(header, row)
+        self.assertEqual("PASS", report.status)
+
+    def test_two_empty_optional_shared_single_reason_passes(self):
+        header = HEADER + ["datum", "aquifer", "missing_reason"]
+        row = list(VALID_ROW) + ["", "", "UNAVAILABLE"]
+        report = self.report(header, row)
+        self.assertEqual("PASS", report.status)
+
+    def test_two_empty_optional_partial_map_fails_vr016(self):
+        header = HEADER + ["datum", "aquifer", "missing_reason_map"]
+        row = list(VALID_ROW) + ["", "", json.dumps({"datum": "UNAVAILABLE"})]
+        report = self.report(header, row)
+        self.assertIn("VR-016", self.rules(report))
+
+    def test_two_empty_optional_full_map_passes(self):
+        header = HEADER + ["datum", "aquifer", "missing_reason_map"]
+        reason_map = json.dumps({"datum": "UNAVAILABLE", "aquifer": "UNKNOWN"})
+        row = list(VALID_ROW) + ["", "", reason_map]
+        report = self.report(header, row)
+        self.assertEqual("PASS", report.status)
+
+    def test_map_key_for_non_empty_field_fails_vr016(self):
+        header = HEADER + ["datum", "aquifer", "missing_reason_map"]
+        reason_map = json.dumps({"datum": "UNAVAILABLE", "aquifer": "UNKNOWN"})
+        row = list(VALID_ROW) + ["", "ALLUVIUM", reason_map]
         report = self.report(header, row)
         self.assertIn("VR-016", self.rules(report))
 

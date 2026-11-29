@@ -227,8 +227,8 @@ and CSV validator, JSON reports, CLI), package __init__.py, two unittest modules
 package README.md. No scientific processing, conversion, matching or statistics implemented.
 
 10. TESTING AND VALIDATION
-Executed in Entries 5, 6 and 8. Latest results (Entry 8, 2026-11-27): check-contract PASS
-(0 issues); unittest 47/47 OK; pytest 47 passed + 90 subtests; json.tool exit 0; CLI
+Executed in Entries 5, 6, 8 and 9. Latest results (Entry 9, 2026-11-29): check-contract
+PASS (0 issues); unittest 54/54 OK; pytest 54 passed + 90 subtests; json.tool exit 0; CLI
 valid-CSV PASS and invalid-CSV FAIL with six expected rule violations. Defect cycles found
 and fixed: missing dataset_id fields, over-literal prose assertions, VR-001 on optional
 columns, dataset_id version suffix, stale loop variable in VR-016, counting absent columns.
@@ -349,3 +349,30 @@ Entry 8 — Date: 2026-11-27
     the branch via PR #5.
   Remaining work: Commit and push this review-fix set to the PR branch; AC adoption of
     AI-assisted log entries and SJ review remain pending.
+
+Entry 9 — Date: 2026-11-29
+  Activity: Follow-up PR review — VR-016 reason-reporting semantics and SemVer suffix.
+  Objective: Remove the three residual VR-016 false negatives/false positives and tighten
+    the optional dataset id version suffix.
+  Work performed: Rewrote VR-016 in contract_tools.py so empty optional fields are computed
+    first: a single shared missing_reason is accepted; missing_reason_map must parse to a
+    JSON object whose keys exactly equal the empty-field set with valid reason codes and
+    no keys for non-empty fields; both absent with any empty field fails. Updated the JSON
+    and Markdown contract descriptions and added a strict SemVer 2.0 dataset_id pattern
+    with documented no-leading-zero rule. Added seven tests: one empty/no reason fails,
+    one empty/valid reason passes, two empties/shared reason passes, partial map fails,
+    full map passes, map key for non-empty field fails, leading-zero SemVer fails.
+  Technical approach: No data, pilot decision or W2 work introduced. Contract remains
+    unreleased v0.9.0 with revision 2 recorded in both representations.
+  Tools and technologies: Python 3.13.5, unittest, pytest, json.tool, Markdown, git.
+  Files created or modified: Modified contract_tools.py, both contract files, both test
+    modules, README.md, QA report and this log.
+  Decisions made: A single missing_reason may explain multiple empty optional fields; a
+    per-field map must be exact; SemVer numeric components must not have leading zeroes,
+    while component magnitude is not artificially capped.
+  Results: Final execution: check-contract PASS with 0 issues; unittest 54 tests OK;
+    pytest 54 passed + 90 subtests; json.tool exit 0.
+  Verification evidence: reports/W1_QA_Report.md records commands, actual outputs and the
+    follow-up defect cycle.
+  Remaining work: Commit and push this follow-up fix set to the PR branch; AC/SJ review
+    remains pending.
