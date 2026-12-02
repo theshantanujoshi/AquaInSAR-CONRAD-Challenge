@@ -133,7 +133,7 @@ A candidate may be **conditionally selected** if the missing condition has a nam
 
 ## Decision procedure
 
-1. MF and SM present evidence against each dimension, with links and coverage.
+1. MF and AV present evidence against each dimension, with links and coverage.
 2. SJ records a score and a one-line justification for every dimension.
 3. If any score is `U`, record the missing evidence and the owner; do not compute a final ranking as if it were zero.
 4. Compute the weighted score only for candidates that pass the minimum gates:
@@ -158,10 +158,10 @@ If two candidates pass the gates and are within 5 weighted points:
 
 | Date | Checkpoint | Required inputs | Accountable |
 |---|---|---|---|
-| 2026-11-23 | Rubric v0.1 shared with MF, SM, AC, AP | This document | SJ |
+| 2026-11-23 | Rubric v0.1 shared with MF, AV, AC, AP | This document | SJ |
 | 2026-11-24 | Candidate list confirmed; rubric applied to candidate descriptions | MF candidate draft | MF / SJ |
-| 2026-11-25 | Archive query starts for the candidate boxes | Candidate boundaries/bboxes | SM |
-| 2026-11-27 | Preliminary field lists to AC and AP | MF source inventory; SM screen draft | MF / SM |
+| 2026-11-25 | Archive query starts for the candidate boxes | Candidate boundaries/bboxes | AV |
+| 2026-11-27 | Preliminary field lists to AC and AP | MF source inventory; AV screen draft | MF / AV |
 | 2026-11-29 | Week 1 gate: rubric, candidate inventory, archive screen, contract/protocol, discovery guide reviewable | All Week 1 drafts | SJ |
 | 2026-12-06 | Pilot decision recorded | Scored matrix, source evidence, partner notes | SJ |
 
