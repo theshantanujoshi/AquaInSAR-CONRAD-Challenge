@@ -16,9 +16,9 @@ The hypothesis is not yet tested. The study region, timeframe, actual datasets, 
 
 1. **Screen candidate regions.** Compare groundwater-stress evidence, well-monitoring and rainfall records, aquifer/geological information, Sentinel-1 coverage, and feasibility of ground validation. SJ records the decision and alternatives.
 2. **Inventory source data.** MF records source, units, geography, date range, monitoring density, missingness, and limitations for groundwater, rainfall, and hydrogeological information.
-3. **Acquire and process radar data.** SM records Sentinel-1 scenes, acquisition geometry, preprocessing, interferometric choices, quality/coherence information, and processing configuration.
+3. **Acquire and process radar data.** AV records Sentinel-1 scenes, acquisition geometry, preprocessing, interferometric choices, quality/coherence information, and processing configuration.
 4. **Check data compatibility.** AC coordinates shared fields and quality checks with all verticals. Spatial and temporal alignment must be documented rather than assumed.
-5. **Compare observations.** Define a baseline that compares deformation with groundwater/environmental records, including plausible lag and seasonal effects when data allow. MF leads the ground-reference method; AC implements reproducible analysis; SM explains deformation uncertainty.
+5. **Compare observations.** Define a baseline that compares deformation with groundwater/environmental records, including plausible lag and seasonal effects when data allow. MF leads the ground-reference method; AC implements reproducible analysis; AV explains deformation uncertainty.
 6. **Evaluate before classifying.** Use descriptive analysis first. Add risk classification or forecasting only if sufficient, representative reference labels exist and evaluation can address generalization and false alarms.
 7. **Communicate evidence.** AP presents supported outputs and uncertainty in the dashboard. Each layer shows dates, units, provenance, quality, and limitations.
 

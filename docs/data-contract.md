@@ -1,6 +1,6 @@
 # Shared Data Contract (Draft)
 
-**Status:** Draft requirements. AC coordinates the final contract with MF, SM, and AP; no pilot-specific CRS, grid, resolution, exchange format, or canonical physical units have been approved yet.
+**Status:** Draft requirements. AC coordinates the final contract with MF, AV, and AP; no pilot-specific CRS, grid, resolution, exchange format, or canonical physical units have been approved yet.
 
 ## Purpose
 
@@ -61,8 +61,8 @@ Applicability depends on the data type. Raster products may express geometry and
 2. Project study period and temporal matching rule.
 3. Source-specific canonical variables and units.
 4. Common grid/resolution, if any, with justified resampling rules.
-5. Processed file formats compatible with SM's pipeline and AP's dashboard.
+5. Processed file formats compatible with AV's pipeline and AP's dashboard.
 6. Missing-value and quality-flag vocabularies.
 7. Dataset naming and versioning convention.
 
-AC owns coordinating contract v1; MF and SM supply domain/source fields, AP confirms product-consumption needs, and SJ reviews cross-vertical decisions. The planned dates are in [tasks/plan.md](../tasks/plan.md).
+AC owns coordinating contract v1; MF and AV supply domain/source fields, AP confirms product-consumption needs, and SJ reviews cross-vertical decisions. The planned dates are in [tasks/plan.md](../tasks/plan.md).
