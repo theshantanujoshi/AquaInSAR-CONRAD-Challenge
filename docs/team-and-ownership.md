@@ -7,10 +7,12 @@
 | SJ | Shantanu Joshi | Coach / Project Lead / Technical Advisor |
 | MF | Maryam Fatima | Student Team Member — Groundwater Research Scientist |
 | AC | Aishwarya | Student Team Member — Machine Learning / Research Engineer |
-| SM | Samiksha Mishra | Student Team Member — Geospatial Research Engineer |
+| AV | Aditya Vikram Singh | Student Team Member — Geospatial Research Engineer |
 | AP | Angel | Student Team Member — Product & Venture Development Engineer |
 
 Use these initials consistently in internal task tracking. AC is Aishwarya; AP is Angel.
+
+**Member change (2026-12-02):** SM (Samiksha Mishra) was replaced by AV (Aditya Vikram Singh) in the Geospatial Research Engineer role. Existing task and subtask IDs formerly suffixed `-SM` now use `-AV`; the role, ownership, and deliverables are unchanged.
 
 ## Role ownership
 
@@ -32,7 +34,7 @@ Use these initials consistently in internal task tracking. AC is Aishwarya; AP i
 
 **Primary outputs:** integrated modelling dataset; reproducible analytical pipeline; justified stress/risk indicator or model; evaluation and uncertainty report; risk maps and classifications where supported.
 
-### SM — Geospatial Research Engineer
+### AV — Geospatial Research Engineer
 
 **Owns:** satellite data acquisition and ground-deformation analysis. Research Sentinel-1 SAR and interferometry; acquire and preprocess imagery; develop the InSAR workflow; estimate displacement and investigate subsidence; produce deformation maps/time series; document noise, atmospheric effects, and processing limits.
 
