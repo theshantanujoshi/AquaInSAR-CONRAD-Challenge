@@ -77,7 +77,7 @@ ASF's [HyP3 Basic](https://hyp3-docs.asf.alaska.edu/about/hyp3_basic/) provides 
 
 - **Lucknow/peri-urban fringe:** strongest published UP precedent found in this scan and potentially a practical first processing target. It is urban-centered, so it may not satisfy the agricultural-region research question without a carefully bounded agricultural fringe and compatible ground records.
 - **Varanasi/Ganga riverfront:** published local subsidence analysis and long water-level context exist, but reported motion is modest and riverfront/urban-centered. A regional GRACE signal is not a local validation series.
-- **Western UP candidates:** official assessments and groundwater-monitoring records may support stress screening, but this research pass did not establish a district-specific, independently validated agricultural subsidence signal. MF/SM should test these with the rubric and actual archives.
+- **Western UP candidates:** official assessments and groundwater-monitoring records may support stress screening, but this research pass did not establish a district-specific, independently validated agricultural subsidence signal. MF/AV should test these with the rubric and actual archives.
 
 No candidate is selected or scored here. Use the official rubric, compare at least three defined areas, and retain a no-go/conditional outcome if ground-reference coverage, SLC coverage, coherence, or mechanism evidence is inadequate.
 
@@ -122,7 +122,7 @@ For judges or users, a map alone is unlikely to establish value. A credible demo
 
 1. Confirm the portal's cutoff and registered category; ask the organizer whether category changes are possible.
 2. Have MF define at least three candidate boundaries and inspect station-level CGWB records, aquifer metadata, rainfall coverage, and access terms.
-3. Have SM query same-track SLC acquisitions for those boundaries, then measure coherent-pixel coverage by season on real pairs.
+3. Have AV query same-track SLC acquisitions for those boundaries, then measure coherent-pixel coverage by season on real pairs.
 4. Have AC decide whether local wells, district aggregates, or another reference can support a valid spatial/temporal comparison; document the scale mismatch.
 5. Treat NISAR as a future/complementary source until enough validated repeat observations exist for the intended trend analysis.
 6. Update this note when findings are confirmed with candidate-specific evidence; keep the assessment date and source versions visible.

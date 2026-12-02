@@ -9,7 +9,7 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 - [ ] **AQS-W01-SJ-01:** List the evidence dimensions for candidate selection: groundwater-stress records, reference-data coverage, Sentinel-1 feasibility, local geology, and validation access.
 - [ ] **AQS-W01-SJ-02:** Define how each dimension will be scored and what evidence is required; leave unsupported dimensions marked unknown.
 - [ ] **AQS-W01-SJ-03:** Set the weekly review checkpoints and record who must provide inputs before each checkpoint.
-- [ ] **AQS-W01-SJ-04:** Publish the dated rubric and source requirements for MF and SM to use.
+- [ ] **AQS-W01-SJ-04:** Publish the dated rubric and source requirements for MF and AV to use.
 
 ### AQS-W01-MF — Candidate-region groundwater/reference-data inventory (MF)
 
@@ -18,16 +18,16 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 - [ ] **AQS-W01-MF-03:** Record source links, spatial and temporal coverage, units, update dates, and access conditions for each dataset.
 - [ ] **AQS-W01-MF-04:** Fill the candidate matrix with known gaps and questions; distinguish source availability from evidence of local groundwater stress.
 
-### AQS-W01-SM — Sentinel-1 feasibility screen (SM)
+### AQS-W01-AV — Sentinel-1 feasibility screen (AV)
 
-- [ ] **AQS-W01-SM-01:** Query Sentinel-1 archive availability for each area supplied by MF and record the query method and date.
-- [ ] **AQS-W01-SM-02:** List available scenes and acquisition dates, orbit direction, relative orbit, polarization, and look geometry where available.
-- [ ] **AQS-W01-SM-03:** Assess likely time-series coverage and flag coherence, terrain, geometry, atmospheric, or access constraints.
-- [ ] **AQS-W01-SM-04:** Compare feasibility across candidates and send MF and SJ a short evidence-linked screen.
+- [ ] **AQS-W01-AV-01:** Query Sentinel-1 archive availability for each area supplied by MF and record the query method and date.
+- [ ] **AQS-W01-AV-02:** List available scenes and acquisition dates, orbit direction, relative orbit, polarization, and look geometry where available.
+- [ ] **AQS-W01-AV-03:** Assess likely time-series coverage and flag coherence, terrain, geometry, atmospheric, or access constraints.
+- [ ] **AQS-W01-AV-04:** Compare feasibility across candidates and send MF and SJ a short evidence-linked screen.
 
 ### AQS-W01-AC — Data contract and exploratory comparison protocol (AC)
 
-- [ ] **AQS-W01-AC-01:** Collect the planned fields and formats from MF's reference-data inventory and SM's Sentinel-1 screen.
+- [ ] **AQS-W01-AC-01:** Collect the planned fields and formats from MF's reference-data inventory and AV's Sentinel-1 screen.
 - [ ] **AQS-W01-AC-02:** Define required fields, CRS, spatial and temporal resolution, timestamps, units, missing-value rules, provenance, quality flags, versioning, and uncertainty.
 - [ ] **AQS-W01-AC-03:** Write the proposed spatial/temporal matching and exploratory comparison steps, including how coverage and missingness will be reported.
 - [ ] **AQS-W01-AC-04:** Document the boundary between observed deformation, groundwater measurements, and any later interpretation; publish the versioned draft.
@@ -43,7 +43,7 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ)
 
-- [ ] **AQS-W02-SJ-01:** Compare candidate evidence against the W01 rubric with MF and SM; identify missing evidence separately from low scores.
+- [ ] **AQS-W02-SJ-01:** Compare candidate evidence against the W01 rubric with MF and AV; identify missing evidence separately from low scores.
 - [ ] **AQS-W02-SJ-02:** Select the pilot region or record a no-go/conditional decision if the evidence is inadequate; document rejected alternatives and uncertainty.
 - [ ] **AQS-W02-SJ-03:** Write the research question and scope for the selected region, including what the project will not claim.
 - [ ] **AQS-W02-SJ-04:** Locate the official Conrad Challenge checklist and cutoff time/timezone; map required items to owners and save the source.
@@ -55,16 +55,16 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 - [ ] **AQS-W02-MF-03:** Create a source manifest recording URLs/files, dates, units, coordinates/CRS, temporal coverage, permissions, and provenance.
 - [ ] **AQS-W02-MF-04:** Check for missing periods, inconsistent units, spatial gaps, and access restrictions; package raw inputs unchanged with a data-quality note.
 
-### AQS-W02-SM — Sentinel-1 scenes and repeatable processing setup (SM)
+### AQS-W02-AV — Sentinel-1 scenes and repeatable processing setup (AV)
 
-- [ ] **AQS-W02-SM-01:** Select representative Sentinel-1 scenes that cover the chosen region and record scene IDs, dates, orbit and look geometry.
-- [ ] **AQS-W02-SM-02:** Acquire the selected scenes or document the exact access failure and recovery options.
-- [ ] **AQS-W02-SM-03:** Record the processing software, version, environment, input organization, and initial configuration needed to repeat the setup.
-- [ ] **AQS-W02-SM-04:** Run a small setup check and write down scene, storage, or compute blockers in the scene manifest.
+- [ ] **AQS-W02-AV-01:** Select representative Sentinel-1 scenes that cover the chosen region and record scene IDs, dates, orbit and look geometry.
+- [ ] **AQS-W02-AV-02:** Acquire the selected scenes or document the exact access failure and recovery options.
+- [ ] **AQS-W02-AV-03:** Record the processing software, version, environment, input organization, and initial configuration needed to repeat the setup.
+- [ ] **AQS-W02-AV-04:** Run a small setup check and write down scene, storage, or compute blockers in the scene manifest.
 
 ### AQS-W02-AC — Final data contract and ingest quality checks (AC)
 
-- [ ] **AQS-W02-AC-01:** Update the W01 contract using MF's reference-data and SM's scene manifests; freeze required fields and accepted formats.
+- [ ] **AQS-W02-AC-01:** Update the W01 contract using MF's reference-data and AV's scene manifests; freeze required fields and accepted formats.
 - [ ] **AQS-W02-AC-02:** Implement an ingest step that loads the available manifests/reference records and preserves source identifiers and provenance.
 - [ ] **AQS-W02-AC-03:** Add checks for schema, units, timestamps, CRS/spatial bounds, missing values, and duplicate or invalid records.
 - [ ] **AQS-W02-AC-04:** Run the workflow on a representative sample, save its quality report, and document every detected issue without silently imputing data.
@@ -80,7 +80,7 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W03-SJ — Feasibility gate and blocker actions (SJ)
 
-- [ ] **AQS-W03-SJ-01:** Review MF's reference-data package, SM's scene/setup manifest, AC's ingest checks, and AP's discovery findings.
+- [ ] **AQS-W03-SJ-01:** Review MF's reference-data package, AV's scene/setup manifest, AC's ingest checks, and AP's discovery findings.
 - [ ] **AQS-W03-SJ-02:** Decide what can be credibly demonstrated by Jan 7 and record technical/scientific limits for each candidate feature.
 - [ ] **AQS-W03-SJ-03:** Create a blocker list with impact, owner, next action, and date; resolve cross-vertical dependencies where possible.
 - [ ] **AQS-W03-SJ-04:** Publish gate notes with go/no-go or scope-reduction decisions and recovery actions.
@@ -92,16 +92,16 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 - [ ] **AQS-W03-MF-03:** Align records to the selected boundary and summarize coverage, gaps, missingness, and seasonal context.
 - [ ] **AQS-W03-MF-04:** Write the pilot hydrogeology note and a quality log; create a reference time series only where the records support it.
 
-### AQS-W03-SM — First deformation result or documented feasibility report (SM)
+### AQS-W03-AV — First deformation result or documented feasibility report (AV)
 
-- [ ] **AQS-W03-SM-01:** Choose a representative scene pair/subset from the W02 manifest and record why it is suitable for the first run.
-- [ ] **AQS-W03-SM-02:** Run the preliminary interferometric workflow with saved configuration and input scene identifiers.
-- [ ] **AQS-W03-SM-03:** Export a georeferenced preliminary deformation map or time series with coherence/quality information where feasible.
-- [ ] **AQS-W03-SM-04:** Document processing steps, units, quality limitations, noise/confounders, and either the result or evidence-based no-go.
+- [ ] **AQS-W03-AV-01:** Choose a representative scene pair/subset from the W02 manifest and record why it is suitable for the first run.
+- [ ] **AQS-W03-AV-02:** Run the preliminary interferometric workflow with saved configuration and input scene identifiers.
+- [ ] **AQS-W03-AV-03:** Export a georeferenced preliminary deformation map or time series with coherence/quality information where feasible.
+- [ ] **AQS-W03-AV-04:** Document processing steps, units, quality limitations, noise/confounders, and either the result or evidence-based no-go.
 
 ### AQS-W03-AC — Exploratory joined-data workflow (AC)
 
-- [ ] **AQS-W03-AC-01:** Load the versioned MF reference series and SM deformation outputs through the shared data contract.
+- [ ] **AQS-W03-AC-01:** Load the versioned MF reference series and AV deformation outputs through the shared data contract.
 - [ ] **AQS-W03-AC-02:** Implement explicit spatial and temporal matching rules and preserve the source IDs used for each match.
 - [ ] **AQS-W03-AC-03:** Report join coverage, unmatched records, missingness, and the resulting analysis sample before interpreting it.
 - [ ] **AQS-W03-AC-04:** Create exploratory plots and a reproducible notebook/script; label associations as exploratory and make no unsupported risk prediction.
@@ -129,12 +129,12 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 - [ ] **AQS-W04-MF-03:** List confounders and cases where subsidence may not indicate groundwater stress, including alternative geological or human causes.
 - [ ] **AQS-W04-MF-04:** Assess whether current data support meaningful validation; publish the protocol and coverage/gap report before interpreting results.
 
-### AQS-W04-SM — Expanded processing and quality-controlled products (SM)
+### AQS-W04-AV — Expanded processing and quality-controlled products (AV)
 
-- [ ] **AQS-W04-SM-01:** Extend processing across the approved study area/time window using a recorded, repeatable configuration.
-- [ ] **AQS-W04-SM-02:** Generate georeferenced deformation maps/time series where data quality permits and include units and dates.
-- [ ] **AQS-W04-SM-03:** Create quality/coherence masks and QA figures; flag areas or epochs that should not be interpreted.
-- [ ] **AQS-W04-SM-04:** Document atmospheric/noise limits, processing settings, and reproducibility notes in the output bundle.
+- [ ] **AQS-W04-AV-01:** Extend processing across the approved study area/time window using a recorded, repeatable configuration.
+- [ ] **AQS-W04-AV-02:** Generate georeferenced deformation maps/time series where data quality permits and include units and dates.
+- [ ] **AQS-W04-AV-03:** Create quality/coherence masks and QA figures; flag areas or epochs that should not be interpreted.
+- [ ] **AQS-W04-AV-04:** Document atmospheric/noise limits, processing settings, and reproducibility notes in the output bundle.
 
 ### AQS-W04-AC — Simple baseline and model/no-model decision (AC)
 
@@ -148,7 +148,7 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 - [ ] **AQS-W04-AP-01:** Select only quality-checked research layers approved by the owners and confirm their data-contract fields.
 - [ ] **AQS-W04-AP-02:** Connect the layer(s) to the dashboard and show source, acquisition/observation date, units, quality, and uncertainty.
 - [ ] **AQS-W04-AP-03:** Implement clear no-data, masked-area, and unavailable-data states; do not display illustrative content as measured results.
-- [ ] **AQS-W04-AP-04:** Review the integrated view with SM, AC, and SJ; record source mapping and fix any misleading labels.
+- [ ] **AQS-W04-AP-04:** Review the integrated view with AV, AC, and SJ; record source mapping and fix any misleading labels.
 
 ## Week 5 — parent deadline 2026-12-27
 
@@ -166,12 +166,12 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 - [ ] **AQS-W05-MF-03:** Present actual comparison results with uncertainty, confounders, counterexamples, and source-linked figures.
 - [ ] **AQS-W05-MF-04:** If the reference data are insufficient, state what cannot be concluded and list the missing data needed for validation.
 
-### AQS-W05-SM — Reproducible processing run and QA outputs (SM)
+### AQS-W05-AV — Reproducible processing run and QA outputs (AV)
 
-- [ ] **AQS-W05-SM-01:** Re-run the selected processing workflow from the documented inputs and configuration.
-- [ ] **AQS-W05-SM-02:** Have another team member follow the run guide or review it for missing steps and dependencies.
-- [ ] **AQS-W05-SM-03:** Produce final candidate maps/time series with metadata, quality indicators, and unreliable/masked areas identified.
-- [ ] **AQS-W05-SM-04:** Save the run record, output manifest, QA figures, and known-failure notes in a versioned bundle.
+- [ ] **AQS-W05-AV-01:** Re-run the selected processing workflow from the documented inputs and configuration.
+- [ ] **AQS-W05-AV-02:** Have another team member follow the run guide or review it for missing steps and dependencies.
+- [ ] **AQS-W05-AV-03:** Produce final candidate maps/time series with metadata, quality indicators, and unreliable/masked areas identified.
+- [ ] **AQS-W05-AV-04:** Save the run record, output manifest, QA figures, and known-failure notes in a versioned bundle.
 
 ### AQS-W05-AC — Risk-indicator/model evaluation and uncertainty report (AC)
 
@@ -191,7 +191,7 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W06-SJ — End-to-end review and approved claims/narrative (SJ)
 
-- [ ] **AQS-W06-SJ-01:** Walk through the complete demo using the current MF, SM, AC, and AP evidence packages.
+- [ ] **AQS-W06-SJ-01:** Walk through the complete demo using the current MF, AV, AC, and AP evidence packages.
 - [ ] **AQS-W06-SJ-02:** Review every technical and product claim against the claim-evidence matrix; remove unsupported claims and preserve caveats.
 - [ ] **AQS-W06-SJ-03:** Map official competition requirements to specific submission sections, owners, and evidence.
 - [ ] **AQS-W06-SJ-04:** Approve the final demo outline and record remaining actions and decisions.
@@ -203,12 +203,12 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 - [ ] **AQS-W06-MF-03:** Separate direct measurements from interpretation and clearly state evidence gaps and validation limits.
 - [ ] **AQS-W06-MF-04:** Review all cited sources and publish the final report with a complete data/source manifest.
 
-### AQS-W06-SM — Reproducible pipeline and deformation products packaged (SM)
+### AQS-W06-AV — Reproducible pipeline and deformation products packaged (AV)
 
-- [ ] **AQS-W06-SM-01:** Package the selected workflow, dependencies/software versions, input scene IDs, and processing configuration.
-- [ ] **AQS-W06-SM-02:** Include the final maps/time series, CRS, units, dates, quality masks, and metadata in the package.
-- [ ] **AQS-W06-SM-03:** Write run instructions and limitations covering coherence, atmosphere, noise, and interpretation.
-- [ ] **AQS-W06-SM-04:** Check that the bundle contains the inputs/references and instructions needed to reproduce the demonstrated outputs; version and archive it.
+- [ ] **AQS-W06-AV-01:** Package the selected workflow, dependencies/software versions, input scene IDs, and processing configuration.
+- [ ] **AQS-W06-AV-02:** Include the final maps/time series, CRS, units, dates, quality masks, and metadata in the package.
+- [ ] **AQS-W06-AV-03:** Write run instructions and limitations covering coherence, atmosphere, noise, and interpretation.
+- [ ] **AQS-W06-AV-04:** Check that the bundle contains the inputs/references and instructions needed to reproduce the demonstrated outputs; version and archive it.
 
 ### AQS-W06-AC — Frozen justified indicator and evaluation package (AC)
 
@@ -219,7 +219,7 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W06-AP — Integrated dashboard demo and venture assumptions (AP)
 
-- [ ] **AQS-W06-AP-01:** Integrate the final approved MF, SM, and AC layers using the shared data fields and source references.
+- [ ] **AQS-W06-AP-01:** Integrate the final approved MF, AV, and AC layers using the shared data fields and source references.
 - [ ] **AQS-W06-AP-02:** Complete map interactions, layer legends, dates, units, uncertainty, data-quality, and unavailable-data states.
 - [ ] **AQS-W06-AP-03:** Prepare a reliable walkthrough/demo path and capture backups in case the live build fails.
 - [ ] **AQS-W06-AP-04:** Summarize customer-discovery evidence, pricing/deployment assumptions, and open validation needs as hypotheses rather than proven demand.
@@ -240,12 +240,12 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 - [ ] **AQS-W07-MF-03:** Correct or flag unsupported statements and provide exact suggested wording to SJ.
 - [ ] **AQS-W07-MF-04:** Prepare concise answers on hydrogeology, validation quality, and what evidence would change the conclusion.
 
-### AQS-W07-SM — Archived workflow and final technical summary (SM)
+### AQS-W07-AV — Archived workflow and final technical summary (AV)
 
-- [ ] **AQS-W07-SM-01:** Freeze the demonstrated workflow version and record its commit/tag or archive identifier.
-- [ ] **AQS-W07-SM-02:** Archive the scene manifest, processing settings, maps/time series, QA outputs, and run guide.
-- [ ] **AQS-W07-SM-03:** Verify every presented deformation result is traceable to its input scenes and configuration.
-- [ ] **AQS-W07-SM-04:** Write a final technical summary of method, output quality, limitations, and any no-go findings.
+- [ ] **AQS-W07-AV-01:** Freeze the demonstrated workflow version and record its commit/tag or archive identifier.
+- [ ] **AQS-W07-AV-02:** Archive the scene manifest, processing settings, maps/time series, QA outputs, and run guide.
+- [ ] **AQS-W07-AV-03:** Verify every presented deformation result is traceable to its input scenes and configuration.
+- [ ] **AQS-W07-AV-04:** Write a final technical summary of method, output quality, limitations, and any no-go findings.
 
 ### AQS-W07-AC — Frozen analytics and model/indicator defense (AC)
 
