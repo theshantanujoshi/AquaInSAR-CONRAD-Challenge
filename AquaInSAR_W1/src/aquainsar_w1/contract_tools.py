@@ -102,7 +102,11 @@ def _parse_typed_value(raw: str, value_type: str) -> None:
         return
     if value_type == "datetime":
         normalised = raw[:-1] + "+00:00" if raw.endswith("Z") else raw
-        datetime.fromisoformat(normalised)
+        parsed = datetime.fromisoformat(normalised)
+        if parsed.tzinfo is None:
+            raise ValueError(
+                "datetime values must carry a UTC offset (e.g. ...Z or +05:30)"
+            )
         return
     if value_type in {"decimal", "integer"}:
         try:

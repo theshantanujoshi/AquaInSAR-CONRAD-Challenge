@@ -444,5 +444,66 @@ class ValueQualityAndProvenanceTests(unittest.TestCase):
         self.assertIn("VR-008", self.rules(report))
 
 
+class DatetimeTimezoneTests(unittest.TestCase):
+    """The contract's datetime type requires a UTC offset (section 2.2)."""
+
+    DATETIME_FIELD = {
+        "name": "processing_time",
+        "type": "datetime",
+        "required": False,
+        "nullable": True,
+        "unit": None,
+        "description": "Synthetic processing timestamp for timezone tests.",
+        "provenance": "SYNTHETIC_TEST",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.base_contract = load_contract(CONTRACT_PATH)
+
+    def datetime_report(self, value):
+        contract = copy.deepcopy(self.base_contract)
+        dataset = next(
+            item
+            for item in contract["datasets"]
+            if item["dataset_id"] == "AQS-INSAR-S1-DISPLACEMENT"
+        )
+        dataset["schema"]["fields"].append(copy.deepcopy(self.DATETIME_FIELD))
+        header = INSAR_HEADER + ["processing_time"]
+        row = list(INSAR_ROW) + [value]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = make_csv(Path(tmp), "datetime.csv", [row], header)
+            return validate_dataset_csv(
+                path, "AQS-INSAR-S1-DISPLACEMENT", contract
+            )
+
+    def rules(self, report):
+        return [issue.rule_id for issue in report.issues]
+
+    def test_naive_datetime_fails_vr004(self):
+        report = self.datetime_report("2024-05-01T00:00:00")
+        self.assertIn("VR-004", self.rules(report))
+        self.assertEqual("FAIL", report.status)
+        messages = [issue.message for issue in report.issues]
+        self.assertTrue(
+            any("UTC offset" in message for message in messages),
+            f"expected an offset error, got: {messages}",
+        )
+
+    def test_date_only_string_fails_vr004_on_datetime_field(self):
+        # date.fromisoformat accepts this, but a datetime field needs an offset.
+        report = self.datetime_report("2024-05-01")
+        self.assertIn("VR-004", self.rules(report))
+        self.assertEqual("FAIL", report.status)
+
+    def test_datetime_with_z_suffix_passes(self):
+        report = self.datetime_report("2024-05-01T00:00:00Z")
+        self.assertEqual("PASS", report.status)
+
+    def test_datetime_with_numeric_offset_passes(self):
+        report = self.datetime_report("2024-05-01T06:30:00+05:30")
+        self.assertEqual("PASS", report.status)
+
+
 if __name__ == "__main__":
     unittest.main()
