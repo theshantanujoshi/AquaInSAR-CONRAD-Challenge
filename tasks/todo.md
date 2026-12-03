@@ -14,7 +14,9 @@ SJ draft submitted 2026-11-21; review at the 2026-11-29 gate. Checkbox stays ope
 
 ## Week 2 — Nov 30–Dec 6
 
-- [ ] AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ)
+SJ delivery submitted 2026-12-03; decision gate and conditions at 2026-12-06. The decision is a **conditional selection**, not an approved pilot; checkboxes stay open until the conditions are reviewed.
+
+- [ ] AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ) — **In Review** · [decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) · [checklist and cutoff](../deliverables/week-02/AQS-W02-SJ-official-checklist.md) · [ADR-0002](../docs/decisions/0002-conditional-pilot-selection.md)
 - [ ] AQS-W02-MF — Reference-data package for selected region (MF)
 - [ ] AQS-W02-AV — Sentinel-1 scenes and repeatable processing setup (AV)
 - [ ] AQS-W02-AC — Final data contract and ingest quality checks (AC)

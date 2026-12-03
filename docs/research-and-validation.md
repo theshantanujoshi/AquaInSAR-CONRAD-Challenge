@@ -10,7 +10,7 @@ Deformation may also reflect geology, soil compaction, tectonic activity, season
 
 For a selected agricultural area and period in Uttar Pradesh, satellite-derived deformation may covary with measured groundwater conditions after accounting for temporal coverage, seasonal patterns, geological setting, and observation quality.
 
-The hypothesis is not yet tested. The study region, timeframe, actual datasets, spatial/temporal matching rules, and thresholds remain to be determined from evidence.
+The hypothesis is not yet tested. The study region is conditionally C1 (Baghpat, Shamli, and Muzaffarnagar rural blocks); the timeframe, actual datasets, spatial/temporal matching rules, and thresholds remain to be determined from evidence. The conditional selection does not establish groundwater stress or InSAR feasibility.
 
 ## Proposed workflow
 
@@ -47,8 +47,10 @@ Never promote a planned, observed, or associated result to a validated predictio
 
 ## Proposed research geography
 
-The team intends to study an agricultural region in Uttar Pradesh. No district or aquifer has been selected. Selection should be based on groundwater-stress evidence, accessible monitoring data, Sentinel-1 suitability, geological relevance, and practical validation opportunities—not convenience or an unsupported assumption. See the [weekly plan](../tasks/plan.md) and [open questions](open-questions.md).
+The team has **conditionally selected** the rural over-exploited assessment blocks of Baghpat, Shamli, and Muzaffarnagar districts in western Uttar Pradesh, under decision `AQ-01-2026-12-03`. The selection is conditional: station-level well metadata, a Sentinel-1 archive/coherence test, a validation/data-access route, a versioned boundary, and a common study period must close at the 2026-12-06 gate. If they fail, the decision becomes No-go/Defer.
+
+Urban municipal units are excluded from the agricultural analysis. The boundary is a screening envelope until MF produces a versioned geometry. Selection is based on groundwater-stress evidence, accessible monitoring data, Sentinel-1 suitability, geological relevance, and practical validation opportunities—not convenience. See [AQS-W02-SJ](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md), [ADR-0002](decisions/0002-conditional-pilot-selection.md), the [weekly plan](../tasks/plan.md), and [open questions](open-questions.md).
 
 ## Current evidence status
 
-As of November 20, 2026, the repository does not contain acquired study datasets, scene manifests, processed deformation outputs, comparison results, model evaluations, field observations, or user-research findings. The weekly plan marks the related work as Not Started. This section should be updated only when artifacts and sources have been reviewed.
+As of December 3, 2026, the repository contains a conditional pilot decision, an official competition checklist, a candidate-region screening matrix, and research notes. It does **not** contain acquired study datasets, a Sentinel-1 scene manifest, a coherence test, processed deformation outputs, comparison results, model evaluations, field observations, or user-research findings. The pilot is not approved and no technical capability is validated. This section should be updated only when artifacts and sources have been reviewed.
