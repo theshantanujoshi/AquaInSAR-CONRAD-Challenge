@@ -1,0 +1,99 @@
+{
+  "report_schema_version": "1.0",
+  "run_id": "AQS-W2-SAMPLE-SYNTHETIC",
+  "run_timestamp_utc": "2026-12-05T10:56:55.536348Z",
+  "contract_id": "AQS-DC",
+  "contract_version": "1.0.0",
+  "tool_version": "1.0.0",
+  "operator": "SYNTHETIC_TEST software fixture",
+  "config_sha256": "9c8f8fb343709ea1429df4ebe236a4451a188e6f6b0f754c0f664630e2decdee",
+  "synthetic": true,
+  "status": "FAIL",
+  "inputs": [
+    {
+      "dataset_id": "AQS-GW-CGWB-WELL",
+      "path": "<synthetic-fixture>/gw_valid.csv",
+      "sha256": "9b03a01d01852397df56abb3a5de915d38c8bf2e72a375ca9f92c2c274ed327a",
+      "rows_read": 1,
+      "issues": [],
+      "status": "PASS",
+      "error_count": 0,
+      "warning_count": 0,
+      "issue_count": 0
+    },
+    {
+      "dataset_id": "AQS-INSAR-S1-DISPLACEMENT",
+      "path": "<synthetic-fixture>/insar_valid.csv",
+      "sha256": "ac9f0184db5a3337c81698faae53d906d1464f47e38af345ebd2c2d64c6c6c80",
+      "rows_read": 1,
+      "issues": [],
+      "status": "PASS",
+      "error_count": 0,
+      "warning_count": 0,
+      "issue_count": 0
+    },
+    {
+      "dataset_id": "AQS-RAIN-IMD-DISTRICT",
+      "path": "<synthetic-fixture>/rain_valid.csv",
+      "sha256": "7cd37a362eb097fbed3fbcc1c6f8ef50586390a81fdbbc3e8079b54cc13e8941",
+      "rows_read": 1,
+      "issues": [],
+      "status": "PASS",
+      "error_count": 0,
+      "warning_count": 0,
+      "issue_count": 0
+    },
+    {
+      "dataset_id": "AQS-GW-CGWB-WELL",
+      "path": "<synthetic-fixture>/gw_invalid.csv",
+      "sha256": "d9ace14821c52bfeb82bc6b2d248fe8cd76d0c0c1fb982bf6733a55a3875d8ef",
+      "rows_read": 2,
+      "issues": [
+        {
+          "severity": "ERROR",
+          "rule_id": "VR-004",
+          "dataset_id": "AQS-GW-CGWB-WELL",
+          "row": 2,
+          "field": "observation_date",
+          "message": "value '01/05/2024' does not parse as date: Invalid isoformat string: '01/05/2024'"
+        },
+        {
+          "severity": "ERROR",
+          "rule_id": "VR-005",
+          "dataset_id": "AQS-GW-CGWB-WELL",
+          "row": 2,
+          "field": "longitude",
+          "message": "coordinate 200.0 outside global range [-180.0, 180.0]"
+        },
+        {
+          "severity": "ERROR",
+          "rule_id": "VR-020",
+          "dataset_id": "AQS-GW-CGWB-WELL",
+          "row": 2,
+          "field": "measurement_unit",
+          "message": "unit 'feet' is not canonical for groundwater_depth: ['m_bgl']"
+        },
+        {
+          "severity": "ERROR",
+          "rule_id": "VR-014",
+          "dataset_id": "AQS-GW-CGWB-WELL",
+          "row": 2,
+          "field": "dataset_id",
+          "message": "row dataset_id 'AQS-INSAR-S1-DISPLACEMENT' does not match selected dataset 'AQS-GW-CGWB-WELL'"
+        },
+        {
+          "severity": "ERROR",
+          "rule_id": "VR-008",
+          "dataset_id": "AQS-GW-CGWB-WELL",
+          "row": 2,
+          "field": "observation_id",
+          "message": "duplicate of unique constraint ['observation_id'] first seen at data row 1"
+        }
+      ],
+      "status": "FAIL",
+      "error_count": 5,
+      "warning_count": 0,
+      "issue_count": 5
+    }
+  ]
+}
