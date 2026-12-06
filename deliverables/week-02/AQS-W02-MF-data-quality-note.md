@@ -126,7 +126,11 @@ The repository contains three different network figures from different sources a
 
 These are **not interchangeable**. This package uses 1,194 because it matches the 2023-24 yearbook tables it extracts. Do not mix counts across years.
 
-### 3.8 Claim boundary
+### 3.8 Correction to the Week 1 rainfall value
+
+The Week 1 candidate matrix printed Saharanpur's 2023 rainfall as **863.35 mm**. Re-checking CGWB Table 2 shows that 863.35 mm is **Sant Kabir Nagar's** printed total (extracted line 1597). Saharanpur is **1,313.1 mm** (line 1596), with monthly sum 1,313.07 mm, monsoon 1,110.71 mm and non-monsoon 202.36 mm. The Week 1 cell has been corrected and a dated correction note added. All other candidate rainfall values in the Week 1 matrix were re-checked against Table 2 and matched.
+
+### 3.9 Claim boundary
 
 - A district extraction-stage category is **not** a measured water-level trend.
 - Groundwater head is **not** InSAR displacement, and neither is a subsidence measurement.

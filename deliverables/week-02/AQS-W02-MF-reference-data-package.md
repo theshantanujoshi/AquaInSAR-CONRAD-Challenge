@@ -144,6 +144,7 @@ The full analysis is in the [data-quality note](AQS-W02-MF-data-quality-note.md)
 | QF-08 | Medium | Units are consistent within tables but differ across datasets; no CRS or geometry is included. |
 | QF-09 | Medium | Access is public but redistribution terms are not stated; station-level routes remain unverified. |
 | QF-10 | High | The package contains no deformation, validation, risk or prediction result. |
+| QF-11 | Medium | The Week 1 matrix printed Saharanpur rainfall as 863.35 mm; verified Table 2 value is 1,313.1 mm. Week 1 cell corrected with a dated note. |
 
 ## 6. Verification results
 

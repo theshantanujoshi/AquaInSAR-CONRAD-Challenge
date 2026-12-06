@@ -632,6 +632,13 @@
       "finding": "This package contains no deformation, validation, risk or prediction result.",
       "evidence": "Only CGWB groundwater, rainfall and well-inventory tables are packaged; no Sentinel-1 scene or InSAR product is included.",
       "action": "Keep the claim boundary explicit: groundwater head is not InSAR displacement, and a district category is not a validated risk label."
+    },
+    {
+      "id": "QF-11",
+      "severity": "medium",
+      "finding": "The Week 1 candidate matrix printed Saharanpur 2023 rainfall as 863.35 mm, which is Sant Kabir Nagar's total in CGWB Table 2.",
+      "evidence": "Table 2, printed p. 44: Saharanpur is 1,313.1 mm (extracted line 1596); Sant Kabir Nagar is 863.35 mm (line 1597). Saharanpur's monthly sum is 1,313.07 mm, monsoon 1,110.71 mm, non-monsoon 202.36 mm.",
+      "action": "Week 1 matrix corrected to 1,313.1 mm on 2026-12-06 with a dated correction note. All other candidate rainfall values were re-checked against Table 2 and matched."
     }
   ],
   "pending_or_unverified_sources": [
