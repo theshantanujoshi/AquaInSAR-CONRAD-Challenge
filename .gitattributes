@@ -1,0 +1,7 @@
+# Keep the Week 2 reference-data package byte-stable so the SHA-256 hashes
+# recorded in the dataset manifest match on every checkout platform.
+deliverables/week-02/data/*.csv text eol=lf
+deliverables/week-02/manifest/*.json text eol=lf
+deliverables/week-02/raw/*.txt text eol=lf
+deliverables/week-02/tools/*.py text eol=lf
+deliverables/week-02/*.md text eol=lf
