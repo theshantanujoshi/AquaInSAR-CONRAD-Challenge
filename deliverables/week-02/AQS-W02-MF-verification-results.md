@@ -11,7 +11,7 @@ python deliverables/week-02/tools/check_w02_mf_package.py
 ```
 
 **Exit code:** `0`  
-**Result:** `PASS=43 WARN=2 FAIL=0 TOTAL=45`
+**Result:** `PASS=44 WARN=2 FAIL=0 TOTAL=46`
 
 ## Recorded output
 
@@ -42,8 +42,9 @@ Repository root: <repo-root>
 [PASS] dataset count - 5 datasets
 [PASS] acquisition status split - 3 packaged, 2 linked
 [PASS] quality finding IDs are unique - 10 findings
-[PASS] claim boundary is explicit - 9 statements
+[PASS] claim boundary is explicit - 11 statements
 [PASS] raw inputs are documented - 1 raw input
+[PASS] conditional draft is consistent with candidate districts - C1: Baghpat, Muzaffarnagar, Shamli
 [PASS] declared file exists - deliverables/week-02/data/AQS-W02-MF-groundwater-level-summary.v1.0.0.csv
 [PASS] sha256 matches - AQS-W02-MF-groundwater-level-summary.v1.0.0.csv
 [PASS] declared file exists - deliverables/week-02/data/AQS-W02-MF-rainfall-2023.v1.0.0.csv
@@ -82,7 +83,7 @@ Repository root: <repo-root>
 [WARN] analysed wells can exceed Table 1 inventory - Hardoi 2023-05: 23 analysed > 22 installed; Kanpur Dehat 2023-11: 11 analysed > 9 installed; Kanpur Dehat 2024-01: 11 analysed > 9 installed; Kanpur Nagar 2023-05: 16 analysed > 15 installed; Kanpur Nagar 2023-08: 17 analysed > 15 installed; Kanpur Nagar 2023-11: 17 analysed > 15 installed; Kanpur Nagar 2024-01: 17 analysed > 15 installed
 [WARN] single-well district-seasons - Ghaziabad 2023-05, Ghaziabad 2023-11, Ghaziabad 2024-01, Shamli 2023-05, Shamli 2023-08
 
-PASS=43 WARN=2 FAIL=0 TOTAL=45
+PASS=44 WARN=2 FAIL=0 TOTAL=46
 ```
 
 ## Interpretation of warnings

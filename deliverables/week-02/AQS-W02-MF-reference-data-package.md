@@ -13,11 +13,11 @@
 
 ## 1. Purpose and selection dependency
 
-The task asks for a reference-data package **for the selected region**. As of 2026-12-06, AQ-01 is still open and AQS-W02-SJ is Not Started. No district or block has been selected.
+The task asks for a reference-data package **for the selected region**. As of 2026-12-06 no pilot is approved: AQ-01 has a **conditional C1 draft** in SJ's open PR #10 (decision `AQ-01-2026-12-03`, dated 2026-12-03). It selects the rural, over-exploited blocks of **Baghpat, Shamli and Muzaffarnagar** but leaves conditions C1-A to C1-E open, and the PR is unmerged.
 
-This package therefore uses a **selection-neutral design**: it extracts and manifests the same reference-data layers for all four Week 1 candidates (C1–C4). Once SJ records AQ-01, MF filters the rows to the selected candidate and districts, replaces `[REGION]` with the versioned boundary, and confirms station-level records. Until then, this is a **pre-decision package**, not a selected-region package.
+This package therefore uses a **selection-neutral design**: it extracts and manifests the same reference-data layers for all four Week 1 candidates (C1–C4). It is aligned to the conditional C1 draft — the C1 districts and blocks are recorded, and the rows can be filtered to Baghpat, Shamli and Muzaffarnagar. It does **not** close C1-A (station-level well metadata are absent) or C1-D (no block geometry), and it does not make C1 an approved pilot. Once the gate result is recorded, MF filters the rows to the approved candidate and districts, replaces `[REGION]` with the versioned boundary, and confirms station-level records.
 
-`Target region TBD; placeholders used until selection by project lead.`
+`Target region TBD — conditional C1 draft; placeholders used until the gate result is recorded.`
 
 This package does not score or rank the candidates. Source availability is not groundwater stress, and a district aggregate is not a block value.
 
@@ -134,7 +134,7 @@ The full analysis is in the [data-quality note](AQS-W02-MF-data-quality-note.md)
 
 | ID | Severity | Finding |
 |---|---|---|
-| QF-01 | Blocker | No pilot region selected; package is selection-neutral until AQ-01 is recorded. |
+| QF-01 | Blocker | No pilot is approved; the conditional C1 draft is in an unmerged PR. The package stays selection-neutral and does not close C1-A or C1-D. |
 | QF-02 | High | All packaged groundwater and rainfall values are district aggregates, not block or station values. |
 | QF-03 | High | Groundwater coverage is four seasonal snapshots in one monitoring year, not a continuous or multi-year series. |
 | QF-04 | High | Analysed sample sizes range from 1 to 24; some district percentages rest on one well. |
@@ -161,6 +161,7 @@ The recorded run produced **0 blocking failures**. It confirmed:
 - groundwater depth minima do not exceed maxima, and depth-bin percentages sum to 100 ± 0.5;
 - all 56 candidate district–season rows are present with no duplicates;
 - Kanpur Nagar is labelled adjacent context and excluded from candidate totals;
+- the conditional C1 draft's selected candidate and core districts are consistent with the package's candidate map;
 - monthly rainfall sums reconcile to annual totals within 0.05 mm, including the monsoon and non-monsoon components;
 - well totals equal DW + PZ, and the statewide total is 838 + 356 = 1,194;
 - three groundwater and three rainfall spot checks match the transcribed source rows.
@@ -174,21 +175,25 @@ Two warnings were recorded and are treated as data limitations, not failures:
 
 The full output is in [`AQS-W02-MF-verification-results.md`](AQS-W02-MF-verification-results.md).
 
-## 7. How to use this package after AQ-01
+## 7. How to use this package after the gate
 
-1. **Filter** the three CSVs to the selected candidate and its districts; drop the adjacent-context row.
-2. **Replace** `[REGION]` with the versioned boundary supplied by SJ; record the boundary CRS separately.
-3. **Confirm station-level records** in Annexure-I for the selected districts before making any station-level or block-level statement.
+If the conditional C1 decision is ratified, the filter set is **Baghpat, Shamli and Muzaffarnagar**; the blocks named by SJ are Binauli, Khekra, Pilana, Shamli, Unn and Bhaghara, but this package has **no block assignment** for them.
+
+1. **Filter** the three CSVs to the approved candidate and its districts (for C1: Baghpat, Shamli, Muzaffarnagar); drop the adjacent-context row.
+2. **Replace** `[REGION]` with the versioned boundary supplied by MF/SJ; record the boundary CRS separately.
+3. **Confirm station-level records** in Annexure-I for the selected districts before making any station-level or block-level statement. This is what C1-A requires and this package does not supply.
 4. **Reconcile** the analysed-count versus inventory-total discrepancies for the selected districts.
 5. **Version** the filtered package as `1.1.0` (or the next agreed version) and update the manifest, hashes and changelog.
 6. **Hand off** the filtered manifest and quality note to AC for contract v1 and to AV for temporal matching with Sentinel-1 acquisitions.
 
-Do not relabel the package as “selected region” before step 1–3 are complete.
+Do not relabel the package as “selected region” before steps 1–3 are complete. Do not state that this package closes C1-A or C1-D.
 
 ## 8. Claim boundary
 
 This package does **not** establish:
 
+- that the conditional C1 decision is an approved pilot;
+- that this package closes C1-A or C1-D;
 - that any candidate area is under groundwater stress;
 - that groundwater levels are declining over a multi-year period;
 - that land is subsiding or that an aquifer is compacting;
@@ -202,7 +207,9 @@ It establishes only that specific CGWB district tables were located, extracted, 
 
 | Item | Owner | Needed by | What is missing |
 |---|---|---|---|
-| AQ-01 — select pilot region or record no-go/conditional | SJ; MF and AV supply evidence | 2026-12-06 | Decision and versioned boundary |
+| AQ-01 — ratify or reject the conditional C1 decision | SJ; MF and AV supply evidence | 2026-12-06 | Gate result; C1-A to C1-E status; versioned boundary |
+| C1-A — station-level reference records | MF | 2026-12-06 | Station coordinates, datum, screen depth, aquifer, record length, missingness; not supplied by this district package |
+| C1-D — versioned block boundary | MF | 2026-12-06 | Block polygons, CRS and name-matching table; not supplied by this package |
 | AQ-03 — confirm accessible groundwater, rainfall, geology and aquifer records | MF | 2026-12-06 | Station-level series, coordinates, screen depth, aquifer, access terms |
 | AQ-05 — freeze contract fields, units, CRS and missing-value rules | AC, with MF/AV/AP | 2026-12-06 | Canonical units, CRS, missing-value vocabulary |
 | AQ-06 — decide whether ground data support validation | MF | 2026-12-20 | Station-level matching and uncertainty assessment |

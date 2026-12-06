@@ -10,7 +10,7 @@
 
 ## 1. Scope of this note
 
-This note records the quality checks applied to the first reference-data package for AQS-W02-MF. The package covers candidates C1–C4 because AQ-01 (pilot-region selection) is still open and AQS-W02-SJ is Not Started. The note does **not** select a region, score a candidate, validate a method, or interpret deformation.
+This note records the quality checks applied to the first reference-data package for AQS-W02-MF. The package covers candidates C1–C4 because no pilot is approved: AQ-01 has a conditional C1 draft in SJ's open, unmerged PR #10 (decision `AQ-01-2026-12-03`). The note does **not** select a region, score a candidate, validate a method, or interpret deformation. It also does not close C1-A (station-level metadata) or C1-D (block boundary).
 
 The package packages three CGWB-derived tables:
 
@@ -33,6 +33,7 @@ The script is Python standard library only. It verifies the manifest, file hashe
 | Check group | Result |
 |---|---|
 | Manifest parses; required keys, dataset count and claim boundary present | PASS |
+| Conditional draft candidate and core districts are consistent with the candidate map | PASS |
 | Declared files exist and SHA-256 hashes match | PASS |
 | Raw input extract is declared and its SHA-256 matches | PASS |
 | CSV headers, row widths and expected row counts (60 / 15 / 16) | PASS |
@@ -164,11 +165,12 @@ Depth range is the minimum and maximum printed depth across the four seasons, no
 
 **Next actions:**
 
-1. SJ records AQ-01; MF filters this package to the selected candidate and districts.
-2. MF extracts Annexure-I station identifiers, coordinates, screen depths, aquifer and season values for the selected districts.
+1. SJ records the AQ-01 gate result on the conditional C1 draft; if ratified, MF filters this package to Baghpat, Shamli and Muzaffarnagar.
+2. MF extracts Annexure-I station identifiers, coordinates, screen depths, aquifer and season values for the selected districts (C1-A). This is not supplied by the current package.
 3. MF reconciles the analysed-count versus inventory-total discrepancies.
 4. MF obtains a multi-year IMD rainfall product and documents its grid, CRS and method.
 5. MF confirms access and redistribution terms for every source; AC freezes canonical units and missing-value codes in contract v1.
 6. AV supplies the Sentinel-1 scene manifest so rainfall and groundwater dates can be matched to acquisition dates.
+7. MF/SJ produce the versioned block boundary and name-matching table (C1-D). This is not supplied by the current package.
 
 **End state:** this note records what the package can and cannot support. It does not select a region, validate deformation, or support a well-failure claim.

@@ -15,8 +15,24 @@
     "decision_question": "AQ-01",
     "decision_owner": "SJ",
     "decision_due": "2026-12-06",
-    "package_design": "selection-neutral across candidates C1-C4",
-    "use_after_decision": "Filter rows to the selected candidate and districts, replace [REGION] with the versioned boundary, and confirm station-level records before describing this as a selected-region package.",
+    "draft_decision": {
+      "status": "conditional_draft_unmerged",
+      "source": "SJ open PR #10, deliverables/week-02/AQS-W02-SJ-pilot-decision.md (head c7a0c19)",
+      "decision_id": "AQ-01-2026-12-03",
+      "selected_candidate": "C1",
+      "core_districts": ["Baghpat", "Shamli", "Muzaffarnagar"],
+      "core_blocks": ["Binauli", "Khekra", "Pilana", "Shamli", "Unn", "Bhaghara"],
+      "conditions_open": [
+        "C1-A station-level reference records",
+        "C1-B Sentinel-1 coherence test",
+        "C1-C validation or data-access route",
+        "C1-D versioned block boundary",
+        "C1-E common study period"
+      ],
+      "package_effect": "This package supplies district-level C1 context and can be filtered to Baghpat, Shamli and Muzaffarnagar. It does not close C1-A because it has no station-level metadata, and it does not close C1-D because it has no block geometry. C1 is not an approved pilot."
+    },
+    "package_design": "selection-neutral across candidates C1-C4, aligned to the conditional C1 draft",
+    "use_after_decision": "If the conditional C1 decision is ratified, filter rows to Baghpat, Shamli and Muzaffarnagar, drop Kanpur Nagar, replace [REGION] with the versioned boundary, and confirm station-level records before describing this as a selected-region package.",
     "candidates": [
       {
         "id": "C1",
@@ -550,9 +566,9 @@
     {
       "id": "QF-01",
       "severity": "blocker",
-      "finding": "No pilot region has been selected, so this package cannot yet satisfy the literal 'for selected region' wording.",
-      "evidence": "AQ-01 is open and AQS-W02-SJ is Not Started as of 2026-12-06.",
-      "action": "After SJ records AQ-01, filter this package to the selected candidate and districts and confirm station-level records. Keep the selection-neutral label until then."
+      "finding": "No pilot region is approved, so this package cannot yet satisfy the literal 'for selected region' wording.",
+      "evidence": "AQ-01 has a conditional C1 draft in open PR #10 (AQS-W02-SJ-pilot-decision.md, 2026-12-03), but the PR is unmerged and conditions C1-A to C1-E remain open.",
+      "action": "If the conditional C1 decision is ratified, filter this package to Baghpat, Shamli and Muzaffarnagar. Do not describe C1 as an approved pilot or claim that this package closes C1-A or C1-D."
     },
     {
       "id": "QF-02",
@@ -657,6 +673,8 @@
   ],
   "claim_boundary": [
     "No pilot region is selected in this package.",
+    "The conditional C1 decision is a draft in an unmerged PR, not an approved pilot.",
+    "This package does not close C1-A (station-level reference records) or C1-D (versioned block boundary).",
     "No groundwater-stress trend is asserted from the four seasonal snapshots.",
     "No land subsidence, InSAR deformation or aquifer compaction is measured or claimed.",
     "No satellite-to-ground validation is performed or claimed.",
@@ -680,15 +698,16 @@
       "depth-bin percentages sum to 100 within 0.5 percentage points",
       "well totals equal dug wells plus piezometers",
       "all expected candidate district-season rows are present",
+      "the conditional draft's selected candidate and core districts are consistent with the candidate map",
       "adjacent context is labelled and excluded from candidate totals"
     ],
     "status": "passed",
     "run_date": "2026-12-06",
     "python_version": "3.11.18",
-    "pass_count": 43,
+    "pass_count": 44,
     "warn_count": 2,
     "fail_count": 0,
-    "total_count": 45
+    "total_count": 46
   },
   "changelog": [
     {

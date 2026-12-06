@@ -14,7 +14,7 @@ SJ draft submitted 2026-11-21; review at the 2026-11-29 gate. Checkbox stays ope
 
 ## Week 2 — Nov 30–Dec 6
 
-MF selection-neutral draft submitted 2026-12-06; it requires filtering after AQ-01. Checkbox stays open until the evidence is reviewed.
+MF selection-neutral draft submitted 2026-12-06; aligned to the conditional C1 draft and requires filtering after the AQ-01 gate. Checkbox stays open until the evidence is reviewed.
 
 - [ ] AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ)
 - [ ] AQS-W02-MF — Reference-data package for selected region (MF) — **In Review** · [package](../deliverables/week-02/AQS-W02-MF-reference-data-package.md)

@@ -176,6 +176,23 @@ def check_manifest() -> dict | None:
     else:
         record("FAIL", "raw inputs are documented", f"incomplete: {raw_missing}")
 
+    draft = manifest.get("selection_state", {}).get("draft_decision")
+    if draft:
+        candidate = draft.get("selected_candidate")
+        core = set(draft.get("core_districts", []))
+        if candidate in EXPECTED_CANDIDATES and core and core <= EXPECTED_CANDIDATES[candidate]:
+            record(
+                "PASS",
+                "conditional draft is consistent with candidate districts",
+                f"{candidate}: {', '.join(sorted(core))}",
+            )
+        else:
+            record(
+                "FAIL",
+                "conditional draft is consistent with candidate districts",
+                f"{candidate}: {sorted(core)}",
+            )
+
     return manifest
 
 
