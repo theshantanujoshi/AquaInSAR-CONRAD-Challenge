@@ -16,6 +16,14 @@ This register separates unresolved choices from established project context. No 
 | AQ-10 | What field interviews or external expert/partner access is feasible, and what can those interviews substantiate? | MF for hydrogeology/validation; AP for customer discovery; SJ for connections | Jan 3 | Interview/outreach log, methods, and clear separation of expert/user testimony from measurement validation. |
 | AQ-11 | What does `Project_Details.pdf` specify, and does it add constraints or approved facts missing from the user-provided master context? | SJ | Week 1 | Reviewed PDF text and any applicable source references. |
 
+## Decision updates
+
+**2026-12-03 — AQ-01:** Recorded as **Conditional select C1** (rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar) under decision ID `AQ-01-2026-12-03`. This is not an approved pilot: conditions C1-A to C1-E (station-level well metadata, Sentinel-1 archive/coherence test, validation/data-access route, versioned boundary, common study period) must close at the 2026-12-06 gate. Full record: [AQS-W02-SJ pilot decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) and [ADR-0002](decisions/0002-conditional-pilot-selection.md).
+
+**2026-12-03 — AQ-02:** Resolved for the working deadline: **January 7, 2027, 11:59 PM Central Time (CST, UTC−6)**, converting to **January 8, 2027, 11:29 AM IST**. The general overview's January 8 date conflicts with the Student Guide, Innovation Stage page, and calendar; the team will use January 7 and confirm the portal display. Official sources are preserved in [deliverables/week-02/sources](../deliverables/week-02/sources/README.md); the owner map is in [the official checklist](../deliverables/week-02/AQS-W02-SJ-official-checklist.md).
+
+**2026-12-03 — AQ-05:** Still open. AC must use MF's reference-data manifest and AV's scene manifest to freeze CRS, fields, units, missing-value rules, and exchange formats; the pilot decision provisionally proposes EPSG:4326 for exchange and EPSG:32643 for analysis pending that contract.
+
 ## Current baseline
 
-The pilot district, datasets, CRS, processing stack, model type, customer demand, pricing, operational alert behavior, and validation results are not established in the repository. The [weekly plan](../tasks/plan.md) assigns the first evidence-gathering tasks. Update this register when a decision is supported by reviewed evidence; preserve the evidence link and decision date.
+The pilot is **conditionally selected** as C1 (rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar) under `AQ-01-2026-12-03`; it is not an approved pilot. Datasets, CRS, processing stack, model type, customer demand, pricing, operational alert behavior, and validation results are not yet established. The [weekly plan](../tasks/plan.md) assigns the evidence-gathering tasks. Update this register when a decision is supported by reviewed evidence; preserve the evidence link and decision date.

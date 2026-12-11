@@ -77,6 +77,6 @@ The overall `FAIL` is correct detector behaviour. It is **not** a finding about 
 5. `Project_Details.pdf` is still absent (AQ-11).
 6. CI workflow now runs both W1 and W2 checks; enabling it as a required status check remains a repository-settings action for the team.
 
-## PR review verification ? 2026-12-11
+## PR review verification - 2026-12-11
 
 Five new regression tests reproduced duplicate-header/row-overflow data loss, rejection of valid no-value reason maps, invalid batch-config handling, and report output overwriting input/config/contract files. The tests failed before the fixes and pass afterward. Current unittest results: **47 W2 tests passed; 58 W1 tests passed**. Contract check passes with no issues. These are software checks on synthetic fixtures only; real station/scene ingestion remains unevidenced.

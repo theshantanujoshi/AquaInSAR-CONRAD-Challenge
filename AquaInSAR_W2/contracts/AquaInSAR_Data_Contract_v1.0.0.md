@@ -270,6 +270,6 @@ The JSON companion is the canonical machine-readable definition. Dataset IDs, fi
 - This contract does not define validation, risk or forecast outputs.
 - Passing validation means structural consistency only, not scientific validity or comparability.
 
-## PR review corrections ? 2026-12-11
+## PR review corrections - 2026-12-11
 
 VR-001 rejects ambiguous duplicate headers and surplus row values. VR-016 reason maps include conditionally empty measurement fields, consistent with VR-013. These corrections preserve the draft v1.0.0 identifiers; no production data or published contract release is changed.

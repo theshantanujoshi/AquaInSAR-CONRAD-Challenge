@@ -14,11 +14,15 @@ SJ draft submitted 2026-11-21; review at the 2026-11-29 gate. Checkbox stays ope
 
 ## Week 2 — Nov 30–Dec 6
 
-- [ ] AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ)
-- [ ] AQS-W02-MF — Reference-data package for selected region (MF)
+SJ delivery submitted 2026-12-03; decision gate and conditions at 2026-12-06. The decision is a **conditional selection**, not an approved pilot; checkboxes stay open until the conditions are reviewed.
+
+MF selection-neutral package is also In Review; district aggregates do not close C1-A or C1-D.
+
+- [ ] AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ) — **In Review** · [decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) · [checklist and cutoff](../deliverables/week-02/AQS-W02-SJ-official-checklist.md) · [ADR-0002](../docs/decisions/0002-conditional-pilot-selection.md)
+- [ ] AQS-W02-MF — Reference-data package for selected region (MF) — **In Review** · [package](../deliverables/week-02/AQS-W02-MF-reference-data-package.md)
 - [ ] AQS-W02-AV — Sentinel-1 scenes and repeatable processing setup (AV)
-- [ ] AQS-W02-AC — Final data contract and ingest quality checks (AC)
-- [ ] AQS-W02-AP — Initial user interviews and refined user flow (AP)
+- [ ] AQS-W02-AC — Final data contract and ingest quality checks (AC) — **In Review** · [contract/checker package](../AquaInSAR_W2/README.md); reviewed software passes 47 W2 tests, with a synthetic-only sample and real station/scene inputs still unavailable.
+- [ ] AQS-W02-AP — Initial user interviews and refined user flow (AP) — **In Review** · [package/checklist](../deliverables/week-02/ap/AQS-W02-AP-completion-checklist.md); interviews and consented notes remain Blocked, with zero completed interviews.
 
 ## Week 3 — Dec 7–13
 

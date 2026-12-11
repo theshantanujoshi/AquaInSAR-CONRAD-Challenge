@@ -18,8 +18,8 @@ This register explains why AQS-DC v1.0.0 contains adopted-provisional values rat
 
 ## Evidence status
 
-- **OBSERVED:** the current checked-out tree contains no MF Week 2 reference-data package and no AV Week 2 scene manifest.
-- **OBSERVED (unmerged branch):** `origin/sj/week2-pilot-decision` contains ADR-0002, a conditional C1 pilot decision, and an official competition checklist. These values are cited as provisional in the contract but are not treated as approved in this branch.
+- **OBSERVED (integration review 2026-12-11):** MF's Week 2 district-aggregate package is integrated. It does not supply the station-level records or geometry required by GAP-01/02. AV's scene manifest remains absent. The synthetic ingest sample is not a real-input run.
+- **OBSERVED (integration review 2026-12-11):** SJ's ADR-0002, conditional C1 decision and official checklist are integrated. Their provisional values are not a completed scientific gate or confirmed conventions.
 - **CONFIRMED:** the project requires evidence-first claims; deformation is an observation, groundwater stress is an interpretation, and prediction requires validation that does not exist.
 
 ## Handling rule

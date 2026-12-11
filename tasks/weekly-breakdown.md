@@ -43,6 +43,8 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ)
 
+**Delivery status (2026-12-03):** all four subtasks drafted in [the pilot decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) and [official checklist](../deliverables/week-02/AQS-W02-SJ-official-checklist.md). The decision is **Conditional select C1** (AQ-01-2026-12-03); conditions C1-A to C1-E are open until the 2026-12-06 gate. Checkboxes remain open until that review, per the repository rule. AV's W01 archive screen was not available, so Dimension 3 is `U` for every candidate and no unconditional selection is claimed.
+
 - [ ] **AQS-W02-SJ-01:** Compare candidate evidence against the W01 rubric with MF and AV; identify missing evidence separately from low scores.
 - [ ] **AQS-W02-SJ-02:** Select the pilot region or record a no-go/conditional decision if the evidence is inadequate; document rejected alternatives and uncertainty.
 - [ ] **AQS-W02-SJ-03:** Write the research question and scope for the selected region, including what the project will not claim.
@@ -64,12 +66,16 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W02-AC — Final data contract and ingest quality checks (AC)
 
+**Review update (2026-12-11):** all four subtasks are In Review in [AC's W02 package](../AquaInSAR_W2/README.md). The versioned schema, runnable checks and synthetic sample report are delivered; 47 W2 tests pass after review fixes. This does not confirm scientific conventions or demonstrate real station/scene ingestion. MF's district aggregates are not well-level records.
+
 - [ ] **AQS-W02-AC-01:** Update the W01 contract using MF's reference-data and AV's scene manifests; freeze required fields and accepted formats.
 - [ ] **AQS-W02-AC-02:** Implement an ingest step that loads the available manifests/reference records and preserves source identifiers and provenance.
 - [ ] **AQS-W02-AC-03:** Add checks for schema, units, timestamps, CRS/spatial bounds, missing values, and duplicate or invalid records.
 - [ ] **AQS-W02-AC-04:** Run the workflow on a representative sample, save its quality report, and document every detected issue without silently imputing data.
 
 ### AQS-W02-AP — Initial user interviews and refined user flow (AP)
+
+**Review update (2026-12-11):** [AP package](../deliverables/week-02/ap/AQS-W02-AP-completion-checklist.md) is In Review. Subtasks 01/02 remain Blocked: materials are prepared, but no recruitment, interviews or consented records are evidenced. Subtasks 03/04 supply the gap report and refined static flow; neither establishes customer demand.
 
 - [ ] **AQS-W02-AP-01:** Recruit interviewees across relevant user types and conduct at least three interviews where access permits.
 - [ ] **AQS-W02-AP-02:** Record interview notes with consent and privacy handled; separate direct statements from the team's interpretation.

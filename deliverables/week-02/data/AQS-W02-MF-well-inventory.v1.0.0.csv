@@ -1,0 +1,17 @@
+candidate_id,candidate_label,district,district_role,dug_wells,piezometers,total_stations,source_id,source_table,source_page,source_line,notes
+C1,Western UP sugarcane/intensive-irrigation belt,Baghpat,candidate,13,0,13,S3,Table 1,36,1344,Printed PZ cell is blank; printed total equals the DW count.
+C1,Western UP sugarcane/intensive-irrigation belt,Meerut,candidate,1,11,12,S3,Table 1,38,1406,
+C1,Western UP sugarcane/intensive-irrigation belt,Muzaffarnagar,candidate,2,5,7,S3,Table 1,38,1409,
+C1,Western UP sugarcane/intensive-irrigation belt,Saharanpur,candidate,7,6,13,S3,Table 1,38,1415,
+C1,Western UP sugarcane/intensive-irrigation belt,Shamli,candidate,3,0,3,S3,Table 1,38,1418,Printed PZ cell is blank; printed total equals the DW count.
+C2,Delhi-NCR UP rural fringe,Gautam Buddha Nagar,candidate,5,0,5,S3,Table 1,37,1372,Printed PZ cell is blank; printed total equals the DW count.
+C2,Delhi-NCR UP rural fringe,Ghaziabad,candidate,3,0,3,S3,Table 1,37,1373,Printed PZ cell is blank; printed total equals the DW count.
+C2,Delhi-NCR UP rural fringe,Hapur,candidate,3,0,3,S3,Table 1,37,1378,Table 1 uses Hapur; rainfall Table 2 prints Mahamaya Nagar. Printed PZ cell is blank.
+C3,Central UP alluvial agricultural belt,Hardoi,candidate,14,8,22,S3,Table 1,37,1379,
+C3,Central UP alluvial agricultural belt,Unnao,candidate,19,5,24,S3,Table 1,38,1425,
+C3,Central UP alluvial agricultural belt,Kanpur Dehat,candidate,8,1,9,S3,Table 1,37,1385,
+C3,Central UP alluvial agricultural belt,Lucknow,candidate,6,16,22,S3,Table 1,37,1392,
+C3,Central UP alluvial agricultural belt,Kanpur Nagar,adjacent_context,14,1,15,S3,Table 1,37,1386,Adjacent urban context only; excluded from C3 candidate totals.
+C4,Bundelkhand hard-rock contrast,Jhansi,candidate,20,1,21,S3,Table 1,37,1383,
+C4,Bundelkhand hard-rock contrast,Lalitpur,candidate,19,3,22,S3,Table 1,37,1391,
+ALL,Statewide cross-check,Uttar Pradesh,statewide_cross_check,838,356,1194,S3,Table 1,38,1427,Grand total; statewide cross-check only and not a candidate-region total.

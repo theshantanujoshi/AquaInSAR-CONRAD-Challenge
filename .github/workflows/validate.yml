@@ -52,3 +52,8 @@ jobs:
             --contract AquaInSAR_W2/contracts/AquaInSAR_Data_Contract_v1.0.0.json
           python -m unittest discover -s AquaInSAR_W2/tests -v
           python -m compileall -q AquaInSAR_W2/src AquaInSAR_W2/scripts AquaInSAR_W2/tests
+
+      - name: Validate MF Week 2 reference package
+        run: |
+          python deliverables/week-02/tools/check_w02_mf_package.py
+          python -m unittest discover -s deliverables/week-02/tools -p 'test_mf_*.py' -v

@@ -11,7 +11,7 @@
 - Offline deterministic tests and a **synthetic-only sample report** produced by the real checker.
 - A gap register and a QA report recording actual commands and outcomes.
 
-This package is **not** a processing pipeline, deformation product, validation, dashboard, or forecast. No real MF/AV manifest, Sentinel-1 scene, deformation measurement or groundwater observation exists in the checked-out tree. Synthetic fixtures are labelled `SYNTHETIC_TEST` and are never presented as AquaInSAR observations.
+This package is **not** a processing pipeline, deformation product, validation, dashboard, or forecast. The checker sample uses no real MF/AV station or scene inputs. MF's separately packaged district aggregates cannot be relabelled as well observations. Synthetic fixtures are labelled `SYNTHETIC_TEST` and are never presented as AquaInSAR observations.
 
 ## Contract status: v1.0.0 with adopted-provisional values
 
@@ -24,7 +24,7 @@ v1.0.0 is final for schema structure, validation rules, report format and datase
 | Study period | `2017-01-01..2026-12-31`, min 24 months | SJ W02 pilot decision | AV with MF |
 | Canonical units | `mm`, `m_bgl`, `mm` | W1 proposal adopted for W2 | AC with MF/AV |
 
-The SJ pilot decision currently exists on `origin/sj/week2-pilot-decision`; it is not merged into this branch. Its provisional values are recorded here but are not treated as confirmed facts. Pending items (C1 boundary geometry, MF station manifest, AV scene manifest, validation route) are listed in `reports/W2_Data_Availability_Gap_Register.md`.
+The SJ pilot decision is integrated, but its provisional values are not confirmed facts. MF's integrated Week 2 package supplies district summaries, not the missing station-level records or boundary geometry required for the well schema. Pending items (C1 boundary geometry, MF station manifest, AV scene manifest, validation route) are listed in `reports/W2_Data_Availability_Gap_Register.md`.
 
 ## Directory
 
