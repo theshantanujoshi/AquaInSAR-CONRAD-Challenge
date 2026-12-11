@@ -97,7 +97,7 @@
       "path": "deliverables/week-02/data/AQS-W02-MF-rainfall-2023.v1.0.0.csv",
       "role": "data",
       "format": "CSV",
-      "sha256": "7FCC431ED06537EE0C40EEB1C8B67266471902B8E2735116AC6040C9CB795A57"
+      "sha256": "B6690E1A223C9F6791F0350037B6512C15890436FE213807F00A3204DE670426"
     },
     {
       "path": "deliverables/week-02/data/AQS-W02-MF-well-inventory.v1.0.0.csv",
@@ -318,8 +318,8 @@
         "aggregation_level": "district",
         "station_level": false,
         "internal_reconciliation": "monthly values, annual total, monsoon and non-monsoon components were checked for consistency within 0.05 mm after allowing for printed rounding",
-        "missing_rows": ["Shamli has no separate district row in Table 2"],
-        "alias_rows": ["Hapur is printed as Mahamaya Nagar in Table 2"],
+        "missing_rows": ["Shamli and Hapur have no verified separate district rows in Table 2"],
+        "alias_rows": ["Unsupported Mahamaya Nagar-to-Hapur crosswalk removed on 2026-12-11; Hapur is Missing"],
         "notes": [
           "One calendar year is not a rainfall climatology or a trend.",
           "The table is a district-level gridded product, not a rain-gauge station series.",
@@ -330,7 +330,7 @@
       "gaps": [
         "No multi-year rainfall series in this package.",
         "No station-level or grid-cell rainfall values.",
-        "No Shamli row; do not substitute a neighbouring district.",
+        "No verified Shamli or Hapur row; do not substitute another district.",
         "No documented method for the gridded product, no CRS, and no uncertainty field.",
         "No temporal matching to groundwater or satellite observations."
       ]
@@ -601,9 +601,9 @@
     {
       "id": "QF-06",
       "severity": "medium",
-      "finding": "The rainfall table has a missing candidate district and a district alias.",
-      "evidence": "Shamli has no separate row in CGWB Table 2; Hapur is printed as Mahamaya Nagar.",
-      "action": "Do not substitute another district for Shamli. Verify the alias and obtain an IMD district series before matching rainfall to the selected region."
+      "finding": "Rainfall is missing for Shamli and Hapur; an unsupported district crosswalk was removed.",
+      "evidence": "Shamli has no separate row; line 1574 is labelled Mahamaya Nagar, not Hapur. No authoritative district crosswalk is supplied.",
+      "action": "Do not substitute another district for Shamli or Hapur. Obtain verified district series before matching rainfall to the selected region."
     },
     {
       "id": "QF-07",
@@ -638,7 +638,7 @@
       "severity": "medium",
       "finding": "The Week 1 candidate matrix printed Saharanpur 2023 rainfall as 863.35 mm, which is Sant Kabir Nagar's total in CGWB Table 2.",
       "evidence": "Table 2, printed p. 44: Saharanpur is 1,313.1 mm (extracted line 1596); Sant Kabir Nagar is 863.35 mm (line 1597). Saharanpur's monthly sum is 1,313.07 mm, monsoon 1,110.71 mm, non-monsoon 202.36 mm.",
-      "action": "Week 1 matrix corrected to 1,313.1 mm on 2026-12-06 with a dated correction note. All other candidate rainfall values were re-checked against Table 2 and matched."
+      "action": "Week 1 matrix corrected to 1,313.1 mm on 2026-12-06 with a dated correction note. The earlier numeric-only cross-check did not verify the Hapur identity; the 2026-12-11 review removed that unsupported assignment."
     }
   ],
   "pending_or_unverified_sources": [

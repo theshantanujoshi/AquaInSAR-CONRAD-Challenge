@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -344,8 +345,32 @@ def check_groundwater(rows: list[dict[str, str]]) -> None:
     record("PASS" if not spot_failures else "FAIL", "groundwater spot checks", "; ".join(spot_failures) or "3 rows match")
 
 
+def rainfall_provenance_errors(rows: list[dict[str, str]]) -> list[str]:
+    """Reject district assignments not supported by the preserved source row."""
+    raw = (ROOT / "deliverables/week-02/raw/AQS-W02-MF-cgwb-up-yearbook-2023-24.extracted-text.txt").read_text(encoding="utf-8").splitlines()
+    errors = []
+    for row in rows:
+        if row["data_status"] != "Available":
+            continue
+        try:
+            index = int(row["source_line"]) - 1
+            if not 0 <= index < len(raw):
+                raise ValueError("source line outside extract")
+            # Gautam Buddha Nagar wraps onto the preceding line in Table 2.
+            source = " ".join(raw[max(0, index - 1):index + 1])
+            normalise = lambda value: re.sub(r"[^a-z]", "", value.lower())
+            if normalise(row["district"]) not in normalise(source):
+                errors.append(f"{row['district']}: source line {index + 1} does not establish this district")
+        except (ValueError, KeyError):
+            errors.append(f"{row['district']}: invalid source line")
+    return errors
+
+
 def check_rainfall(rows: list[dict[str, str]]) -> None:
     section("Rainfall records")
+    provenance_errors = rainfall_provenance_errors(rows)
+    record("FAIL" if provenance_errors else "PASS", "rainfall district identity matches preserved source",
+           "; ".join(provenance_errors) or "all available rows")
 
     month_columns = ["jan_mm", "feb_mm", "mar_mm", "apr_mm", "may_mm", "jun_mm", "jul_mm", "aug_mm", "sep_mm", "oct_mm", "nov_mm", "dec_mm"]
     monsoon_columns = ["jun_mm", "jul_mm", "aug_mm", "sep_mm"]
@@ -382,8 +407,8 @@ def check_rainfall(rows: list[dict[str, str]]) -> None:
     record("PASS" if not non_monsoon_failures else "FAIL", "non-monsoon component reconciles", "; ".join(non_monsoon_failures) or f"{len(available)} rows")
 
     missing_rows = [row for row in rows if row["data_status"] == "Missing"]
-    if len(missing_rows) == 1 and missing_rows[0]["district"] == "Shamli":
-        record("PASS", "missing rainfall row is explicit", "Shamli marked Missing")
+    if len(missing_rows) == 2 and {row["district"] for row in missing_rows} == {"Shamli", "Hapur"}:
+        record("PASS", "missing rainfall row is explicit", "Shamli and Hapur marked Missing")
     else:
         record("FAIL", "missing rainfall row is explicit", f"{len(missing_rows)} missing rows")
 

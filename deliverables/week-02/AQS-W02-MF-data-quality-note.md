@@ -95,7 +95,7 @@ Possible explanations include different vintages, different station sets, or a t
 ### 3.4 District aliases and missing rows
 
 - **Shamli** has no separate row in the 2023 rainfall table. The package records it as `Missing`; it does not substitute another district.
-- **Hapur** is printed as **Mahamaya Nagar** in the rainfall table. Table 1 and the groundwater tables use Hapur. The alias is recorded; the values were not silently re-labelled without a note.
+- **Hapur** has no verified rainfall row. The row labelled **Mahamaya Nagar** is excluded because no authoritative crosswalk establishes that it represents Hapur.
 - The groundwater tables include **Kanpur Nagar** as adjacent urban context. It is labelled `adjacent_context`, excluded from C3 candidate totals, and must not be counted as a C3 district.
 
 ### 3.5 Units, CRS and geometry
@@ -128,7 +128,7 @@ These are **not interchangeable**. This package uses 1,194 because it matches th
 
 ### 3.8 Correction to the Week 1 rainfall value
 
-The Week 1 candidate matrix printed Saharanpur's 2023 rainfall as **863.35 mm**. Re-checking CGWB Table 2 shows that 863.35 mm is **Sant Kabir Nagar's** printed total (extracted line 1597). Saharanpur is **1,313.1 mm** (line 1596), with monthly sum 1,313.07 mm, monsoon 1,110.71 mm and non-monsoon 202.36 mm. The Week 1 cell has been corrected and a dated correction note added. All other candidate rainfall values in the Week 1 matrix were re-checked against Table 2 and matched.
+The Week 1 candidate matrix printed Saharanpur's 2023 rainfall as **863.35 mm**. Re-checking CGWB Table 2 shows that 863.35 mm is **Sant Kabir Nagar's** printed total (extracted line 1597). Saharanpur is **1,313.1 mm** (line 1596), with monthly sum 1,313.07 mm, monsoon 1,110.71 mm and non-monsoon 202.36 mm. The Week 1 cell has been corrected and a dated correction note added. The earlier numeric-only review missed the unsupported Hapur identity; that assignment is removed in the 2026-12-11 review below.
 
 ### 3.9 Claim boundary
 
@@ -150,7 +150,7 @@ The table combines the packaged inventory, seasonal analysed counts, depth range
 | C1 | Shamli | 3 / 0 / 3 | 1 / 1 / 2 / 2 | 5.36–24.90 | Missing | Single-well; no rainfall row |
 | C2 | Gautam Buddha Nagar | 5 / 0 / 5 | 5 / 4 / 5 / 4 | 2.08–43.18 | 446.88 | Deep outlier (43.18 mbgl) |
 | C2 | Ghaziabad | 3 / 0 / 3 | 1 / 2 / 1 / 1 | 5.46–21.25 | 533.97 | Single-well in three seasons |
-| C2 | Hapur | 3 / 0 / 3 | 3 / 2 / 2 / 2 | 3.09–20.00 | 873.29 | Rainfall printed as Mahamaya Nagar |
+| C2 | Hapur | 3 / 0 / 3 | 3 / 2 / 2 / 2 | 3.09–20.00 | Missing | No verified rainfall source row |
 | C3 | Hardoi | 14 / 8 / 22 | 23 / 16 / 21 / 21 | 0.15–16.57 | 732.14 | May analysed > inventory |
 | C3 | Unnao | 19 / 5 / 24 | 19 / 21 / 23 / 24 | 0.29–14.74 | 556.34 | — |
 | C3 | Kanpur Dehat | 8 / 1 / 9 | 6 / 9 / 11 / 11 | 1.26–20.39 | 485.92 | Nov/Jan analysed > inventory |
@@ -178,3 +178,7 @@ Depth range is the minimum and maximum printed depth across the four seasons, no
 7. MF/SJ produce the versioned block boundary and name-matching table (C1-D). This is not supplied by the current package.
 
 **End state:** this note records what the package can and cannot support. It does not select a region, validate deformation, or support a well-failure claim.
+
+## PR review correction ? 2026-12-11
+
+The saved Table 2 line 1574 is labelled **Mahamaya Nagar**, not Hapur. No authoritative crosswalk supports assigning its 873.29 mm total or monthly values to Hapur. Those derived values have been removed; Hapur and Shamli are explicitly Missing. The package now has 13 available rainfall rows and 89 available numeric records overall (60 groundwater, 13 rainfall, 16 inventory). The raw extract is unchanged and the rainfall CSV hash has been updated. A new checker verifies rainfall district identity against preserved source lines; two regression tests prevent the unsupported assignment from returning. Earlier numeric-only verification did not establish district identity.

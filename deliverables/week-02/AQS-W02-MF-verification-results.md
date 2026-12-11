@@ -109,7 +109,7 @@ These were checked during extraction and are recorded here for review:
 3. **Statewide well total.** The printed grand total is `838 356 1194`; the package reproduces it and the checker verifies 838 + 356 = 1,194.
 4. **Rainfall reconciliation.** Fourteen available district rows were summed across months and compared with the printed annual, monsoon and non-monsoon totals. Differences are confined to printed rounding (maximum 0.04 mm), within the 0.05 mm tolerance.
 5. **Cross-check with the Week 1 matrix.** Packaged district counts and 2023 rainfall values were compared with the Week 1 candidate matrix. All matched except **Saharanpur**, where the Week 1 matrix printed 863.35 mm — Sant Kabir Nagar's total in Table 2, extracted line 1597. The verified Saharanpur total is 1,313.1 mm (line 1596); the Week 1 cell was corrected on 2026-12-06 with a dated note. Examples that matched: Meerut 1/11/12 wells and 1,101.1 mm rainfall; Hardoi 14/8/22 wells and 732.14 mm rainfall.
-6. **Alias and missing-row handling.** Shamli is recorded as `Missing` in rainfall, not filled from a neighbour; Hapur is recorded with the Mahamaya Nagar alias note.
+6. **Alias and missing-row handling.** Shamli is recorded as `Missing` in rainfall, not filled from a neighbour; Hapur was originally assigned the Mahamaya Nagar row; the 2026-12-11 correction below removes that unsupported identity mapping.
 7. **Claim boundary review.** The package and manifest were checked to ensure they do not assert a trend, subsidence, validation, risk or prediction.
 
 ## What the checker does not verify
@@ -129,3 +129,13 @@ python deliverables/week-02/tools/check_w02_mf_package.py
 ```
 
 It exits `0` when all blocking checks pass and `1` when any fails. The data files' SHA-256 hashes are recorded in the manifest, so an accidental edit is detected on the next run.
+
+## PR review verification ? 2026-12-11 (supersedes original run)
+
+Removed the unsupported Mahamaya Nagar-to-Hapur rainfall assignment. Hapur and Shamli are Missing; 13 rainfall rows remain available. The raw source extract is unchanged. The new district-identity test failed on the original Hapur row and passes after correction; an adversarial fixture also confirms the crosswalk is rejected.
+
+- `python deliverables/week-02/tools/check_w02_mf_package.py`: **PASS=45 WARN=2 FAIL=0 TOTAL=47**.
+- `python -m unittest discover -s deliverables/week-02/tools -p test_mf_provenance.py`: **2 tests passed**.
+- Rainfall CSV SHA-256 matches the updated manifest; all declared hashes pass.
+
+The two original coverage warnings remain. Neither district aggregates nor these software checks close C1-A/C1-D or demonstrate satellite feasibility.

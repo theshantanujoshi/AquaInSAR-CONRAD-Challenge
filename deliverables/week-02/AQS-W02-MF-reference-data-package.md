@@ -26,7 +26,7 @@ This package does not score or rank the candidates. Source availability is not g
 | File | Role | Contents |
 |---|---|---|
 | [`data/AQS-W02-MF-groundwater-level-summary.v1.0.0.csv`](data/AQS-W02-MF-groundwater-level-summary.v1.0.0.csv) | Data | 60 district–season rows (56 candidate + 4 adjacent context) from CGWB Tables 4–7 |
-| [`data/AQS-W02-MF-rainfall-2023.v1.0.0.csv`](data/AQS-W02-MF-rainfall-2023.v1.0.0.csv) | Data | 15 district rows of 2023 monthly/annual rainfall; one explicit missing row (Shamli) |
+| [`data/AQS-W02-MF-rainfall-2023.v1.0.0.csv`](data/AQS-W02-MF-rainfall-2023.v1.0.0.csv) | Data | 15 district rows of 2023 monthly/annual rainfall; two explicit missing rows (Shamli and Hapur) |
 | [`data/AQS-W02-MF-well-inventory.v1.0.0.csv`](data/AQS-W02-MF-well-inventory.v1.0.0.csv) | Data | 15 district rows plus the statewide 1,194-station cross-check from CGWB Table 1 |
 | [`manifest/AQS-W02-MF-dataset-manifest.v1.0.0.json`](manifest/AQS-W02-MF-dataset-manifest.v1.0.0.json) | Manifest | Dataset IDs, versions, source links, variables, units, coverage, CRS notes, permissions, provenance, quality gaps |
 | [`AQS-W02-MF-data-quality-note.md`](AQS-W02-MF-data-quality-note.md) | Quality note | Missing periods, sample-size limits, count inconsistencies, aliases, units, access, claim boundary |
@@ -71,7 +71,7 @@ These are district summary ranges. They do not show a trend, a block-level condi
 
 **Source:** CGWB, *Ground Water Year Book of Uttar Pradesh 2023-24*, Table 2 (printed pp. 42–44). The chapter text states that district monthly gridded rainfall data were collected from the **India Meteorological Department (IMD)** and **India WRIS**.
 
-**What was extracted:** January–December 2023 monthly rainfall, annual total, monsoon total (June–September) and non-monsoon total for 13 candidate districts with a printed row, plus Kanpur Nagar as adjacent context (14 available rows in total). Shamli has no separate row in Table 2 and is recorded as `Missing`; Hapur is printed as **Mahamaya Nagar**.
+**What was extracted:** January–December 2023 monthly rainfall, annual total, monsoon total (June–September) and non-monsoon total for 12 candidate districts with a verified source row, plus Kanpur Nagar as adjacent context (13 available rows in total). Shamli and Hapur are recorded as `Missing`. The former assignment of the Mahamaya Nagar row to Hapur had no evidenced crosswalk and was removed in review on 2026-12-11.
 
 **Units:** millimetres (mm). District-level gridded product, not a rain-gauge station series.
 
@@ -139,7 +139,7 @@ The full analysis is in the [data-quality note](AQS-W02-MF-data-quality-note.md)
 | QF-03 | High | Groundwater coverage is four seasonal snapshots in one monitoring year, not a continuous or multi-year series. |
 | QF-04 | High | Analysed sample sizes range from 1 to 24; some district percentages rest on one well. |
 | QF-05 | High | Analysed-well counts exceed the Table 1 inventory in seven district-seasons. |
-| QF-06 | Medium | Shamli has no rainfall row; Hapur is printed as Mahamaya Nagar. |
+| QF-06 | Medium | Shamli and Hapur have no verified rainfall rows; the unsupported Mahamaya Nagar-to-Hapur assignment was removed. |
 | QF-07 | Medium | Rainfall is one year of district gridded data, not a station series or climatology. |
 | QF-08 | Medium | Units are consistent within tables but differ across datasets; no CRS or geometry is included. |
 | QF-09 | Medium | Access is public but redistribution terms are not stated; station-level routes remain unverified. |
@@ -167,7 +167,7 @@ The recorded run produced **0 blocking failures**. It confirmed:
 - well totals equal DW + PZ, and the statewide total is 838 + 356 = 1,194;
 - three groundwater and three rainfall spot checks match the transcribed source rows.
 
-In addition, a one-off record-level cross-check re-read the recorded source line for every packaged record: 60 groundwater rows, 14 available rainfall rows and 16 well-inventory rows. All 90 records matched the saved CGWB text extract. That review script is not committed because it depends on the local extract; the committed checker re-verifies internal consistency and spot checks.
+The original numeric-only cross-check reported 90 matching records (60 groundwater, 14 rainfall, 16 inventory), but did not establish the Hapur district identity. The 2026-12-11 review removed that unsupported assignment. Current coverage is 89 available numeric records; the checker now verifies source district identity for all 13 available rainfall rows alongside internal consistency and spot checks.
 
 Two warnings were recorded and are treated as data limitations, not failures:
 
@@ -237,3 +237,7 @@ It establishes only that specific CGWB district tables were located, extracted, 
 8. Raw source values were preserved as printed; missing values were recorded explicitly, not imputed. The only transcription rule is that a blank printed PZ cell is recorded as 0, and that rule is stated in the manifest and data-quality note.
 
 **End state:** this is a reviewable, selection-neutral reference-data package for the 2026-12-06 gate. It does not select a region, validate deformation, or support a well-failure claim.
+
+## PR review correction ? 2026-12-11
+
+The saved Table 2 line 1574 is labelled **Mahamaya Nagar**, not Hapur. No authoritative crosswalk supports assigning its 873.29 mm total or monthly values to Hapur. Those derived values have been removed; Hapur and Shamli are explicitly Missing. The package now has 13 available rainfall rows and 89 available numeric records overall (60 groundwater, 13 rainfall, 16 inventory). The raw extract is unchanged and the rainfall CSV hash has been updated. A new checker verifies rainfall district identity against preserved source lines; two regression tests prevent the unsupported assignment from returning. Earlier numeric-only verification did not establish district identity.
