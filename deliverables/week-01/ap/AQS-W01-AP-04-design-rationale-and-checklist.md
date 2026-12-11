@@ -30,3 +30,5 @@ The wireframe prioritises a single regional overview and places status beside th
 - [x] AQS-W01-AP-03: Dated wireframe includes map, navigation, provenance, dates, units, quality, uncertainty and missing-data state.
 - [x] AQS-W01-AP-04: Unsupported prediction/warning claims removed; rationale and limits recorded.
 - [ ] Human action: SJ review and pilot decision; update provisional labels only with approved evidence.
+
+**PR review corrections, 2026-12-11:** Header text now uses explicit light CSS classes so the global dark text rule cannot hide navigation. Provenance guidance wraps within its panel. The scope distinguishes conditional C1 from an approved pilot. This remains a static wireframe, not a live dashboard.
