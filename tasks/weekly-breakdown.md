@@ -73,6 +73,8 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W02-AP — Initial user interviews and refined user flow (AP)
 
+**Review update (2026-12-11):** [AP package](../deliverables/week-02/ap/AQS-W02-AP-completion-checklist.md) is In Review. Subtasks 01/02 remain Blocked: materials are prepared, but no recruitment, interviews or consented records are evidenced. Subtasks 03/04 supply the gap report and refined static flow; neither establishes customer demand.
+
 - [ ] **AQS-W02-AP-01:** Recruit interviewees across relevant user types and conduct at least three interviews where access permits.
 - [ ] **AQS-W02-AP-02:** Record interview notes with consent and privacy handled; separate direct statements from the team's interpretation.
 - [ ] **AQS-W02-AP-03:** Summarize current information sources, decisions, trust concerns, and preferred timing/channel; log outreach gaps if the target is unmet.
