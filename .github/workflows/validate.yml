@@ -40,6 +40,19 @@ jobs:
           python -m unittest discover -s AquaInSAR_W1/tests -v
           python -m compileall -q AquaInSAR_W1/src AquaInSAR_W1/tests
 
+      - name: Validate AquaInSAR W2 package
+        run: |
+          if [ ! -d AquaInSAR_W2 ]; then
+            echo "AquaInSAR_W2 is not present on this ref; skipping package checks."
+            exit 0
+          fi
+          python -m json.tool AquaInSAR_W2/contracts/AquaInSAR_Data_Contract_v1.0.0.json > /dev/null
+          export PYTHONPATH="$PWD/AquaInSAR_W2/src"
+          python -m aquainsar_w2.ingest check-contract \
+            --contract AquaInSAR_W2/contracts/AquaInSAR_Data_Contract_v1.0.0.json
+          python -m unittest discover -s AquaInSAR_W2/tests -v
+          python -m compileall -q AquaInSAR_W2/src AquaInSAR_W2/scripts AquaInSAR_W2/tests
+
       - name: Validate MF Week 2 reference package
         run: |
           python deliverables/week-02/tools/check_w02_mf_package.py

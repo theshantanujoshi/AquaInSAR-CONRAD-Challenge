@@ -66,6 +66,8 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W02-AC — Final data contract and ingest quality checks (AC)
 
+**Review update (2026-12-11):** all four subtasks are In Review in [AC's W02 package](../AquaInSAR_W2/README.md). The versioned schema, runnable checks and synthetic sample report are delivered; 47 W2 tests pass after review fixes. This does not confirm scientific conventions or demonstrate real station/scene ingestion. MF's district aggregates are not well-level records.
+
 - [ ] **AQS-W02-AC-01:** Update the W01 contract using MF's reference-data and AV's scene manifests; freeze required fields and accepted formats.
 - [ ] **AQS-W02-AC-02:** Implement an ingest step that loads the available manifests/reference records and preserves source identifiers and provenance.
 - [ ] **AQS-W02-AC-03:** Add checks for schema, units, timestamps, CRS/spatial bounds, missing values, and duplicate or invalid records.

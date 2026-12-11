@@ -6,7 +6,7 @@ The core scientific question is whether satellite-derived deformation is a usefu
 
 ## Project status
 
-The repository currently contains project documentation, a **conditional** pilot decision, an official competition checklist, and a candidate-region screening matrix. No processing pipeline, reference datasets, model, or functional dashboard has been evidenced in the repository. The pilot is conditionally selected as the rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar (western Uttar Pradesh); it is not an approved pilot until the 2026-12-06 conditions close. Treat the remaining weekly tasks as planned work until deliverables and evidence are reviewed.
+The repository contains a **conditional** C1 pilot decision, an official competition checklist, MF's district-level reference-data package, AC's W01/W02 contract and CSV validation tools, and AP's discovery materials and static wireframes. The C1 candidate covers rural over-exploited blocks in Baghpat, Shamli, and Muzaffarnagar (western Uttar Pradesh); it remains unapproved because the December 6 conditions have no recorded closure. District aggregates do not supply station-level reference series or block geometry. No Sentinel-1 processing result, validated model, functional dashboard, or completed customer interviews are evidenced. Reviewed PRs preserve these limits; merging documentation or software does not close scientific gates.
 
 ## Documentation
 
@@ -19,6 +19,9 @@ The repository currently contains project documentation, a **conditional** pilot
 - [Open questions](docs/open-questions.md) — unresolved decisions and their planned review gates.
 - [Conditional pilot decision](deliverables/week-02/AQS-W02-SJ-pilot-decision.md) — evidence comparison, conditional selection, scope, and claim boundary for C1.
 - [Official competition checklist](deliverables/week-02/AQS-W02-SJ-official-checklist.md) — verified cutoff, required package, rules, and owner map.
+- [MF reference-data package](deliverables/week-02/AQS-W02-MF-reference-data-package.md) — district aggregates, source manifest, coverage and quality gaps.
+- [AC Week 2 contract and ingest checks](AquaInSAR_W2/README.md) — runnable CSV checks and synthetic sample report, with provisional scientific conventions.
+- [AP discovery preparation and evidence gaps](deliverables/week-02/ap/AQS-W02-AP-completion-checklist.md) — recruitment materials, static wireframe, and outstanding interviews.
 - [Weekly deliverables plan](tasks/plan.md) — 35 owner-specific deliverables through January 7, 2027.
 - [Weekly task breakdown](tasks/weekly-breakdown.md) — 140 actionable subtasks grouped by week, owner, and parent deliverable.
 - [Notion subtask import CSV](tasks/weekly-subtasks.csv) — one row per actionable subtask.
@@ -26,7 +29,7 @@ The repository currently contains project documentation, a **conditional** pilot
 
 ## Start here
 
-Review the project charter, ownership map, and the [conditional pilot decision](deliverables/week-02/AQS-W02-SJ-pilot-decision.md), then use the weekly task checklist. No software setup or run command is documented yet because the repository does not currently contain an executable prototype.
+Review the project charter, ownership map, and the [conditional pilot decision](deliverables/week-02/AQS-W02-SJ-pilot-decision.md), then use the weekly task checklist. Run instructions for the software validators are in the [W01](AquaInSAR_W1/README.md) and [W02](AquaInSAR_W2/README.md) package READMEs. These tools check data structure and quality; they do not perform InSAR processing or establish scientific validity.
 
 ## Competition and evidence integrity
 

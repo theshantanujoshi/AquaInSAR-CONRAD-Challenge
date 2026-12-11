@@ -21,7 +21,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 - [ ] AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ) — **In Review** · [decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) · [checklist and cutoff](../deliverables/week-02/AQS-W02-SJ-official-checklist.md) · [ADR-0002](../docs/decisions/0002-conditional-pilot-selection.md)
 - [ ] AQS-W02-MF — Reference-data package for selected region (MF) — **In Review** · [package](../deliverables/week-02/AQS-W02-MF-reference-data-package.md)
 - [ ] AQS-W02-AV — Sentinel-1 scenes and repeatable processing setup (AV)
-- [ ] AQS-W02-AC — Final data contract and ingest quality checks (AC)
+- [ ] AQS-W02-AC — Final data contract and ingest quality checks (AC) — **In Review** · [contract/checker package](../AquaInSAR_W2/README.md); reviewed software passes 47 W2 tests, with a synthetic-only sample and real station/scene inputs still unavailable.
 - [ ] AQS-W02-AP — Initial user interviews and refined user flow (AP) — **In Review** · [package/checklist](../deliverables/week-02/ap/AQS-W02-AP-completion-checklist.md); interviews and consented notes remain Blocked, with zero completed interviews.
 
 ## Week 3 — Dec 7–13
