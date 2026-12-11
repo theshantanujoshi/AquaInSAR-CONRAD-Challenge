@@ -48,8 +48,8 @@ This v1.0.0 is final **for the W2 ingest/quality-check scope**: dataset identiti
 - The only accepted CSV null representation is an **empty field**.
 - Numeric sentinel values (for example `-9999`) are **not** permitted as missing-value codes.
 - If any optional field is empty, at least one of `missing_reason` or `missing_reason_map` must be populated.
-- `missing_reason` is a **single code accepted only when every empty optional field in the row shares that reason**. One shared code may therefore explain several empty fields.
-- When per-field reasons are needed, populate `missing_reason_map`: a JSON object whose keys must **exactly equal the set of empty optional fields** and whose values are controlled reason codes. Keys for non-empty fields are rejected.
+- `missing_reason` is a **single code accepted only when every empty optional or conditionally nullable measurement field in the row shares that reason**. One shared code may therefore explain several empty fields.
+- When per-field reasons are needed, populate `missing_reason_map`: a JSON object whose keys must **exactly equal the set of empty optional or conditionally nullable measurement fields** and whose values are controlled reason codes. Keys for non-empty fields are rejected.
 - Controlled reason codes: `NOT_MEASURED`, `MASKED`, `UNAVAILABLE`, `INVALID`, `NOT_APPLICABLE`, `UNKNOWN`.
 - Zero is a measurement, never a null code.
 
@@ -131,8 +131,8 @@ Unique constraints: `observation_id`; `pixel_id + acquisition_date + relative_or
 | `quality_flag` | string | yes | no | — | `VALID`, `LOW_COHERENCE`, `ATMOSPHERIC`, `MASKED`, `INVALID`, `UNKNOWN` | Value-required vs no-value flag (see §2.5) | processing output |
 | `uncertainty_value` | decimal | no | yes | same as deformation unit | ≥ 0 | Quantified uncertainty when available | processing output |
 | `uncertainty_method` | string | no | yes | — | — | Method used, or NOT_QUANTIFIED | processing output |
-| `missing_reason` | string | no | yes | — | controlled reason codes | Single code; valid only if all empty optional fields share it | producer |
-| `missing_reason_map` | string | no | yes | — | JSON object of field→reason code | Per-field reasons when empty optional fields differ | producer |
+| `missing_reason` | string | no | yes | — | controlled reason codes | Single code; valid only if all empty optional or conditionally nullable measurement fields share it | producer |
+| `missing_reason_map` | string | no | yes | — | JSON object of field→reason code | Per-field reasons when empty optional or conditionally nullable measurement fields differ | producer |
 | `source_reference` | string | yes | no | — | — | Exact source version link/citation | producer |
 | `processing_lineage` | string | yes | no | — | — | Inputs, code/config version, parameters, date, operator | producer |
 
@@ -156,8 +156,8 @@ Unique constraints: `observation_id`; `station_id + observation_date`. Unit pair
 | `screen_depth_m` | decimal | no | yes | m | ≥ 0 | Well screen depth where known | source metadata |
 | `aquifer` | string | no | yes | — | — | Aquifer or group tapped | source metadata |
 | `quality_flag` | string | yes | no | — | `VALID`, `QUESTIONABLE`, `INVALID`, `UNKNOWN`, `NOT_MEASURED` | Value-required vs no-value flag (see §2.5) | source metadata |
-| `missing_reason` | string | no | yes | — | controlled reason codes | Single code; valid only if all empty optional fields share it | producer |
-| `missing_reason_map` | string | no | yes | — | JSON object of field→reason code | Per-field reasons when empty optional fields differ | producer |
+| `missing_reason` | string | no | yes | — | controlled reason codes | Single code; valid only if all empty optional or conditionally nullable measurement fields share it | producer |
+| `missing_reason_map` | string | no | yes | — | JSON object of field→reason code | Per-field reasons when empty optional or conditionally nullable measurement fields differ | producer |
 | `source_reference` | string | yes | no | — | — | Exact publication/table id | producer |
 | `retrieval_date` | date | yes | no | — | ISO 8601 date | Date source value was retrieved | ingest |
 | `processing_lineage` | string | yes | no | — | — | Extraction/transformation steps | ingest |
@@ -182,8 +182,8 @@ Unique constraints: `observation_id`; `location_id + period_start + period_end`.
 | `accumulation_period` | string | yes | no | — | `DAY`, `MONTH`, `SEASON`, `YEAR`, `UNKNOWN` | Category of the explicit interval; explicit dates take precedence | source metadata |
 | `source_spatial_support` | string | yes | no | — | `STATION`, `DISTRICT_AGGREGATE`, `GRID`, `UNKNOWN` | Spatial support; controls allowable matching methods | source metadata |
 | `quality_flag` | string | yes | no | — | `VALID`, `QUESTIONABLE`, `INVALID`, `UNKNOWN` | Value-required vs no-value flag (see §2.5) | source metadata |
-| `missing_reason` | string | no | yes | — | controlled reason codes | Single code; valid only if all empty optional fields share it | producer |
-| `missing_reason_map` | string | no | yes | — | JSON object of field→reason code | Per-field reasons when empty optional fields differ | producer |
+| `missing_reason` | string | no | yes | — | controlled reason codes | Single code; valid only if all empty optional or conditionally nullable measurement fields share it | producer |
+| `missing_reason_map` | string | no | yes | — | JSON object of field→reason code | Per-field reasons when empty optional or conditionally nullable measurement fields differ | producer |
 | `source_reference` | string | yes | no | — | — | Exact source table/product id | producer |
 | `retrieval_date` | date | yes | no | — | ISO 8601 date | Date source value was retrieved | ingest |
 | `processing_lineage` | string | yes | no | — | — | Extraction/transformation steps | ingest |
@@ -215,7 +215,7 @@ Unique constraints: `observation_id`; `location_id + period_start + period_end`.
 
 | Rule | Severity | Requirement |
 |---|---|---|
-| `VR-001` required_columns | ERROR | All required fields exist as columns. |
+| `VR-001` required_columns | ERROR | All required fields exist as columns; duplicate headers and surplus unlabelled row values are errors. |
 | `VR-002` unexpected_columns | WARNING | Undefined columns are reported, not silently ignored. |
 | `VR-003` non_nullable_empty | ERROR | Non-nullable fields are non-empty in every row. |
 | `VR-004` type_parse | ERROR | Values parse as declared type; non-finite numbers rejected. |
@@ -230,7 +230,7 @@ Unique constraints: `observation_id`; `location_id + period_start + period_end`.
 | `VR-013` no_value_reason | ERROR | A no-value flag requires a reason in `missing_reason` or `missing_reason_map` for that value field. |
 | `VR-014` dataset_id_match | ERROR | Row `dataset_id` equals the selected dataset (or `<id>-v<semver>` form). |
 | `VR-015` period_order | ERROR | `period_end` is not before `period_start`; both are required for rainfall. |
-| `VR-016` missing_reason_reporting | ERROR | Every empty optional field needs a reason; a shared single code is valid, or `missing_reason_map` keys must exactly match the empty fields with valid codes. |
+| `VR-016` missing_reason_reporting | ERROR | Every empty optional or conditionally nullable measurement field needs a reason; a shared single code is valid, or `missing_reason_map` keys must exactly match the empty fields with valid codes. |
 | `VR-017` datetime_utc_offset | ERROR | `datetime` values carry an explicit UTC offset; naive values are never assumed. |
 | `VR-018` study_period_bounds | WARNING | Dates outside the provisional 2017–2026 study window are reported for confirmation. |
 | `VR-019` crs_allowed | ERROR | Tabular CSV `crs` must be `EPSG:4326`. |
@@ -269,3 +269,7 @@ The JSON companion is the canonical machine-readable definition. Dataset IDs, fi
 - No unit conversion, reprojection, interpolation or spatial join is implemented.
 - This contract does not define validation, risk or forecast outputs.
 - Passing validation means structural consistency only, not scientific validity or comparability.
+
+## PR review corrections ? 2026-12-11
+
+VR-001 rejects ambiguous duplicate headers and surplus row values. VR-016 reason maps include conditionally empty measurement fields, consistent with VR-013. These corrections preserve the draft v1.0.0 identifiers; no production data or published contract release is changed.

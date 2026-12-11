@@ -8,8 +8,10 @@ observations or scientific results.
 from __future__ import annotations
 
 import copy
+import contextlib
 import csv
 import hashlib
+import io
 import json
 import sys
 import tempfile
@@ -22,6 +24,7 @@ sys.path.insert(0, str(PACKAGE_ROOT / "src"))
 from aquainsar_w2.ingest import (  # noqa: E402
     ContractError,
     load_contract,
+    main,
     run_checks,
     validate_contract_structure,
     validate_csv,
@@ -137,6 +140,25 @@ class CsvValidationTests(unittest.TestCase):
 
     def test_valid_groundwater_row_passes(self):
         self.assertEqual("PASS", self.report(GW_HEADER, GW_ROW).status)
+
+    def test_surplus_csv_values_are_rejected(self):
+        report = self.report(GW_HEADER, GW_ROW + ["unlabelled measurement"])
+        self.assertEqual("FAIL", report.status)
+        self.assertIn("VR-001", self.rules(report))
+
+    def test_duplicate_csv_header_is_rejected(self):
+        report = self.report(GW_HEADER + ["measurement_value"], GW_ROW + ["99"])
+        self.assertEqual("FAIL", report.status)
+        self.assertIn("VR-001", self.rules(report))
+
+    def test_no_value_measurement_and_optional_field_accept_reason_map(self):
+        row = list(GW_ROW)
+        row[7], row[10] = "", "NOT_MEASURED"
+        report = self.report(
+            GW_HEADER + ["datum", "missing_reason_map"],
+            row + ["", json.dumps({"measurement_value": "NOT_MEASURED", "datum": "UNAVAILABLE"})],
+        )
+        self.assertEqual("PASS", report.status)
 
     def test_valid_insar_row_passes(self):
         self.assertEqual(
@@ -327,6 +349,36 @@ class BatchAndSampleReportTests(unittest.TestCase):
         self.assertEqual("FAIL", payload["status"])
         self.assertEqual(4, len(payload["inputs"]))
         self.assertEqual("AQS-W2-SAMPLE-SYNTHETIC", payload["run_id"])
+
+    def test_cli_output_cannot_overwrite_inputs_config_or_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            source = make_csv(folder, "input.csv", GW_HEADER, [GW_ROW])
+            contract_path = folder / "contract.json"
+            contract_path.write_bytes(CONTRACT_PATH.read_bytes())
+            config = folder / "config.json"
+            config.write_text(json.dumps({"inputs": [
+                {"dataset_id": "AQS-GW-CGWB-WELL", "path": str(source)}
+            ]}), encoding="utf-8")
+            originals = {p: p.read_bytes() for p in (source, config, contract_path)}
+            for output in originals:
+                with self.subTest(output=output.name):
+                    # Restore only these temporary test fixtures between cases.
+                    for p, data in originals.items():
+                        p.write_bytes(data)
+                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                        result = main([
+                            "run-checks", "--contract", str(contract_path),
+                            "--config", str(config), "--output", str(output),
+                        ])
+                    self.assertEqual(2, result)
+                    self.assertEqual(originals[output], output.read_bytes())
+
+    def test_bad_config_types_raise_contract_error(self):
+        for config in ([], {"synthetic": "false", "inputs": [{"dataset_id": "AQS-GW-CGWB-WELL", "path": "synthetic-missing.csv"}]},
+                       {"inputs": [{"dataset_id": None, "path": None}]}):
+            with self.subTest(config=config), self.assertRaises(ContractError):
+                run_checks(config, self.contract)
 
 
 if __name__ == "__main__":

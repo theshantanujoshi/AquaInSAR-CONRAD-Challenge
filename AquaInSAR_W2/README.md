@@ -91,6 +91,8 @@ python -m aquainsar_w2.ingest run-checks `
   --config path\to\config.json --output path\to\report.json
 ```
 
+The batch config must be an object with a non-empty inputs list, non-empty string dataset IDs/paths, and a boolean `synthetic` when supplied. The report output must differ from every input, the config, and the contract; collisions return exit 2 without overwriting those files.
+
 Exit codes: `0` PASS / PASS_WITH_WARNINGS, `1` FAIL, `2` contract/config/dataset error.
 
 ## Validation behaviour at a glance

@@ -65,8 +65,8 @@
         "UNKNOWN"
       ],
       "reporting_rule": "If any optional field is empty, at least one of missing_reason or missing_reason_map must be populated.",
-      "single_code_scope": "A single missing_reason is accepted only when every empty optional field in the row shares that same reason.",
-      "structured_map": "When per-field reasons are needed, missing_reason_map is a JSON object whose keys must exactly equal the set of empty optional fields and whose values must be valid reason codes. Keys for non-empty fields are rejected.",
+      "single_code_scope": "A single missing_reason is accepted only when every empty optional or conditionally nullable measurement field in the row shares that same reason.",
+      "structured_map": "When per-field reasons are needed, missing_reason_map is a JSON object whose keys must exactly equal the set of empty optional or conditionally nullable measurement fields and whose values must be valid reason codes. Keys for non-empty fields are rejected.",
       "structured_map_field": "missing_reason_map"
     },
     "timestamps": {
@@ -152,7 +152,7 @@
     }
   },
   "validation_rules": [
-    {"id": "VR-001", "name": "required_columns", "severity": "ERROR", "description": "All required fields in the active dataset schema must be present as columns."},
+    {"id": "VR-001", "name": "required_columns", "severity": "ERROR", "description": "All required fields must be present as columns; duplicate headers and rows with surplus unlabelled values are errors."},
     {"id": "VR-002", "name": "unexpected_columns", "severity": "WARNING", "description": "Columns not defined in the active schema are reported, not ignored silently."},
     {"id": "VR-003", "name": "non_nullable_empty", "severity": "ERROR", "description": "Non-nullable fields must contain a non-empty value in every row."},
     {"id": "VR-004", "name": "type_parse", "severity": "ERROR", "description": "Values must parse as the declared type (decimal, integer, date, datetime); non-finite numbers are rejected."},
@@ -167,7 +167,7 @@
     {"id": "VR-013", "name": "no_value_reason", "severity": "ERROR", "description": "A no-value quality flag requires a reason in missing_reason or in missing_reason_map for that value field."},
     {"id": "VR-014", "name": "dataset_id_match", "severity": "ERROR", "description": "Each row dataset_id must equal the dataset being validated, or use the '<selected dataset id>-v<semver>' version form."},
     {"id": "VR-015", "name": "period_order", "severity": "ERROR", "description": "period_end must not precede period_start; both are required for rainfall accumulation records."},
-    {"id": "VR-016", "name": "missing_reason_reporting", "severity": "ERROR", "description": "Every empty optional field needs a reason: a single missing_reason applies to all of them, or missing_reason_map must parse as a JSON object whose keys exactly match the empty optional fields with valid reason codes. Map keys for non-empty fields are rejected."},
+    {"id": "VR-016", "name": "missing_reason_reporting", "severity": "ERROR", "description": "Every empty optional or conditionally nullable measurement field needs a reason: a single missing_reason applies to all of them, or missing_reason_map must parse as a JSON object whose keys exactly match the empty optional or conditionally nullable measurement fields with valid reason codes. Map keys for non-empty fields are rejected."},
     {"id": "VR-017", "name": "datetime_utc_offset", "severity": "ERROR", "description": "Datetime values must carry an explicit UTC offset (Z or +/-HH:MM); naive timestamps are never assumed."},
     {"id": "VR-018", "name": "study_period_bounds", "severity": "WARNING", "description": "Observation and period dates outside the provisional 2017-01-01..2026-12-31 study window are reported for confirmation, not silently removed."},
     {"id": "VR-019", "name": "crs_allowed", "severity": "ERROR", "description": "Tabular CSV crs values must be in crs_allowed_for_tabular_csv (currently EPSG:4326)."},
@@ -222,8 +222,8 @@
           {"name": "quality_flag", "type": "string", "required": true, "nullable": false, "unit": null, "allowed_values": ["VALID", "LOW_COHERENCE", "ATMOSPHERIC", "MASKED", "INVALID", "UNKNOWN"], "description": "Processing quality state; VALID/LOW_COHERENCE/ATMOSPHERIC require a value, MASKED/INVALID/UNKNOWN mean no reliable value.", "provenance": "processing output"},
           {"name": "uncertainty_value", "type": "decimal", "required": false, "nullable": true, "unit": "same as deformation_unit", "minimum": 0.0, "description": "Uncertainty estimate when quantified; empty otherwise.", "provenance": "processing output"},
           {"name": "uncertainty_method", "type": "string", "required": false, "nullable": true, "unit": null, "description": "Method used for uncertainty_value, or NOT_QUANTIFIED where applicable.", "provenance": "processing output"},
-          {"name": "missing_reason", "type": "string", "required": false, "nullable": true, "unit": null, "allowed_values": ["NOT_MEASURED", "MASKED", "UNAVAILABLE", "INVALID", "NOT_APPLICABLE", "UNKNOWN"], "description": "Single reason code, valid only when all empty optional fields share this reason.", "provenance": "producer"},
-          {"name": "missing_reason_map", "type": "string", "required": false, "nullable": true, "unit": null, "description": "JSON object mapping empty optional field names to reason codes when reasons differ.", "provenance": "producer"},
+          {"name": "missing_reason", "type": "string", "required": false, "nullable": true, "unit": null, "allowed_values": ["NOT_MEASURED", "MASKED", "UNAVAILABLE", "INVALID", "NOT_APPLICABLE", "UNKNOWN"], "description": "Single reason code, valid only when all empty optional or conditionally nullable measurement fields share this reason.", "provenance": "producer"},
+          {"name": "missing_reason_map", "type": "string", "required": false, "nullable": true, "unit": null, "description": "JSON object mapping empty optional or conditionally nullable measurement field names to reason codes when reasons differ.", "provenance": "producer"},
           {"name": "source_reference", "type": "string", "required": true, "nullable": false, "unit": null, "description": "Link or citation identifying the exact source version.", "provenance": "producer"},
           {"name": "processing_lineage", "type": "string", "required": true, "nullable": false, "unit": null, "description": "Inputs, code/config version, parameters, date and operator for this derived value.", "provenance": "producer"}
         ],
@@ -273,8 +273,8 @@
           {"name": "screen_depth_m", "type": "decimal", "required": false, "nullable": true, "unit": "m", "minimum": 0.0, "description": "Well screen depth where known.", "provenance": "source metadata"},
           {"name": "aquifer", "type": "string", "required": false, "nullable": true, "unit": null, "description": "Aquifer or group tapped, if documented.", "provenance": "source metadata"},
           {"name": "quality_flag", "type": "string", "required": true, "nullable": false, "unit": null, "allowed_values": ["VALID", "QUESTIONABLE", "INVALID", "UNKNOWN", "NOT_MEASURED"], "description": "Source/producer quality state; VALID/QUESTIONABLE require a value, INVALID/UNKNOWN/NOT_MEASURED mean no reliable value.", "provenance": "source metadata"},
-          {"name": "missing_reason", "type": "string", "required": false, "nullable": true, "unit": null, "allowed_values": ["NOT_MEASURED", "MASKED", "UNAVAILABLE", "INVALID", "NOT_APPLICABLE", "UNKNOWN"], "description": "Single reason code, valid only when all empty optional fields share this reason.", "provenance": "producer"},
-          {"name": "missing_reason_map", "type": "string", "required": false, "nullable": true, "unit": null, "description": "JSON object mapping empty optional field names to reason codes when reasons differ.", "provenance": "producer"},
+          {"name": "missing_reason", "type": "string", "required": false, "nullable": true, "unit": null, "allowed_values": ["NOT_MEASURED", "MASKED", "UNAVAILABLE", "INVALID", "NOT_APPLICABLE", "UNKNOWN"], "description": "Single reason code, valid only when all empty optional or conditionally nullable measurement fields share this reason.", "provenance": "producer"},
+          {"name": "missing_reason_map", "type": "string", "required": false, "nullable": true, "unit": null, "description": "JSON object mapping empty optional or conditionally nullable measurement field names to reason codes when reasons differ.", "provenance": "producer"},
           {"name": "source_reference", "type": "string", "required": true, "nullable": false, "unit": null, "description": "Exact source publication/table identifier.", "provenance": "producer"},
           {"name": "retrieval_date", "type": "date", "required": true, "nullable": false, "unit": null, "description": "Date the source value was retrieved.", "provenance": "ingest"},
           {"name": "processing_lineage", "type": "string", "required": true, "nullable": false, "unit": null, "description": "Extraction and transformation steps from source table to this record.", "provenance": "ingest"}
@@ -324,8 +324,8 @@
           {"name": "accumulation_period", "type": "string", "required": true, "nullable": false, "unit": null, "allowed_values": ["DAY", "MONTH", "SEASON", "YEAR", "UNKNOWN"], "description": "Category of the [period_start, period_end] interval; explicit dates take precedence for matching.", "provenance": "source metadata"},
           {"name": "source_spatial_support", "type": "string", "required": true, "nullable": false, "unit": null, "allowed_values": ["STATION", "DISTRICT_AGGREGATE", "GRID", "UNKNOWN"], "description": "Spatial support of the source value; controls allowable matching methods.", "provenance": "source metadata"},
           {"name": "quality_flag", "type": "string", "required": true, "nullable": false, "unit": null, "allowed_values": ["VALID", "QUESTIONABLE", "INVALID", "UNKNOWN"], "description": "Source quality state; VALID/QUESTIONABLE require a value, INVALID/UNKNOWN mean no reliable value.", "provenance": "source metadata"},
-          {"name": "missing_reason", "type": "string", "required": false, "nullable": true, "unit": null, "allowed_values": ["NOT_MEASURED", "MASKED", "UNAVAILABLE", "INVALID", "NOT_APPLICABLE", "UNKNOWN"], "description": "Single reason code, valid only when all empty optional fields share this reason.", "provenance": "producer"},
-          {"name": "missing_reason_map", "type": "string", "required": false, "nullable": true, "unit": null, "description": "JSON object mapping empty optional field names to reason codes when reasons differ.", "provenance": "producer"},
+          {"name": "missing_reason", "type": "string", "required": false, "nullable": true, "unit": null, "allowed_values": ["NOT_MEASURED", "MASKED", "UNAVAILABLE", "INVALID", "NOT_APPLICABLE", "UNKNOWN"], "description": "Single reason code, valid only when all empty optional or conditionally nullable measurement fields share this reason.", "provenance": "producer"},
+          {"name": "missing_reason_map", "type": "string", "required": false, "nullable": true, "unit": null, "description": "JSON object mapping empty optional or conditionally nullable measurement field names to reason codes when reasons differ.", "provenance": "producer"},
           {"name": "source_reference", "type": "string", "required": true, "nullable": false, "unit": null, "description": "Exact source table or product identifier.", "provenance": "producer"},
           {"name": "retrieval_date", "type": "date", "required": true, "nullable": false, "unit": null, "description": "Date the source value was retrieved.", "provenance": "ingest"},
           {"name": "processing_lineage", "type": "string", "required": true, "nullable": false, "unit": null, "description": "Extraction and transformation steps to this record.", "provenance": "ingest"}

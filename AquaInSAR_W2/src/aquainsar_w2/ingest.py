@@ -416,7 +416,7 @@ def validate_csv(csv_path: str | Path, dataset_id: str, contract: dict[str, Any]
             )
         if len(header) != len(set(header)):
             report.issues.append(
-                Issue("WARNING", "VR-002", dataset_id, None, None,
+                Issue("ERROR", "VR-001", dataset_id, None, None,
                       "CSV header contains duplicate column names")
             )
 
@@ -436,6 +436,11 @@ def validate_csv(csv_path: str | Path, dataset_id: str, contract: dict[str, Any]
         seen_keys: dict[tuple[str, ...], int] = {}
         for row_number, row in enumerate(reader, start=1):
             report.rows_read += 1
+            if None in row:
+                report.issues.append(
+                    Issue("ERROR", "VR-001", dataset_id, row_number, None,
+                          "CSV row contains more values than the header defines")
+                )
             present: dict[str, str] = {}
             raw_quality = row.get("quality_flag")
             quality_value = raw_quality.strip() if isinstance(raw_quality, str) else ""
@@ -580,7 +585,8 @@ def validate_csv(csv_path: str | Path, dataset_id: str, contract: dict[str, Any]
                 definition["name"]
                 for definition in field_defs
                 if definition["name"] in header
-                and not definition["required"]
+                and (not definition["required"]
+                     or quality_value in definition.get("nullable_when_quality_flags", []))
                 and definition["name"] not in {"missing_reason", "missing_reason_map"}
                 and not present.get(definition["name"])
             ]
@@ -649,6 +655,10 @@ def run_checks(
     redact_prefix: str | Path | None = None,
 ) -> BatchReport:
     """Run a configured batch of CSV checks and return a structured report."""
+    if not isinstance(config, dict):
+        raise ContractError("run config must be a JSON object")
+    if "synthetic" in config and not isinstance(config["synthetic"], bool):
+        raise ContractError("run config 'synthetic' must be a boolean")
     inputs = config.get("inputs")
     if not isinstance(inputs, list) or not inputs:
         raise ContractError("run config must contain a non-empty 'inputs' list")
@@ -670,6 +680,8 @@ def run_checks(
     for item in inputs:
         if not isinstance(item, dict) or "dataset_id" not in item or "path" not in item:
             raise ContractError("each input must define 'dataset_id' and 'path'")
+        if not all(isinstance(item[key], str) and item[key].strip() for key in ("dataset_id", "path")):
+            raise ContractError("input 'dataset_id' and 'path' must be non-empty strings")
         file_report = validate_csv(item["path"], item["dataset_id"], contract)
         if prefix and file_report.path.startswith(prefix):
             file_report.path = "<synthetic-fixture>" + file_report.path[len(prefix):].replace("\\", "/")
@@ -760,15 +772,21 @@ def main(argv: Iterable[str] | None = None) -> int:
             operator=args.operator,
             redact_prefix=args.redact_prefix,
         )
+        output_path = Path(args.output)
+        protected_paths = [Path(args.contract), Path(args.config)]
+        protected_paths.extend(Path(item["path"]) for item in config["inputs"])
+        for source in protected_paths:
+            if (output_path.resolve() == source.resolve()
+                    or (output_path.exists() and source.exists() and output_path.samefile(source))):
+                raise ContractError(f"report output would overwrite a protected input: {source}")
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(
+            json.dumps(batch.to_dict(), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
     except (OSError, json.JSONDecodeError, ContractError) as exc:
         print(f"RUN ERROR: {exc}", file=sys.stderr)
         return 2
-    output_path = Path(args.output)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(
-        json.dumps(batch.to_dict(), indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
     LOGGER.info("Wrote batch report to %s with status %s", output_path, batch.status)
     _print_json({"status": batch.status, "output": str(output_path), "inputs": len(batch.inputs)})
     return 1 if batch.status == "FAIL" else 0
