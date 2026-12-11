@@ -130,7 +130,7 @@ python deliverables/week-02/tools/check_w02_mf_package.py
 
 It exits `0` when all blocking checks pass and `1` when any fails. The data files' SHA-256 hashes are recorded in the manifest, so an accidental edit is detected on the next run.
 
-## PR review verification ? 2026-12-11 (supersedes original run)
+## PR review verification - 2026-12-11 (supersedes original run)
 
 Removed the unsupported Mahamaya Nagar-to-Hapur rainfall assignment. Hapur and Shamli are Missing; 13 rainfall rows remain available. The raw source extract is unchanged. The new district-identity test failed on the original Hapur row and passes after correction; an adversarial fixture also confirms the crosswalk is rejected.
 

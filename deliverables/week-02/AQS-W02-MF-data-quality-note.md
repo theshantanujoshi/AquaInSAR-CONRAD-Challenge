@@ -179,6 +179,6 @@ Depth range is the minimum and maximum printed depth across the four seasons, no
 
 **End state:** this note records what the package can and cannot support. It does not select a region, validate deformation, or support a well-failure claim.
 
-## PR review correction ? 2026-12-11
+## PR review correction - 2026-12-11
 
 The saved Table 2 line 1574 is labelled **Mahamaya Nagar**, not Hapur. No authoritative crosswalk supports assigning its 873.29 mm total or monthly values to Hapur. Those derived values have been removed; Hapur and Shamli are explicitly Missing. The package now has 13 available rainfall rows and 89 available numeric records overall (60 groundwater, 13 rainfall, 16 inventory). The raw extract is unchanged and the rainfall CSV hash has been updated. A new checker verifies rainfall district identity against preserved source lines; two regression tests prevent the unsupported assignment from returning. Earlier numeric-only verification did not establish district identity.
