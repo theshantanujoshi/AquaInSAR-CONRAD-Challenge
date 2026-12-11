@@ -19,15 +19,15 @@
 
 ## Direct statements (verbatim where consent permits)
 
-| Prompt/topic | Participant statement | Context / confidence | Redaction check |
-|---|---|---|---|
-| | | | Remove names, precise locations, identifiers |
+| Statement ID | Prompt/topic | Participant statement | Context / confidence | Redaction check |
+|---|---|---|---|---|
+| S-__ | | | | Remove names, precise locations, identifiers |
 
 ## Observations (what occurred, not what it means)
 
-| Topic | Observation | Evidence reference |
-|---|---|---|
-| | | |
+| Observation ID | Topic | Observation | Evidence reference |
+|---|---|---|---|
+| O-__ | | | |
 
 ## Team interpretation (clearly provisional)
 
@@ -37,9 +37,9 @@
 
 ## Follow-up and handling
 
-- Participant-requested correction or withdrawal: 
-- Follow-up action and owner: 
-- Retention/deletion date: 
-- Redaction completed by/date: 
+- Participant-requested correction or withdrawal:
+- Follow-up action and owner:
+- Retention/deletion date:
+- Redaction completed by/date:
 
 **Do not add this file as a completed record until consent exists.** A blank template is a protocol, not evidence of an interview.
