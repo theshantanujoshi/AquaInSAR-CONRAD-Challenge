@@ -82,6 +82,8 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W03-SJ — Feasibility gate and blocker actions (SJ)
 
+**Delivery status (2026-12-11):** all four subtasks **In Review** in [the feasibility gate](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) and [blocker/recovery log](../deliverables/week-03/AQS-W03-SJ-blocker-actions.md). The repository review records missing W02 packages, recommends No-go/Defer for measured C1 results, defines the reduced January 7 demo, and assigns dated recovery actions. No meeting, owner concurrence or SJ sign-off is inferred; checkboxes stay open pending review at the December 13 gate.
+
 - [ ] **AQS-W03-SJ-01:** Review MF's reference-data package, AV's scene/setup manifest, AC's ingest checks, and AP's discovery findings.
 - [ ] **AQS-W03-SJ-02:** Decide what can be credibly demonstrated by Jan 7 and record technical/scientific limits for each candidate feature.
 - [ ] **AQS-W03-SJ-03:** Create a blocker list with impact, owner, next action, and date; resolve cross-vertical dependencies where possible.

@@ -24,7 +24,9 @@ SJ delivery submitted 2026-12-03; decision gate and conditions at 2026-12-06. Th
 
 ## Week 3 — Dec 7–13
 
-- [ ] AQS-W03-SJ — Feasibility gate and blocker actions (SJ)
+SJ package prepared 2026-12-11 for the Dec 13 gate. Repository evidence review recommends No-go/Defer for measured C1 results and a reduced feasibility demonstration. SJ sign-off is not recorded; checkboxes remain open.
+
+- [ ] AQS-W03-SJ — Feasibility gate and blocker actions (SJ) — **In Review** · [gate and scope](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) · [blocker/recovery log](../deliverables/week-03/AQS-W03-SJ-blocker-actions.md)
 - [ ] AQS-W03-MF — Clean reference records and hydrogeology note (MF)
 - [ ] AQS-W03-AV — First deformation result or documented feasibility report (AV)
 - [ ] AQS-W03-AC — Exploratory joined-data workflow (AC)
