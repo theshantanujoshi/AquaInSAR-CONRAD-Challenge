@@ -6,7 +6,7 @@ The core scientific question is whether satellite-derived deformation is a usefu
 
 ## Project status
 
-The repository currently contains project documentation, a **conditional** pilot decision, an official competition checklist, and a candidate-region screening matrix. No processing pipeline, reference datasets, model, or functional dashboard has been evidenced in the repository. The pilot is conditionally selected as the rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar (western Uttar Pradesh); it is not an approved pilot until the 2026-12-06 conditions close. Treat the remaining weekly tasks as planned work until deliverables and evidence are reviewed.
+The repository contains project documentation, a **conditional** pilot decision, an official competition checklist, a candidate-region screening matrix, and a runnable W01 draft contract/CSV validator. No InSAR processing pipeline, reference datasets, model, or functional dashboard has been evidenced. The historical candidate is the rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar (western Uttar Pradesh); its December 6 conditions have no recorded closure, so it remains unapproved. The [Week 3 feasibility review](deliverables/week-03/AQS-W03-SJ-feasibility-gate.md), prepared December 11 for the December 13 gate, recommends **No-go/Defer for the measured pilot and a reduced feasibility demo**, with [owned recovery actions](deliverables/week-03/AQS-W03-SJ-blocker-actions.md). The SJ package is In Review; sign-off is not recorded. Treat remaining outputs as planned work until evidence is reviewed.
 
 ## Documentation
 
@@ -19,6 +19,8 @@ The repository currently contains project documentation, a **conditional** pilot
 - [Open questions](docs/open-questions.md) — unresolved decisions and their planned review gates.
 - [Conditional pilot decision](deliverables/week-02/AQS-W02-SJ-pilot-decision.md) — evidence comparison, conditional selection, scope, and claim boundary for C1.
 - [Official competition checklist](deliverables/week-02/AQS-W02-SJ-official-checklist.md) — verified cutoff, required package, rules, and owner map.
+- [Week 3 feasibility gate](deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) — repository input review, January 7 feature scope, limits, and proposed No-go/Defer decision.
+- [Week 3 blocker actions](deliverables/week-03/AQS-W03-SJ-blocker-actions.md) — impact, owners, dated recovery targets, evidence requirements, and fallbacks.
 - [Weekly deliverables plan](tasks/plan.md) — 35 owner-specific deliverables through January 7, 2027.
 - [Weekly task breakdown](tasks/weekly-breakdown.md) — 140 actionable subtasks grouped by week, owner, and parent deliverable.
 - [Notion subtask import CSV](tasks/weekly-subtasks.csv) — one row per actionable subtask.
@@ -26,7 +28,7 @@ The repository currently contains project documentation, a **conditional** pilot
 
 ## Start here
 
-Review the project charter, ownership map, and the [conditional pilot decision](deliverables/week-02/AQS-W02-SJ-pilot-decision.md), then use the weekly task checklist. No software setup or run command is documented yet because the repository does not currently contain an executable prototype.
+Review the project charter, ownership map, and the [Week 3 feasibility gate](deliverables/week-03/AQS-W03-SJ-feasibility-gate.md), then use the weekly task checklist. The [W01 package README](AquaInSAR_W1/README.md) documents the runnable contract checks; these demonstrate software validation with fixtures, not an executable groundwater-monitoring prototype.
 
 ## Competition and evidence integrity
 
