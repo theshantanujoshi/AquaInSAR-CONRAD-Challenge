@@ -2,6 +2,8 @@
 
 **Status:** Draft requirements. AC coordinates the final contract with MF, AV, and AP; no pilot-specific CRS, grid, resolution, exchange format, or canonical physical units have been approved yet.
 
+**2026-12-03 update:** The pilot is conditionally selected as C1 (rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar) under `AQ-01-2026-12-03`, but the boundary is not frozen. The pilot decision provisionally proposes EPSG:4326 for exchange and EPSG:32643 (UTM 43N) for analysis; AC must confirm these against the versioned boundary and actual sources in contract v1. See [AQS-W02-SJ pilot decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md).
+
 ## Purpose
 
 The contract prevents satellite, hydrogeology, modelling, and product work from silently changing coordinate systems, timestamps, units, missing-value meanings, or uncertainty. Each dataset retains its source provenance and quality information through the pipeline.
