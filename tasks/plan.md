@@ -2,11 +2,11 @@
 
 ## Schedule and scope
 
-**Competition deadline:** January 7, 2027 (assumed from the next upcoming January 7; confirm the cutoff time and timezone against the competition instructions). **Working timezone:** Asia/Kolkata. The plan runs Monday, November 23, 2026 through Thursday, January 7, 2027.
+**Competition deadline:** January 7, 2027, 11:59 PM CST (UTC−6), equivalent to January 8, 2027, 11:29 AM IST. Verified from the preserved official sources in [SJ's Week 2 checklist](../deliverables/week-02/AQS-W02-SJ-official-checklist.md); portal confirmation remains open. **Working timezone:** Asia/Kolkata. The plan runs Monday, November 23, 2026 through Thursday, January 7, 2027.
 
 This is a short prototype and submission schedule, not a claim that AquaInSAR can be scientifically validated across all regions or predict individual well failure by the deadline. Risk outputs remain exploratory unless ground-reference data support stronger claims. No progress is presumed: all tasks start **Not Started**. Evidence must be linked or stored with the task and reviewed before marking it complete.
 
-The competition's exact submission checklist is not included in the project files. SJ verifies the official requirements in Week 1 and adds any required deliverables to the final sprint without removing scientific review.
+The [official submission checklist and owner map](../deliverables/week-02/AQS-W02-SJ-official-checklist.md) and [preserved source package](../deliverables/week-02/sources/README.md) are included. SJ confirms portal-specific requirements and adds any changes to the final sprint without removing scientific review.
 
 ## Task register
 
