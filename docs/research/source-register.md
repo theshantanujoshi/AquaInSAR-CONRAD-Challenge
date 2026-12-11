@@ -1,17 +1,18 @@
 # Source Register
 
-**Snapshot:** 2026-11-26. Access dates are the date the source was retrieved or checked. A link that returned an error is recorded as unverified, not silently omitted.
+**Snapshot:** 2026-11-26. **W02 re-check:** 2026-12-03 for the official competition sources used in AQS-W02-SJ-04. Access dates are the date the source was retrieved or checked. A link that returned an error is recorded as unverified, not silently omitted.
 
 ## Official competition sources
 
 | ID | Source | Publisher | URL | Access / status | Supports | Limitations |
 |---|---|---|---|---|---|---|
-| CON-01 | 2026–2027 Conrad Challenge Student Guide (PDF, 16 pages) | Conrad Challenge | <https://conrad.spacecenter.org/wp-content/uploads/2026/08/2026-2027-Conrad-Challenge-Student-Guide-Official.pdf> | Retrieved 2026-11-26; PDF downloaded (1,518,785 bytes) and text extracted | Deadline, fee, required components, word limits, judging weights, category guidance | Extracted text may omit layout-only details; the registered portal governs. |
-| CON-02 | Innovation Stage | Conrad Challenge | <https://conrad.spacecenter.org/the-challenge/innovation-stage/> | Retrieved 2026-11-26 | Timeline, financial-aid window, finalists date, Summit dates, submission components | Page can change; verify near submission. |
-| CON-03 | Challenge overview | Conrad Challenge | <https://conrad.spacecenter.org/the-challenge/> | Retrieved 2026-11-26 | General timeline; shows January 8, conflicting with January 7 sources | The January 8 date is unresolved; do not use it silently. |
+| CON-01 | 2026–2027 Conrad Challenge Student Guide (PDF, 16 pages) | Conrad Challenge | <https://conrad.spacecenter.org/wp-content/uploads/2026/08/2026-2027-Conrad-Challenge-Student-Guide-Official.pdf> | Retrieved 2026-11-26; re-retrieved 2026-12-03; 1,518,785 bytes; SHA-256 `3d738f195ebb99ad41bdc3cb426e31cc6ca4a933198b61ba2cea5e8cb921e685`; saved in [`deliverables/week-02/sources/`](../../deliverables/week-02/sources/README.md) | Deadline, fee, required components, word limits, judging weights, category guidance | Extracted text may omit layout-only details; the registered portal governs. |
+| CON-02 | Innovation Stage | Conrad Challenge | <https://conrad.spacecenter.org/the-challenge/innovation-stage/> | Retrieved 2026-11-26; re-retrieved 2026-12-03 and saved as HTML in [`deliverables/week-02/sources/`](../../deliverables/week-02/sources/README.md) | Timeline, financial-aid window, finalists date, Summit dates, submission components | Page can change; verify near submission. |
+| CON-03 | Challenge overview | Conrad Challenge | <https://conrad.spacecenter.org/the-challenge/> | Retrieved 2026-11-26; re-checked 2026-12-03 | General timeline; shows January 8, conflicting with January 7 sources | January 7 is supported by the Student Guide, Innovation Stage page, and calendar; do not use January 8. Confirm the portal display. |
 | CON-04 | Water Challenge | Conrad Challenge | <https://conrad.spacecenter.org/water-challenge/> | Retrieved 2026-11-26 | Water Challenge scope: safe/sustainable water, equity, efficiency, purity | Does not state whether AquaInSAR qualifies or whether a category change is allowed. |
 | CON-05 | Aerospace and Aviation | Conrad Challenge | <https://conrad.spacecenter.org/aerospace-and-aviation/> | Retrieved 2026-11-26 | Category scope as published | Does not confirm the team's registered category. |
-| CON-06 | Rules and Regulations | Conrad Challenge | <https://conrad.spacecenter.org/the-challenge/rules-and-regulations/> | Retrieved 2026-11-26 (HTTP 200) | Rules landing page for the competition | Category-change procedure and final-assignment authority were not confirmed from the extracted text; ask Conrad. |
+| CON-06 | Rules and Regulations | Conrad Challenge | <https://conrad.spacecenter.org/the-challenge/rules-and-regulations/> | Retrieved 2026-11-26 (HTTP 200); re-retrieved 2026-12-03 and saved as HTML in [`deliverables/week-02/sources/`](../../deliverables/week-02/sources/README.md) | Rules landing page for the competition | Category-change procedure and final-assignment authority were not confirmed from the extracted text; ask Conrad. |
+| CON-07 | Terms and Conditions | Conrad Challenge | <https://conrad.spacecenter.org/about-the-challenge/terms-and-conditions/> | Retrieved 2026-12-03; not saved as a separate file | IP ownership, submission licence, publicity, and participation terms | Live page can change; the Award Force portal governs submission. |
 
 ## Groundwater and rainfall sources
 
@@ -58,6 +59,9 @@
 | REPO-01 | Research and validation approach | [`docs/research-and-validation.md`](../research-and-validation.md) | Project evidence levels and validation requirements | Describes a proposed approach; not evidence of execution. |
 | REPO-02 | Open questions and decision register | [`docs/open-questions.md`](../open-questions.md) | AQ-01 to AQ-11, owners, gates | Decisions remain open; do not infer answers. |
 | REPO-03 | Weekly plan | [`tasks/plan.md`](../../tasks/plan.md) | Task status and deadlines | Status labels are the register of record; verify before citing progress. |
+| REPO-04 | Conditional pilot decision | [`deliverables/week-02/AQS-W02-SJ-pilot-decision.md`](../../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) | C1–C4 scoring, conditional C1 selection, conditions C1-A to C1-E, research question, scope, and claim boundary | Conditional; not an approved pilot until the 2026-12-06 gate. |
+| REPO-05 | Official competition checklist | [`deliverables/week-02/AQS-W02-SJ-official-checklist.md`](../../deliverables/week-02/AQS-W02-SJ-official-checklist.md) | Verified cutoff and fee, required package, owner map, compliance checks | Portal and payment status remain open manual actions. |
+| REPO-06 | ADR-0002 conditional pilot selection | [`docs/decisions/0002-conditional-pilot-selection.md`](../decisions/0002-conditional-pilot-selection.md) | Decision rationale, alternatives, conditions, consequences | Superseded only by a later recorded decision with new evidence. |
 | REPO-04 | Independent research note | [`docs/independent-research.md`](../independent-research.md) | Prior research summary and competition notes | Supplementary; this dossier supersedes its source register where they differ. |
 
 ## Access notes and unresolved issues

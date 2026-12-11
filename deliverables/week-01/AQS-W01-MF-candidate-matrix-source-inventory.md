@@ -10,6 +10,8 @@
 **Status:** In Review — no pilot region selected  
 **PR:** #8 — Week 1 review thread; no substantive change from v1.0.
 
+> **Post-W01 update (2026-12-03):** SJ recorded decision `AQ-01-2026-12-03`, conditionally selecting C1 (rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar) subject to the 2026-12-06 gate. This matrix remains the W01 screening evidence; its "no pilot region selected" status describes the 2026-11-26 submission, not the current decision. See [AQS-W02-SJ pilot decision](../../deliverables/week-02/AQS-W02-SJ-pilot-decision.md).
+
 ## PR review metadata
 
 The following PR title and review focus are review-process metadata only; they do not change the screening claims in this deliverable.
