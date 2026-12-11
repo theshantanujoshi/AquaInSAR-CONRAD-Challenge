@@ -20,7 +20,7 @@ SJ delivery submitted 2026-12-03; decision gate and conditions at 2026-12-06. Th
 - [ ] AQS-W02-MF — Reference-data package for selected region (MF)
 - [ ] AQS-W02-AV — Sentinel-1 scenes and repeatable processing setup (AV)
 - [ ] AQS-W02-AC — Final data contract and ingest quality checks (AC)
-- [ ] AQS-W02-AP — Initial user interviews and refined user flow (AP)
+- [ ] AQS-W02-AP — Initial user interviews and refined user flow (AP) — **In Review** · [package/checklist](../deliverables/week-02/ap/AQS-W02-AP-completion-checklist.md); interviews and consented notes remain Blocked, with zero completed interviews.
 
 ## Week 3 — Dec 7–13
 
