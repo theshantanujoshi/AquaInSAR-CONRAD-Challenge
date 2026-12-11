@@ -6,13 +6,13 @@
 
 ## Scope boundary
 
-AquaInSAR is a proposed research prototype for a yet-to-be-selected agricultural region in Uttar Pradesh. It may present documented, regional satellite-derived deformation observations alongside provenance, quality, uncertainty, and compatible reference context when those materials exist. The project has not selected a pilot region, acquired a scene set, produced a deformation product, validated a groundwater relationship, or completed customer research.
+AquaInSAR is a proposed research prototype for a yet-to-be-selected agricultural region in Uttar Pradesh. It may present documented, regional satellite-derived deformation observations alongside provenance, quality, uncertainty, and compatible reference context when those materials exist. The project has no approved pilot region or acquired scene set and has not produced a deformation product, validated a groundwater relationship, or completed customer research.
 
 The prototype can support: (1) locating and inspecting the status of a documented regional observation, (2) understanding its source, dates, units, quality and limits, and (3) deciding whether to seek supporting local records or expert review. It cannot support individual well-failure prediction, operational irrigation instruction, emergency warning, aquifer-depletion proof, or a causal groundwater conclusion.
 
 ## Candidate-region context
 
-The project charter defines the initial geography only as an agricultural region in Uttar Pradesh. The Week 1 candidate matrix records potential areas and data-access gaps, but does **not** select a district or block. All map labels in the wireframe therefore use `Study area: pending pilot decision`; they are not geographic assertions. A future pilot must be selected by SJ using the documented rubric and a versioned boundary.
+The initial geography is an agricultural region in Uttar Pradesh. The [Week 2 decision](../../week-02/AQS-W02-SJ-pilot-decision.md) conditionally selects C1 (rural blocks in Baghpat, Shamli and Muzaffarnagar), subject to unclosed evidence conditions; a conditional candidate is not an approved pilot. The Week 1 candidate matrix records potential areas and data-access gaps, but does **not** select a district or block. All map labels in the wireframe therefore use `Study area: pending pilot decision`; they are not geographic assertions. A future pilot must be selected by SJ using the documented rubric and a versioned boundary.
 
 ## Assumption-based stakeholder profiles
 
