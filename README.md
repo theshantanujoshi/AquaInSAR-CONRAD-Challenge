@@ -6,7 +6,11 @@ The core scientific question is whether satellite-derived deformation is a usefu
 
 ## Project status
 
-The December 16 [project-lead review](deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) defers the C1 pilot and limits the demo to district data, software quality checks and a static design.
+The repository contains a **conditional** C1 pilot decision, an official competition checklist, MF's district-  level reference-data package, AC's W01/W02 contract and CSV validation tools, and AP's discovery materials and static wireframes. The C1 candidate covers rural over-exploited blocks in Baghpat, Shamli, and Muzaffarnagar (western Uttar Pradesh); it remains unapproved because the December 6 conditions have no recorded closure. District aggregates do not supply station-level reference series or block geometry. No Sentinel-1 processing result, validated groundwater-stress model, or completed customer interviews are evidenced. Reviewed PRs preserve these limits; merging documentation or software does not close scientific gates.
+
+## District survey explorer
+
+Open the [offline atlas](website/index.html) from a local checkout to explore the 2023?24 CGWB survey distributions and compare two estimates for January 2024. The [model guide](software/district_baseline/README.md) explains the target, chronological evaluation and rebuild command. The atlas is a research prototype for team review.
 
 The repository contains a **conditional** C1 pilot decision, an official competition checklist, MF's district-level reference-data package, AC's W01/W02 contract and CSV validation tools, and AP's discovery materials and static wireframes. The C1 candidate covers rural over-exploited blocks in Baghpat, Shamli, and Muzaffarnagar (western Uttar Pradesh); its December 6 conditions remain unmet. District aggregates do not supply station-level reference series or block geometry. No Sentinel-1 processing result, validated model, functional dashboard, or completed customer interviews are evidenced. Reviewed PRs preserve these limits; merging documentation or software does not close scientific gates.
 

@@ -1,0 +1,9 @@
+# District survey baseline
+
+Run `python software/district_baseline/train.py` from the repository root with Python 3.10+. It fits the model, evaluates each district and rebuilds the static [explorer](../../website/index.html) and [evaluation artifact](../../website/evaluation.json). Open the HTML file directly. There are no runtime dependencies or network requests to load the data. Use `--check` to detect stale generated files.
+
+The input comprises four survey summaries for each of 14 candidate districts in the CGWB Uttar Pradesh yearbook. Kanpur Nagar is adjacent context and is excluded. The label is the sum of the three published percentage bands starting at 20 m below ground level, capped at 100 to allow for source rounding. The only predictor is the same district's share at the previous survey. Rainfall is displayed as annual context and does not enter the model.
+
+Ordinary least squares estimates an intercept and slope across districts and adjacent survey pairs, weighting each pair equally. Estimated shares are clipped to 0–100%. The November validation fits 14 May–August transitions. The January holdout fits 28 transitions ending by November. The comparison carries the previous observation forward unchanged. The artifact saves fitted coefficients, split sizes, source hashes, per-district estimates and mean absolute error in percentage points.
+
+The horizons differ (three months then two). These are retrospective survey-date splits of a single yearbook. Publication-time availability, performance in new districts, multi-year seasonality, and generalization to individual wells remain untested. Counts and well membership may vary between rounds. Lower error for persistence in both evaluations supports retaining it as the reference for future work. Ground-deformation and well-failure labels would require new data.

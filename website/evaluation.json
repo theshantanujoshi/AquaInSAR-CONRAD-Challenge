@@ -1,0 +1,171 @@
+{
+  "target": "Combined reported percentage in 20-30, 30-45 and >45 m bgl bands",
+  "feature": "Previous survey's combined percentage",
+  "method": "OLS, clipped to [0,100]",
+  "sourceSha256": {
+    "AQS-W02-MF-groundwater-level-summary.v1.0.0.csv": "5e90d1dcd833308b3b47206b40ad727b1e6d3c7b73fdfb834fedb825e0a4da76",
+    "AQS-W02-MF-rainfall-2023.v1.0.0.csv": "b6690e1a223c9f6791f0350037b6512c15890436fe213807f00a3204de670426"
+  },
+  "validation": {
+    "targetMonth": "2023-11",
+    "fitThrough": "2023-08",
+    "trainingPairs": 14,
+    "intercept": -5.274082275736546,
+    "slope": 0.7462577229797588,
+    "modelMAE": 15.646892754243751,
+    "persistenceMAE": 13.364285714285714,
+    "districts": {
+      "Baghpat": {
+        "estimated": 16.068888601484556,
+        "previous": 28.6,
+        "actual": 42.9
+      },
+      "Gautam Buddha Nagar": {
+        "estimated": 13.382360798757425,
+        "previous": 25.0,
+        "actual": 40.0
+      },
+      "Ghaziabad": {
+        "estimated": 32.038803873251396,
+        "previous": 50.0,
+        "actual": 100
+      },
+      "Hapur": {
+        "estimated": 0,
+        "previous": 0.0,
+        "actual": 50.0
+      },
+      "Hardoi": {
+        "estimated": 0,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Jhansi": {
+        "estimated": 0,
+        "previous": 0.0,
+        "actual": 4.8
+      },
+      "Kanpur Dehat": {
+        "estimated": 0,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Lalitpur": {
+        "estimated": 0,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Lucknow": {
+        "estimated": 2.636249587848896,
+        "previous": 10.6,
+        "actual": 13.6
+      },
+      "Meerut": {
+        "estimated": 16.068888601484556,
+        "previous": 28.6,
+        "actual": 28.6
+      },
+      "Muzaffarnagar": {
+        "estimated": 0,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Saharanpur": {
+        "estimated": 0,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Shamli": {
+        "estimated": 69.35169002223934,
+        "previous": 100,
+        "actual": 50.0
+      },
+      "Unnao": {
+        "estimated": 0,
+        "previous": 0.0,
+        "actual": 0.0
+      }
+    }
+  },
+  "holdout": {
+    "targetMonth": "2024-01",
+    "fitThrough": "2023-11",
+    "trainingPairs": 28,
+    "intercept": 4.351930261005307,
+    "slope": 0.6758296397719253,
+    "modelMAE": 8.877061871318707,
+    "persistenceMAE": 5.782857142857143,
+    "districts": {
+      "Baghpat": {
+        "estimated": 33.3450218072209,
+        "previous": 42.9,
+        "actual": 28.57
+      },
+      "Gautam Buddha Nagar": {
+        "estimated": 31.385115851882322,
+        "previous": 40.0,
+        "actual": 25.0
+      },
+      "Ghaziabad": {
+        "estimated": 71.93489423819784,
+        "previous": 100,
+        "actual": 100
+      },
+      "Hapur": {
+        "estimated": 38.143412249601575,
+        "previous": 50.0,
+        "actual": 0.0
+      },
+      "Hardoi": {
+        "estimated": 4.351930261005307,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Jhansi": {
+        "estimated": 7.59591253191055,
+        "previous": 4.8,
+        "actual": 5.0
+      },
+      "Kanpur Dehat": {
+        "estimated": 4.351930261005307,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Lalitpur": {
+        "estimated": 4.351930261005307,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Lucknow": {
+        "estimated": 13.543213361903492,
+        "previous": 13.6,
+        "actual": 15.0
+      },
+      "Meerut": {
+        "estimated": 23.680657958482374,
+        "previous": 28.6,
+        "actual": 28.57
+      },
+      "Muzaffarnagar": {
+        "estimated": 4.351930261005307,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Saharanpur": {
+        "estimated": 4.351930261005307,
+        "previous": 0.0,
+        "actual": 0.0
+      },
+      "Shamli": {
+        "estimated": 38.143412249601575,
+        "previous": 50.0,
+        "actual": 50.0
+      },
+      "Unnao": {
+        "estimated": 4.351930261005307,
+        "previous": 0.0,
+        "actual": 0.0
+      }
+    }
+  }
+}

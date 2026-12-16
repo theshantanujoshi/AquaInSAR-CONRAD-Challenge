@@ -27,6 +27,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify district survey model and explorer data
+        run: |
+          python -m unittest discover -s software/district_baseline -v
+          python software/district_baseline/train.py --check
+
       - name: Validate AquaInSAR W1 package
         run: |
           python -m json.tool software/AquaInSAR_W1/contracts/AquaInSAR_Data_Contract_v0.9.0.json > /dev/null
