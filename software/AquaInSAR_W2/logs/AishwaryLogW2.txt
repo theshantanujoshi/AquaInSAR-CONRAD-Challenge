@@ -1,0 +1,91 @@
+AQUAINSAR — WEEK 2 ENGINEERING LOG
+Contributor: Aishwary (AC)
+Week: W2
+Reporting period: November 30 – December 6, 2026
+Assigned deliverable: Final data contract and ingest quality checks
+
+STATUS OF THIS LOG
+Created on 2026-12-05 in an AI-assisted working session directed for AC. Entries
+record tool-verifiable work from that session only. AI-assisted work is labelled
+as such and is not represented as personally reviewed or adopted by AC unless a
+separate review is recorded. No working hours, meetings or approvals are claimed.
+
+SECTION 1 — PROJECT CONTEXT
+AquaInSAR is a Conrad Challenge concept investigating whether Sentinel-1 deformation
+can be useful evidence about groundwater stress in agricultural Uttar Pradesh. The
+repository treats prediction and validation claims as unsupported until evidence exists.
+W2 AC task AQS-W02-AC requires a final data contract and a runnable ingest/check
+workflow with a sample report (AquaInSAR Weekly Deliverables tracker, PDF).
+
+SECTION 2 — CHRONOLOGICAL ACTIVITY (to be appended)
+Entry 1 — Date: 2026-12-05
+  Activity: Read the attached Week 2 deliverables tracker and inspected repository state.
+  Objective: Identify the exact W2 AC acceptance criteria and available inputs.
+  Work performed: Extracted the PDF text with pypdf; confirmed AQS-W02-AC deliverable
+    is "Versioned schema and runnable ingest/check notebook or script with a sample report".
+    Confirmed no real MF/AV W2 manifests are present in the checked-out tree.
+  Tools: pypdf, PowerShell, git (read-only).
+  Files: AquaInSAR_W2 package directory created. No existing file modified yet.
+  Decisions: Build a self-contained W2 package; keep contract at v1.0.0 final for W2
+    ingest scope while marking CRS/units/study period adopted provisional.
+  Verification: PDF text and git status inspected.
+  Remaining: Implement contract, ingest tool, tests, sample report, QA, README.
+
+END OF INITIAL ENTRIES
+
+Entry 2 — Date: 2026-12-05
+  Activity: Authored the W2 final data contract in two representations.
+  Objective: Fix the v1.0.0 schema, validation rules and report structure while
+    making every unavailable input explicit.
+  Work performed: Created contracts/AquaInSAR_Data_Contract_v1.0.0.json and .md.
+    Adopted provisional CRS, study period and canonical units from the SJ W02
+    decision; added VR-017 (datetime UTC offset), VR-018 (study-period warning),
+    VR-019 (allowed CRS) and VR-020 (canonical unit); added the ingest report
+    schema and a gap-linked decision-status section.
+  Technical approach: v1.0.0 is final for W2 ingest scope only. No pilot, dataset
+    or measurement was invented; pending items remain PENDING with owners.
+  Tools: Python json, Markdown, PowerShell.
+  Files created: the two contract files.
+  Decisions: adopted-provisional values documented with confirmation owners.
+  Results: JSON parsed successfully; contract checker later returned PASS.
+  Verification evidence: `python -m json.tool ...` exit 0.
+  Remaining: implement ingest tool, tests, sample report and QA.
+
+Entry 3 — Date: 2026-12-05
+  Activity: Implemented the ingest/quality-check workflow and sample generator.
+  Objective: Provide a runnable, reproducible script that checks real CSVs when
+    MF/AV manifests arrive, without modifying data or performing science.
+  Work performed: Created src/aquainsar_w2/ingest.py with load_contract,
+    validate_contract_structure, validate_csv and run_checks; dataclass-based
+    JSON reports; three CLI subcommands; structured logging and exit codes.
+    Created scripts/generate_sample_report.py, which writes labelled synthetic
+    fixtures to a temp directory, runs the checker and writes a redacted report.
+  Tools: Python 3.13.5 standard library only.
+  Files created: ingest.py, __init__.py, generate_sample_report.py,
+    W2_Ingest_Sample_Report.json, README.md, gap register.
+  Decisions: no mutation, no imputation, no filtering; overall batch FAIL if any
+    input FAILs; synthetic flag and path redaction in the sample report.
+  Results: sample report generated with status FAIL (expected), synthetic=True,
+    four inputs, paths redacted to <synthetic-fixture>.
+  Verification evidence: script output and report JSON inspected.
+  Remaining: complete tests, QA report and CI update.
+
+Entry 4 — Date: 2026-12-05
+  Activity: Testing, QA and CI integration.
+  Objective: Execute every check and record actual outcomes.
+  Work performed: Created tests/test_ingest.py (34 tests) and
+    tests/test_docs_consistency.py (8 tests). Fixed three harness/documentation
+    defects: missing README, empty-row helper fallback, and missing provisional
+    decision IDs in the Markdown contract. Re-ran the suite: 42 tests OK.
+    Ran pytest, json.tool, check-contract, py_compile and CLI smoke tests. Added
+    a W2 validation step to .github/workflows/validate.yml. Wrote W2_QA_Report.md.
+  Tools: unittest, pytest, json.tool, py_compile, git.
+  Files created/modified: both test modules, QA report, CI workflow; log appended.
+  Decisions: no validation threshold weakened; all fixes were to artifacts/tests.
+  Results: check-contract PASS; unittest 42 OK; pytest 42 passed + 96 subtests;
+    json.tool and py_compile exit 0; CLI valid PASS and invalid FAIL with VR-004
+    and VR-008; sample report FAIL as expected.
+  Verification evidence: reports/W2_QA_Report.md records commands and outcomes.
+  Remaining: commit/push the package; AC/SJ review; W3 real-input validation.
+
+END OF W2 ACTIVITY RECORD

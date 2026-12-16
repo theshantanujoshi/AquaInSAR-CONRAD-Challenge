@@ -16,9 +16,9 @@ The hypothesis is not yet tested. The study region is conditionally C1 (Baghpat,
 
 1. **Screen candidate regions.** Compare groundwater-stress evidence, well-monitoring and rainfall records, aquifer/geological information, Sentinel-1 coverage, and feasibility of ground validation. SJ records the decision and alternatives.
 2. **Inventory source data.** MF records source, units, geography, date range, monitoring density, missingness, and limitations for groundwater, rainfall, and hydrogeological information.
-3. **Acquire and process radar data.** AV records Sentinel-1 scenes, acquisition geometry, preprocessing, interferometric choices, quality/coherence information, and processing configuration.
+3. **Acquire and process radar data.** SJ records Sentinel-1 scenes, acquisition geometry, preprocessing, interferometric choices, quality/coherence information, and processing configuration.
 4. **Check data compatibility.** AC coordinates shared fields and quality checks with all verticals. Spatial and temporal alignment must be documented rather than assumed.
-5. **Compare observations.** Define a baseline that compares deformation with groundwater/environmental records, including plausible lag and seasonal effects when data allow. MF leads the ground-reference method; AC implements reproducible analysis; AV explains deformation uncertainty.
+5. **Compare observations.** Define a baseline that compares deformation with groundwater/environmental records, including plausible lag and seasonal effects when data allow. MF leads the ground-reference method; AC implements reproducible analysis; SJ explains deformation uncertainty.
 6. **Evaluate before classifying.** Use descriptive analysis first. Add risk classification or forecasting only if sufficient, representative reference labels exist and evaluation can address generalization and false alarms.
 7. **Communicate evidence.** AP presents supported outputs and uncertainty in the dashboard. Each layer shows dates, units, provenance, quality, and limitations.
 
@@ -49,7 +49,7 @@ Never promote a planned, observed, or associated result to a validated predictio
 
 The team has **conditionally selected** the rural over-exploited assessment blocks of Baghpat, Shamli, and Muzaffarnagar districts in western Uttar Pradesh, under decision `AQ-01-2026-12-03`. The selection is conditional: station-level well metadata, a Sentinel-1 archive/coherence test, a validation/data-access route, a versioned boundary, and a common study period must close at the 2026-12-06 gate. If they fail, the decision becomes No-go/Defer.
 
-Urban municipal units are excluded from the agricultural analysis. The boundary is a screening envelope until MF produces a versioned geometry. Selection is based on groundwater-stress evidence, accessible monitoring data, Sentinel-1 suitability, geological relevance, and practical validation opportunities—not convenience. See [AQS-W02-SJ](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md), [ADR-0002](decisions/0002-conditional-pilot-selection.md), the [weekly plan](../tasks/plan.md), and [open questions](open-questions.md).
+Urban municipal units are excluded from the agricultural analysis. The boundary is a screening envelope until MF produces a versioned geometry. Selection is based on groundwater-stress evidence, accessible monitoring data, Sentinel-1 suitability, geological relevance, and practical validation opportunities—not convenience. See [AQS-W02-SJ](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md), [ADR-0002](decisions/0002-conditional-pilot-selection.md), the [weekly plan](../planning/plan.md), and [open questions](open-questions.md).
 
 ## Current evidence status
 

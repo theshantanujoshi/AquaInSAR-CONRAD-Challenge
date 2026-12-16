@@ -1,5 +1,7 @@
 # ADR-0002: Conditional Selection of the Western Uttar Pradesh Pilot
 
+**Ownership amendment (2026-12-16):** SJ now owns the geospatial evidence and conditions previously assigned to AV, who has left the team. The dated decision below retains its original context. See [ADR-0003](0003-repository-and-geospatial-handover.md); the pilot conditions remain open.
+
 - Status: Accepted as a conditional decision, subject to conditions C1-A to C1-E
 - Date: 2026-12-03
 - Decision ID: AQ-01-2026-12-03
