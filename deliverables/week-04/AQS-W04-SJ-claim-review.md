@@ -11,4 +11,4 @@
 | Farmers or agencies will adopt or pay | The discovery register contains no interviews or willingness-to-pay evidence. [Discovery register](../week-02/ap/AQS-W02-AP-03-findings-and-evidence-gap-report.md) | Describe users and revenue as hypotheses. Omit testimonials, adoption and price claims. |
 | Deformation measures depletion or predicts well failure | No paired observations or independent validation. Seasonality, aquifer properties, atmospheric error and coherence affect interpretation. [Gate review](../week-03/AQS-W03-SJ-feasibility-gate.md) | Exclude measured subsidence, groundwater correlation, accuracy, warning lead time and risk maps. |
 
-If new evidence arrives, record its version, units, spatial support, sampling dates and uncertainty against the relevant row before expanding scope. The integration review assigns follow-up.
+If new evidence arrives, record its version, units, spatial support, sampling dates and uncertainty against the relevant row before expanding scope. The [integration review](../week-05/AQS-W05-SJ-integration-review.md) assigns follow-up.

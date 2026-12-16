@@ -170,10 +170,12 @@ Dec 16 review: **Completed**. [Deliverable](../deliverables/week-04/AQS-W04-SJ-c
 
 ### AQS-W05-SJ — Evidence/integration review and closure actions (SJ)
 
-- [ ] **AQS-W05-SJ-01:** Review each vertical's W04 output and the current end-to-end demo against the approved scope.
-- [ ] **AQS-W05-SJ-02:** Build/update the claim-evidence matrix so every demo statement has evidence or is explicitly labeled as a hypothesis.
-- [ ] **AQS-W05-SJ-03:** Identify remaining integration and research blockers and assign each an owner and due date.
-- [ ] **AQS-W05-SJ-04:** Publish a closure-action log and confirm the team is preparing only claims the available evidence can support.
+Dec 16 review: **In Review**. [Deliverable](../deliverables/week-05/AQS-W05-SJ-integration-review.md).
+
+- [ ] **AQS-W05-SJ-01:** Review each vertical's W04 output and the current end-to-end demo against the approved scope. **In Review**
+- [x] **AQS-W05-SJ-02:** Build/update the claim-evidence matrix so every demo statement has evidence or is explicitly labeled as a hypothesis.
+- [x] **AQS-W05-SJ-03:** Identify remaining integration and research blockers and assign each an owner and due date.
+- [ ] **AQS-W05-SJ-04:** Publish a closure-action log and confirm the team is preparing only claims the available evidence can support. **In Review**
 
 ### AQS-W05-MF — Satellite-to-ground comparison report (MF)
 

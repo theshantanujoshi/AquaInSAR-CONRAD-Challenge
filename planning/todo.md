@@ -44,7 +44,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 ## Week 5 — Dec 21–27
 
-- [ ] AQS-W05-SJ — Evidence/integration review and closure actions (SJ)
+- [ ] AQS-W05-SJ — Evidence/integration review and closure actions (SJ) — **In Review** · [Deliverable](../deliverables/week-05/AQS-W05-SJ-integration-review.md)
 - [ ] AQS-W05-MF — Satellite-to-ground comparison report (MF)
 - [ ] AQS-W05-AV — Reproducible processing run and QA outputs (SJ)
 - [ ] AQS-W05-AC — Risk-indicator/model evaluation and uncertainty report (AC)
