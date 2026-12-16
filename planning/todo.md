@@ -52,7 +52,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 ## Week 6 — Dec 28–Jan 3
 
-- [ ] AQS-W06-SJ — End-to-end review and approved claims/narrative (SJ)
+- [ ] AQS-W06-SJ — End-to-end review and approved claims/narrative (SJ) — **In Review** · [Deliverable](../deliverables/week-06/AQS-W06-SJ-demo-review.md)
 - [ ] AQS-W06-MF — Final hydrogeology and validation report (MF)
 - [ ] AQS-W06-AV — Reproducible pipeline and deformation products packaged (SJ)
 - [ ] AQS-W06-AC — Frozen justified indicator and evaluation package (AC)
