@@ -248,10 +248,12 @@ Dec 16 review: **In Review**. [Deliverable](../deliverables/week-06/AQS-W06-SJ-d
 
 ### AQS-W07-SJ — Final submission check and demo rehearsal (SJ)
 
-- [ ] **AQS-W07-SJ-01:** Compare every required submission component against the verified official competition checklist.
-- [ ] **AQS-W07-SJ-02:** Confirm the pitch and demo claims match the reviewed evidence and include scientific limitations.
-- [ ] **AQS-W07-SJ-03:** Run a team rehearsal, assign speaking/demo transitions, and record final fixes.
-- [ ] **AQS-W07-SJ-04:** Submit by the verified cutoff and save the receipt/confirmation with the final checklist.
+Dec 16 review: **Blocked**. [Deliverable](../deliverables/week-07/AQS-W07-SJ-readiness.md).
+
+- [x] **AQS-W07-SJ-01:** Compare every required submission component against the verified official competition checklist.
+- [ ] **AQS-W07-SJ-02:** Confirm the pitch and demo claims match the reviewed evidence and include scientific limitations. **Blocked**
+- [ ] **AQS-W07-SJ-03:** Run a team rehearsal, assign speaking/demo transitions, and record final fixes. **Blocked**
+- [ ] **AQS-W07-SJ-04:** Submit by the verified cutoff and save the receipt/confirmation with the final checklist. **Blocked**
 
 ### AQS-W07-MF — Scientific accuracy review and Q&A notes (MF)
 
