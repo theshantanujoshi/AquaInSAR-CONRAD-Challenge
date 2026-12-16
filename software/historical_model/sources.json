@@ -1,0 +1,50 @@
+{
+  "january_wl_1994-2024-compressed.pdf": {
+    "url": "https://cgwb.gov.in/sites/default/files/inline-files/january_wl_1994-2024-compressed.pdf",
+    "sha256": "b951a7636af717775f31d0da15e9f7a7aac8f80aee862e40ad25d027384410fa",
+    "pages": 10242,
+    "counts": {
+      "matched_prefix": 5172,
+      "accepted_measurements": 3441,
+      "outside_study_window": 1731
+    }
+  },
+  "pre-monsoon_2004-2013.pdf": {
+    "url": "https://cgwb.gov.in/sites/default/files/inline-files/pre-monsoon_2004-2013.pdf",
+    "sha256": "75991f8404d329f65dfde3702ab7ece6bc9b01e89bea8f31d08401fce8ecc9da",
+    "pages": 3245,
+    "counts": {
+      "matched_prefix": 1726,
+      "accepted_measurements": 1726
+    }
+  },
+  "pre-monsoon_2014-2024.pdf": {
+    "url": "https://cgwb.gov.in/sites/default/files/inline-files/pre-monsoon_2014-2024.pdf",
+    "sha256": "6b87f88f79caa2c09eb352f073c65bf9f75e678e668d6007991e224de262594e",
+    "pages": 5323,
+    "counts": {
+      "matched_prefix": 1559,
+      "accepted_measurements": 1559
+    }
+  },
+  "august_wl_1994-2023_compressed.pdf": {
+    "url": "https://cgwb.gov.in/sites/default/files/inline-files/august_wl_1994-2023_compressed.pdf",
+    "sha256": "5cfcbc264a11110e6f4104f5176c1091c56023d6945dadcca597596ea64000ce",
+    "pages": 8647,
+    "counts": {
+      "matched_prefix": 4904,
+      "accepted_measurements": 3075,
+      "outside_study_window": 1829
+    }
+  },
+  "post-monsoon_wl_1994-2023_compressed.pdf": {
+    "url": "https://cgwb.gov.in/sites/default/files/inline-files/post-monsoon_wl_1994-2023_compressed.pdf",
+    "sha256": "0100c932290c72f1f689bb5e87e73a240ca62bbf784e103c4722123f8c1707b9",
+    "pages": 9681,
+    "counts": {
+      "matched_prefix": 5203,
+      "accepted_measurements": 3289,
+      "outside_study_window": 1914
+    }
+  }
+}
