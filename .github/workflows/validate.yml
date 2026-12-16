@@ -31,6 +31,8 @@ jobs:
         run: |
           python -m unittest discover -s software/district_baseline -v
           python software/district_baseline/train.py --check
+          python -m unittest discover -s software/historical_model -v
+          python software/historical_model/train.py --check
 
       - name: Validate AquaInSAR W1 package
         run: |

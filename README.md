@@ -10,6 +10,8 @@ The repository contains a **conditional** C1 pilot decision, an official competi
 
 ## District survey explorer
 
+The [historical model study](software/historical_model/README.md) extends the atlas with 2004–24 district monitoring data, a trained seasonal model and held-out comparisons against carry-forward.
+
 Open the [offline atlas](website/index.html) from a local checkout to explore the 2023?24 CGWB survey distributions and compare two estimates for January 2024. The [model guide](software/district_baseline/README.md) explains the target, chronological evaluation and rebuild command. The atlas is a research prototype for team review.
 
 ## Documentation
