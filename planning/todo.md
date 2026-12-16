@@ -36,7 +36,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 ## Week 4 — Dec 14–20
 
-- [ ] AQS-W04-SJ — Claim/evidence review and approved prototype scope (SJ)
+- [x] AQS-W04-SJ — Claim/evidence review and approved prototype scope (SJ) — **Completed** · [Deliverable](../deliverables/week-04/AQS-W04-SJ-claim-review.md)
 - [ ] AQS-W04-MF — Satellite-to-ground validation protocol (MF)
 - [ ] AQS-W04-AV — Expanded processing and quality-controlled products (SJ)
 - [ ] AQS-W04-AC — Simple baseline and model/no-model decision (AC)

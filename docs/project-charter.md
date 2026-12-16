@@ -47,7 +47,7 @@ Potential users include groundwater-dependent farmers, agricultural cooperatives
 
 The weekly plan targets a defensible prototype demonstration: select a pilot using evidence, establish data availability, produce a reproducible deformation observation if feasible, compare it with real reference data, represent uncertainty, and show supported outputs in a dashboard. The plan includes a documented feasibility result if usable data or processing conditions cannot be obtained in time.
 
-The current demonstration covers district reference records, software quality checks and the static product design. The scope review sets the claims supported at each stop.
+The current demonstration covers district reference records, software quality checks and the static product design. The [scope review](../deliverables/week-04/AQS-W04-SJ-claim-review.md) sets the claims supported at each stop.
 
 The deadline does not imply that AquaInSAR will establish a universal subsidence-groundwater relationship, predict an individual well failure, or prove measurable community impact. Such claims require stronger evidence and validation than the current project record contains.
 
