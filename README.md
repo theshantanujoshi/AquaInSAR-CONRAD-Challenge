@@ -2,19 +2,19 @@
 
 **AquaInSAR investigates groundwater stress by measuring ground deformation from satellite radar and comparing it with groundwater and environmental records.** It is a Conrad Challenge concept from team **The Oopsies**, in the Aerospace & Aviation category.
 
-The core scientific question is whether satellite-derived deformation is a useful regional indicator of groundwater stress in a selected agricultural area of Uttar Pradesh. Subsidence is indirect and can have several causes; AquaInSAR does not yet have validated measurements, an approved pilot, or an operational prediction service.
+The core scientific question is whether satellite-derived deformation improves estimates of groundwater conditions in agricultural areas of Uttar Pradesh. Subsidence can have several causes, so testing that relationship requires paired groundwater and quality-checked radar measurements.
 
 ## Project status
 
-The repository contains a **conditional** C1 pilot decision, an official competition checklist, MF's district-  level reference-data package, AC's W01/W02 contract and CSV validation tools, and AP's discovery materials and static wireframes. The C1 candidate covers rural over-exploited blocks in Baghpat, Shamli, and Muzaffarnagar (western Uttar Pradesh); it remains unapproved because the December 6 conditions have no recorded closure. District aggregates do not supply station-level reference series or block geometry. No Sentinel-1 processing result, validated groundwater-stress model, or completed customer interviews are evidenced. Reviewed PRs preserve these limits; merging documentation or software does not close scientific gates.
+The **C1 same-well research model** estimates the next calendar month's change in median groundwater depth at a monitored well. The retrospective study covers Baghpat, Meerut, Muzaffarnagar, Saharanpur, and Shamli. Across 1,346 held-out well-months in 2025, LightGBM achieved a mean absolute error of **0.481 m**, compared with **0.517 m** for predicting no change, a **7% reduction**. Five recorded changes above 10 m accounted for 97.6% of squared error. The telemetry sign convention and measurement datum need confirmation before operational use. [Modeling report](reports/phase3_modeling_report.md)
+
+The model uses well history, climate, and surface covariates. It provides a benchmark for a future test of whether adding quality-checked InSAR improves forecasts on the same held-out wells and months. The original conditional pilot decision covers rural over-exploited blocks in three districts. Its approval criteria apply separately from the five-district retrospective study. [Research and validation](docs/research-and-validation.md) · [Pilot decision](deliverables/week-02/AQS-W02-SJ-pilot-decision.md)
 
 ## District survey explorer
 
-The [historical model study](software/historical_model/README.md) extends the atlas with 2004–24 district monitoring data, a trained seasonal model and held-out comparisons against carry-forward.
+The atlas experiments estimate the share of sampled locations in a district with groundwater at least 20 m below ground level. The historical study uses 2004–24 district monitoring data and compares seasonal estimates with carry-forward. The same-well model described above has its own target, training pipeline, and evaluation. [Historical model study](software/historical_model/README.md)
 
-Open the [offline atlas](website/index.html) from a local checkout to explore the 2023?24 CGWB survey distributions and compare two estimates for January 2024. The [model guide](software/district_baseline/README.md) explains the target, chronological evaluation and rebuild command. The atlas is a research prototype for team review.
-
-The repository contains a **conditional** C1 pilot decision, an official competition checklist, MF's district-level reference-data package, AC's W01/W02 contract and CSV validation tools, and AP's discovery materials and static wireframes. The C1 candidate covers rural over-exploited blocks in Baghpat, Shamli, and Muzaffarnagar (western Uttar Pradesh); its December 6 conditions remain unmet. District aggregates do not supply station-level reference series or block geometry. No Sentinel-1 processing result, validated model, functional dashboard, or completed customer interviews are evidenced. Reviewed PRs preserve these limits; merging documentation or software does not close scientific gates.
+Open the offline atlas from a local checkout to explore the 2023–24 CGWB survey distributions and compare estimates for January 2024. The model guide explains the chronological evaluation and rebuild command. [Offline atlas](website/index.html) · [District model guide](software/district_baseline/README.md)
 
 ## Repository layout and ownership
 
@@ -38,6 +38,7 @@ python scripts/check_project.py
 - [Team and ownership](docs/team-and-ownership.md) — confirmed owners, role boundaries, and task-tracking rules.
 - [Research and validation](docs/research-and-validation.md) — hypothesis, proposed method, caveats, and evidence requirements.
 - [Data contract](docs/data-contract.md) — shared data requirements and decisions still to be made.
+- [C1 data context](DATA_CONTEXT.md) — source schemas, feature table, and model reproduction.
 - [Evidence-first scope decision](docs/decisions/0001-evidence-first-claims.md) — why deformation and groundwater risk must be reported separately.
 - [Conditional pilot selection](docs/decisions/0002-conditional-pilot-selection.md) — why C1 was conditionally selected and what must close before approval.
 - [Open questions](docs/open-questions.md) — unresolved decisions and their planned review gates.
