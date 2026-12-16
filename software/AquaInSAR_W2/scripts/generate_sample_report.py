@@ -6,7 +6,7 @@ to <synthetic-fixture>. No output is an AquaInSAR observation or scientific resu
 
 Usage (from <repo-root>)::
 
-    python AquaInSAR_W2/scripts/generate_sample_report.py
+    python software/AquaInSAR_W2/scripts/generate_sample_report.py
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(PACKAGE_ROOT / "src"))
 
 from aquainsar_w2.ingest import load_contract, run_checks  # noqa: E402

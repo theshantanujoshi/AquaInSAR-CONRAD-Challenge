@@ -34,31 +34,26 @@ jobs:
 
       - name: Validate AquaInSAR W1 package
         run: |
-          if [ ! -d AquaInSAR_W1 ]; then
-            echo "AquaInSAR_W1 is not present on this ref; skipping package checks."
-            exit 0
-          fi
-          python -m json.tool AquaInSAR_W1/contracts/AquaInSAR_Data_Contract_v0.9.0.json > /dev/null
-          export PYTHONPATH="$PWD/AquaInSAR_W1/src"
+          python -m json.tool software/AquaInSAR_W1/contracts/AquaInSAR_Data_Contract_v0.9.0.json > /dev/null
+          export PYTHONPATH="$PWD/software/AquaInSAR_W1/src"
           python -m aquainsar_w1.contract_tools check-contract \
-            --contract AquaInSAR_W1/contracts/AquaInSAR_Data_Contract_v0.9.0.json
-          python -m unittest discover -s AquaInSAR_W1/tests -v
-          python -m compileall -q AquaInSAR_W1/src AquaInSAR_W1/tests
+            --contract software/AquaInSAR_W1/contracts/AquaInSAR_Data_Contract_v0.9.0.json
+          python -m unittest discover -s software/AquaInSAR_W1/tests -v
+          python -m compileall -q software/AquaInSAR_W1/src software/AquaInSAR_W1/tests
 
       - name: Validate AquaInSAR W2 package
         run: |
-          if [ ! -d AquaInSAR_W2 ]; then
-            echo "AquaInSAR_W2 is not present on this ref; skipping package checks."
-            exit 0
-          fi
-          python -m json.tool AquaInSAR_W2/contracts/AquaInSAR_Data_Contract_v1.0.0.json > /dev/null
-          export PYTHONPATH="$PWD/AquaInSAR_W2/src"
+          python -m json.tool software/AquaInSAR_W2/contracts/AquaInSAR_Data_Contract_v1.0.0.json > /dev/null
+          export PYTHONPATH="$PWD/software/AquaInSAR_W2/src"
           python -m aquainsar_w2.ingest check-contract \
-            --contract AquaInSAR_W2/contracts/AquaInSAR_Data_Contract_v1.0.0.json
-          python -m unittest discover -s AquaInSAR_W2/tests -v
-          python -m compileall -q AquaInSAR_W2/src AquaInSAR_W2/scripts AquaInSAR_W2/tests
+            --contract software/AquaInSAR_W2/contracts/AquaInSAR_Data_Contract_v1.0.0.json
+          python -m unittest discover -s software/AquaInSAR_W2/tests -v
+          python -m compileall -q software/AquaInSAR_W2/src software/AquaInSAR_W2/scripts software/AquaInSAR_W2/tests
 
       - name: Validate MF Week 2 reference package
         run: |
           python deliverables/week-02/tools/check_w02_mf_package.py
           python -m unittest discover -s deliverables/week-02/tools -p 'test_mf_*.py' -v
+
+      - name: Check repository links and ownership
+        run: python scripts/check_project.py --structure-only

@@ -1,5 +1,7 @@
 # Official Conrad Challenge 2026–27 Innovation Stage Checklist and Cutoff
 
+**Ownership amendment (2026-12-16):** AV has left the team. SJ now owns all outstanding geospatial materials and actions assigned to AV in this dated checklist. See [current ownership](../../docs/team-and-ownership.md) and [the handover](../../docs/decisions/0003-repository-and-geospatial-handover.md). Submission requirements and completion status are unchanged.
+
 **Task:** AQS-W02-SJ-04<br>
 **Owner:** SJ — Project Lead / Technical Advisor (coach)<br>
 **Version:** v1.0 (verified draft)<br>

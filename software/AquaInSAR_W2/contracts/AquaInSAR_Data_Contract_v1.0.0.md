@@ -3,7 +3,7 @@
 **Contract ID:** `AQS-DC` · **Version:** `1.0.0` · **Version date:** 2026-12-05
 **Owner:** AC (Aishwary) · **Reviewer:** SJ · **W2 review gate:** 2026-12-06
 **Status code:** `FINAL_FOR_W2_SCOPE`
-**Supersedes:** `AQS-DC` v0.9.0 in `AquaInSAR_W1/`
+**Supersedes:** `AQS-DC` v0.9.0 in `software/AquaInSAR_W1/`
 **Machine-readable companion:** `AquaInSAR_Data_Contract_v1.0.0.json` (identical IDs, fields, rules and decision status)
 
 ## 0. What is final and what is still provisional

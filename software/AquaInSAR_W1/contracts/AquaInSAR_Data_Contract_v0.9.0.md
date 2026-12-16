@@ -241,7 +241,7 @@ Unique constraints: `observation_id`; `location_id + period_start + period_end`.
 - Compatibility: changes to required fields, types, units or unique constraints are breaking; changes to descriptions or optional fields are minor. Dataset version lineage must record which contract version produced a dataset.
 
 ### Pending decisions affecting this contract
-`AQ-01` pilot/boundary · `AQ-03` real reference data · `AQ-04` Sentinel-1 feasibility · `AQ-05` CRS/grid/units/formats/vocabularies · `AQ-06` validation protocol · `AQ-07` labels for modelling · `AQ-11` missing PDF. Full register: `AquaInSAR_W1/reports/W1_Project_Context_Map.md` and `docs/open-questions.md`.
+`AQ-01` pilot/boundary · `AQ-03` real reference data · `AQ-04` Sentinel-1 feasibility · `AQ-05` CRS/grid/units/formats/vocabularies · `AQ-06` validation protocol · `AQ-07` labels for modelling · `AQ-11` missing PDF. Full register: `software/AquaInSAR_W1/reports/W1_Project_Context_Map.md` and `docs/open-questions.md`.
 
 ## 10. Agreement with the machine-readable contract
 
