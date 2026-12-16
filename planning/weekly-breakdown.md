@@ -209,10 +209,12 @@ Dec 16 review: **In Review**. [Deliverable](../deliverables/week-05/AQS-W05-SJ-i
 
 ### AQS-W06-SJ — End-to-end review and approved claims/narrative (SJ)
 
-- [ ] **AQS-W06-SJ-01:** Walk through the complete demo using the current MF, SJ, AC, and AP evidence packages.
-- [ ] **AQS-W06-SJ-02:** Review every technical and product claim against the claim-evidence matrix; remove unsupported claims and preserve caveats.
-- [ ] **AQS-W06-SJ-03:** Map official competition requirements to specific submission sections, owners, and evidence.
-- [ ] **AQS-W06-SJ-04:** Approve the final demo outline and record remaining actions and decisions.
+Dec 16 review: **In Review**. [Deliverable](../deliverables/week-06/AQS-W06-SJ-demo-review.md).
+
+- [x] **AQS-W06-SJ-01:** Walk through the complete demo using the current MF, SJ, AC, and AP evidence packages.
+- [x] **AQS-W06-SJ-02:** Review every technical and product claim against the claim-evidence matrix; remove unsupported claims and preserve caveats.
+- [x] **AQS-W06-SJ-03:** Map official competition requirements to specific submission sections, owners, and evidence.
+- [ ] **AQS-W06-SJ-04:** Approve the final demo outline and record remaining actions and decisions. **In Review**
 
 ### AQS-W06-MF — Final hydrogeology and validation report (MF)
 

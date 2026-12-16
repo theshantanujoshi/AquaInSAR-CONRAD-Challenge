@@ -6,7 +6,7 @@ The core scientific question is whether satellite-derived deformation is a usefu
 
 ## Project status
 
-The December 16 [project-lead review](deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) defers the C1 pilot and limits the demo to district data, software quality checks and a static design.
+The December 16 [project-lead review](deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) defers the C1 pilot and limits the demo to district data, software quality checks and a static design. [Demo walkthrough](deliverables/week-06/AQS-W06-SJ-demo-review.md)
 
 The repository contains a **conditional** C1 pilot decision, an official competition checklist, MF's district-level reference-data package, AC's W01/W02 contract and CSV validation tools, and AP's discovery materials and static wireframes. The C1 candidate covers rural over-exploited blocks in Baghpat, Shamli, and Muzaffarnagar (western Uttar Pradesh); its December 6 conditions remain unmet. District aggregates do not supply station-level reference series or block geometry. No Sentinel-1 processing result, validated model, functional dashboard, or completed customer interviews are evidenced. Reviewed PRs preserve these limits; merging documentation or software does not close scientific gates.
 
