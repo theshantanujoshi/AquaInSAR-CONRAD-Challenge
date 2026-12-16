@@ -1,5 +1,7 @@
 # Evidence-Based Pilot Decision: Conditional Selection of Western Uttar Pradesh
 
+**Ownership amendment (2026-12-16):** AV has left the team. SJ now owns C1-B, C1-E, and all outstanding geospatial actions attributed to AV in this dated decision. MF retains the groundwater and boundary responsibilities. See [the handover](../../docs/decisions/0003-repository-and-geospatial-handover.md). This amendment does not close a condition or approve the pilot.
+
 **Task:** AQS-W02-SJ (subtasks AQS-W02-SJ-01 to AQS-W02-SJ-03)<br>
 **Owner:** SJ — Project Lead / Technical Advisor<br>
 **Version:** v1.0 (delivery draft)<br>

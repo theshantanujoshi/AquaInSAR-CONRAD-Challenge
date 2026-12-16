@@ -49,7 +49,7 @@ Groundwater observations can be sparse or delayed; crop greenness is a lagging i
 1. **Dataset identification.** Use only dataset IDs defined in the contract (`AQS-DC` v0.9.0). Do not merge a new source without a contract version change.
 2. **Source verification.** Record source organisation, exact publication/product id, retrieval date, license and URL/file; preserve original files. Source existence is not data availability (see context map, finding 7).
 3. **Ingestion assumptions.** Pilot boundary, CRS, grid, cadence and canonical units are **PENDING**; any ingest performed before AQ-05 must carry those as explicit run-level assumptions, not as contract facts.
-4. **Schema consistency.** Run `AquaInSAR_W1/src/aquainsar_w1/contract_tools.py` validation before any analysis. `ERROR` findings block analysis until explained; `WARNING` findings are documented with a decision.
+4. **Schema consistency.** Run `software/AquaInSAR_W1/src/aquainsar_w1/contract_tools.py` validation before any analysis. `ERROR` findings block analysis until explained; `WARNING` findings are documented with a decision.
 5. **Missing-data treatment.** Empty fields remain missing. No imputation, no numeric sentinels, no row deletion. Missingness is reported with counts and reason codes.
 6. **Unit harmonisation.** No unit conversion is performed in this protocol. If conversion is needed, it requires a new contract version with formula and lineage. Depth-vs-head and LOS-vs-vertical distinctions are preserved, not collapsed.
 7. **Spatial standardisation.** Declare CRS and coordinate order; do not reproject until the target CRS is decided. Record any reprojection with source/target CRS and method.

@@ -64,7 +64,7 @@ Potential success measures include deformation-estimation quality against suitab
 3. **Validation and integration:** compare satellite observations with ground data, evaluate methods and uncertainty, and connect supported outputs to the dashboard.
 4. **Demonstration and competition readiness:** prepare an end-to-end demonstration, methodology and findings, business assumptions, presentation, and technical answers.
 
-The detailed dated tasks are in the [weekly deliverables plan](../tasks/plan.md).
+The detailed dated tasks are in the [weekly deliverables plan](../planning/plan.md).
 
 ## Evidence status as of December 3, 2026
 
@@ -72,9 +72,9 @@ The detailed dated tasks are in the [weekly deliverables plan](../tasks/plan.md)
 |---|---|
 | Concept, scientific caveat, initial geography, and team vertical definitions | Provided in the team's master project context |
 | Five named role assignments | Confirmed by SJ; see [team and ownership](team-and-ownership.md) |
-| Weekly work schedule through January 7 | Planned in `tasks/plan.md`; status is tracked per task, not inferred from the schedule |
+| Weekly work schedule through January 7 | Planned in `planning/plan.md`; status is tracked per task, not inferred from the schedule |
 | Pilot region | **Conditionally selected**: C1 — rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar. Conditions C1-A to C1-E are open until the 2026-12-06 gate; this is not an approved pilot. |
-| Reference datasets and actual Sentinel-1 scene set | Not yet assembled or evidenced; MF's W01 candidate matrix is a screening inventory, and AV's archive screen is not in the repository |
+| Reference datasets and actual Sentinel-1 scene set | Not yet assembled or evidenced; MF's W01 candidate matrix is a screening inventory, and SJ's archive screen is not in the repository |
 | Official competition requirements | Verified from the 2026–27 Student Guide, Innovation Stage page, and Rules on 2026-12-03; cutoff **January 7, 2027, 11:59 PM CT** (January 8, 11:29 AM IST). See [the official checklist](../deliverables/week-02/AQS-W02-SJ-official-checklist.md). |
 | Processing pipeline, deformation maps/time series, validated risk model, dashboard, or alert service | Not evidenced as implemented or tested |
 | Independent validation or user research results | Not evidenced as completed |

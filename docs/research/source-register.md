@@ -58,7 +58,7 @@
 |---|---|---|---|---|
 | REPO-01 | Research and validation approach | [`docs/research-and-validation.md`](../research-and-validation.md) | Project evidence levels and validation requirements | Describes a proposed approach; not evidence of execution. |
 | REPO-02 | Open questions and decision register | [`docs/open-questions.md`](../open-questions.md) | AQ-01 to AQ-11, owners, gates | Decisions remain open; do not infer answers. |
-| REPO-03 | Weekly plan | [`tasks/plan.md`](../../tasks/plan.md) | Task status and deadlines | Status labels are the register of record; verify before citing progress. |
+| REPO-03 | Weekly plan | [`planning/plan.md`](../../planning/plan.md) | Task status and deadlines | Status labels are the register of record; verify before citing progress. |
 | REPO-04 | Conditional pilot decision | [`deliverables/week-02/AQS-W02-SJ-pilot-decision.md`](../../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) | C1–C4 scoring, conditional C1 selection, conditions C1-A to C1-E, research question, scope, and claim boundary | Conditional; not an approved pilot until the 2026-12-06 gate. |
 | REPO-05 | Official competition checklist | [`deliverables/week-02/AQS-W02-SJ-official-checklist.md`](../../deliverables/week-02/AQS-W02-SJ-official-checklist.md) | Verified cutoff and fee, required package, owner map, compliance checks | Portal and payment status remain open manual actions. |
 | REPO-06 | ADR-0002 conditional pilot selection | [`docs/decisions/0002-conditional-pilot-selection.md`](../decisions/0002-conditional-pilot-selection.md) | Decision rationale, alternatives, conditions, consequences | Superseded only by a later recorded decision with new evidence. |

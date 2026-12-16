@@ -1,5 +1,7 @@
 # AquaInSAR Weekly Task Checklist
 
+**Ownership update (2026-12-16):** AV has left the team. SJ owns all outstanding geospatial work, including the seven `AQS-Wxx-AV` deliverables and 28 subtasks. The `-AV` IDs remain stable for traceability; they no longer identify the current owner. Existing deadlines and evidence-based statuses are unchanged. See [the handover](../docs/decisions/0003-repository-and-geospatial-handover.md).
+
 All tasks start **Not Started**. Update status only after the named evidence is reviewed. Detailed objectives, dependencies, acceptance criteria, deadlines, and evidence requirements are in [plan.md](plan.md).
 
 ## Week 1 — Nov 23–29
@@ -8,7 +10,7 @@ SJ draft submitted 2026-11-21; review at the 2026-11-29 gate. Checkbox stays ope
 
 - [ ] AQS-W01-SJ — Pilot-region scoring rubric and checkpoints (SJ) — **In Review** · [rubric](../deliverables/week-01/AQS-W01-SJ-pilot-region-rubric.md)
 - [ ] AQS-W01-MF — Candidate-region groundwater/reference-data inventory (MF)
-- [ ] AQS-W01-AV — Sentinel-1 feasibility screen (AV)
+- [ ] AQS-W01-AV — Sentinel-1 feasibility screen (SJ)
 - [ ] AQS-W01-AC — Data contract and exploratory comparison protocol (AC)
 - [ ] AQS-W01-AP — User discovery guide and dashboard sketch (AP)
 
@@ -20,15 +22,15 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 - [ ] AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ) — **In Review** · [decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) · [checklist and cutoff](../deliverables/week-02/AQS-W02-SJ-official-checklist.md) · [ADR-0002](../docs/decisions/0002-conditional-pilot-selection.md)
 - [ ] AQS-W02-MF — Reference-data package for selected region (MF) — **In Review** · [package](../deliverables/week-02/AQS-W02-MF-reference-data-package.md)
-- [ ] AQS-W02-AV — Sentinel-1 scenes and repeatable processing setup (AV)
-- [ ] AQS-W02-AC — Final data contract and ingest quality checks (AC) — **In Review** · [contract/checker package](../AquaInSAR_W2/README.md); reviewed software passes 47 W2 tests, with a synthetic-only sample and real station/scene inputs still unavailable.
+- [ ] AQS-W02-AV — Sentinel-1 scenes and repeatable processing setup (SJ)
+- [ ] AQS-W02-AC — Final data contract and ingest quality checks (AC) — **In Review** · [contract/checker package](../software/AquaInSAR_W2/README.md); reviewed software passes 47 W2 tests, with a synthetic-only sample and real station/scene inputs still unavailable.
 - [ ] AQS-W02-AP — Initial user interviews and refined user flow (AP) — **In Review** · [package/checklist](../deliverables/week-02/ap/AQS-W02-AP-completion-checklist.md); interviews and consented notes remain Blocked, with zero completed interviews.
 
 ## Week 3 — Dec 7–13
 
 - [ ] AQS-W03-SJ — Feasibility gate and blocker actions (SJ)
 - [ ] AQS-W03-MF — Clean reference records and hydrogeology note (MF)
-- [ ] AQS-W03-AV — First deformation result or documented feasibility report (AV)
+- [ ] AQS-W03-AV — First deformation result or documented feasibility report (SJ)
 - [ ] AQS-W03-AC — Exploratory joined-data workflow (AC)
 - [ ] AQS-W03-AP — Dashboard shell with provenance and uncertainty panel (AP)
 
@@ -36,7 +38,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 - [ ] AQS-W04-SJ — Claim/evidence review and approved prototype scope (SJ)
 - [ ] AQS-W04-MF — Satellite-to-ground validation protocol (MF)
-- [ ] AQS-W04-AV — Expanded processing and quality-controlled products (AV)
+- [ ] AQS-W04-AV — Expanded processing and quality-controlled products (SJ)
 - [ ] AQS-W04-AC — Simple baseline and model/no-model decision (AC)
 - [ ] AQS-W04-AP — First research layer integrated in dashboard (AP)
 
@@ -44,7 +46,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 - [ ] AQS-W05-SJ — Evidence/integration review and closure actions (SJ)
 - [ ] AQS-W05-MF — Satellite-to-ground comparison report (MF)
-- [ ] AQS-W05-AV — Reproducible processing run and QA outputs (AV)
+- [ ] AQS-W05-AV — Reproducible processing run and QA outputs (SJ)
 - [ ] AQS-W05-AC — Risk-indicator/model evaluation and uncertainty report (AC)
 - [ ] AQS-W05-AP — User discovery report and alert-flow prototype (AP)
 
@@ -52,7 +54,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 - [ ] AQS-W06-SJ — End-to-end review and approved claims/narrative (SJ)
 - [ ] AQS-W06-MF — Final hydrogeology and validation report (MF)
-- [ ] AQS-W06-AV — Reproducible pipeline and deformation products packaged (AV)
+- [ ] AQS-W06-AV — Reproducible pipeline and deformation products packaged (SJ)
 - [ ] AQS-W06-AC — Frozen justified indicator and evaluation package (AC)
 - [ ] AQS-W06-AP — Integrated dashboard demo and venture assumptions (AP)
 
@@ -60,6 +62,6 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 - [ ] AQS-W07-SJ — Final submission check and demo rehearsal (SJ)
 - [ ] AQS-W07-MF — Scientific accuracy review and Q&A notes (MF)
-- [ ] AQS-W07-AV — Archived workflow and final technical summary (AV)
+- [ ] AQS-W07-AV — Archived workflow and final technical summary (SJ)
 - [ ] AQS-W07-AC — Frozen analytics and model/indicator defense (AC)
 - [ ] AQS-W07-AP — Frozen dashboard demo and final product summary (AP)

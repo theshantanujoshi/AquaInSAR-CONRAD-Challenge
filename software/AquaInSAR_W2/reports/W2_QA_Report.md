@@ -4,7 +4,7 @@
 **Package:** `AquaInSAR_W2` · **Contract:** `AQS-DC` v1.0.0 · **Tool:** `aquainsar_w2.ingest` v1.0.0
 **Executor of record:** AI-assisted work directed for AC; independent reviewer (SJ) review not yet recorded.
 
-All commands were run from `<repo-root>` with Python 3.13.5. `PYTHONPATH` was set to `AquaInSAR_W2\src` (plus `AquaInSAR_W2\tests` for CLI fixture commands). CI runs the same checks on Python 3.12. No network access and no real AquaInSAR data were used.
+All commands were run from `<repo-root>` with Python 3.13.5. `PYTHONPATH` was set to `software/AquaInSAR_W2\src` (plus `software/AquaInSAR_W2\tests` for CLI fixture commands). CI runs the same checks on Python 3.12. No network access and no real AquaInSAR data were used.
 
 ## 1. Executed checks and actual results
 
@@ -12,12 +12,12 @@ All commands were run from `<repo-root>` with Python 3.13.5. `PYTHONPATH` was se
 |---|---|---|---|---|---|---|
 | 1 | Contract JSON syntax | `python -m json.tool <repo-root>/AquaInSAR_W2/contracts/AquaInSAR_Data_Contract_v1.0.0.json` | Valid JSON, exit 0 | `JSON_TOOL_EXIT=0` | **PASS** | None |
 | 2 | Contract internal consistency | `python -m aquainsar_w2.ingest check-contract --contract ...` | `PASS`, 0 issues | `{"contract_id":"AQS-DC","contract_version":"1.0.0","status":"PASS","issues":[]}`, `EXITCODE=0` | **PASS** | Internal checks, not an external JSON Schema |
-| 3 | Full unittest suite | `python -m unittest discover -s AquaInSAR_W2\tests -v` | All tests pass | `Ran 42 tests ... OK`, `EXITCODE=0` | **PASS** | Includes docs, batch, contract negatives and CSV rules |
-| 4 | Independent runner | `python -m pytest -q AquaInSAR_W2\tests` | All tests pass | `42 passed, 96 subtests passed in 0.16s`, `EXITCODE=0` | **PASS** | pytest is optional; stdlib unittest is canonical |
+| 3 | Full unittest suite | `python -m unittest discover -s software/AquaInSAR_W2\tests -v` | All tests pass | `Ran 42 tests ... OK`, `EXITCODE=0` | **PASS** | Includes docs, batch, contract negatives and CSV rules |
+| 4 | Independent runner | `python -m pytest -q software/AquaInSAR_W2\tests` | All tests pass | `42 passed, 96 subtests passed in 0.16s`, `EXITCODE=0` | **PASS** | pytest is optional; stdlib unittest is canonical |
 | 5 | Python syntax compile | `python -m py_compile ...` | Exit 0 | `PY_COMPILE_EXIT=0` | **PASS** | Generated caches are ignored/removed after testing |
 | 6 | CLI valid CSV | `check-csv --dataset AQS-GW-CGWB-WELL --csv <SYNTHETIC_TEST valid>` | `PASS`, 0 issues, exit 0 | `rows_read: 1`, `status: PASS`, `issue_count: 0`, `EXITCODE=0` | **PASS** | Fixture is software test data, not an observation |
 | 7 | CLI invalid CSV | Same command with bad date + duplicate id | `FAIL`, correct rule IDs, exit 1 | `status: FAIL`, `VR-004` (date), `VR-008` (duplicate), `EXITCODE=1` | **PASS** | Detection behaviour verified |
-| 8 | Sample report generation | `python AquaInSAR_W2\scripts\generate_sample_report.py` | Report written, synthetic flagged, redacted paths | `status=FAIL, synthetic=True`; 4 inputs with `<synthetic-fixture>` paths | **PASS** | Overall FAIL is expected: one fixture is deliberately invalid |
+| 8 | Sample report generation | `python software/AquaInSAR_W2\scripts\generate_sample_report.py` | Report written, synthetic flagged, redacted paths | `status=FAIL, synthetic=True`; 4 inputs with `<synthetic-fixture>` paths | **PASS** | Overall FAIL is expected: one fixture is deliberately invalid |
 | 9 | Sample report contents | Parse `reports/W2_Ingest_Sample_Report.json` | Schema 1.0, 4 inputs, FAIL | `report_schema_version=1.0`, `synthetic=true`, 4 inputs, statuses PASS/PASS/PASS/FAIL | **PASS** | No scientific result is present |
 | 10 | Human/machine agreement | `test_docs_consistency.py` | IDs, fields, rules, provisional decisions in MD | All 8 doc-consistency tests pass | **PASS** | Prose equivalence is not formally verified |
 | 11 | Input immutability | `test_input_file_is_not_modified` | SHA-256 unchanged after validation | Hash identical before/after | **PASS** | Validator opens inputs read-only |
@@ -26,7 +26,7 @@ All commands were run from `<repo-root>` with Python 3.13.5. `PYTHONPATH` was se
 
 | Cycle | Failure observed | Root cause | Correction | Re-test |
 |---|---|---|---|---|
-| 1 | `setUpClass` error in `test_docs_consistency.py` | `AquaInSAR_W2/README.md` did not exist yet | Authored the package README | 42/42 pass |
+| 1 | `setUpClass` error in `test_docs_consistency.py` | `software/AquaInSAR_W2/README.md` did not exist yet | Authored the package README | 42/42 pass |
 | 1 | `test_empty_file_is_warning` expected 0 rows but got 1 | Test helper used `rows or [row]`, so an empty list fell back to one row | Changed to `rows if rows is None else [row]` | 42/42 pass |
 | 1 | Four `test_provisional_decisions_are_documented` failures | Adopted-provisional decision IDs existed in JSON but not Markdown | Added the four-row adopted-provisional table to contract §0 | 42/42 pass |
 | 2 | First CLI invalid-CSV attempt returned “file not found” | The fixture-creation and validation commands ran in parallel; validation started before creation finished | Re-ran validation after fixture creation | `VR-004` + `VR-008`, `EXITCODE=1` |
