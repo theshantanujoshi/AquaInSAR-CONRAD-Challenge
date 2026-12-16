@@ -1,5 +1,7 @@
 # AquaInSAR_W2 — AC Week 2 deliverable package
 
+**Current ownership (2026-12-16):** SJ now owns geospatial inputs and all outstanding work formerly assigned to AV. Dated contracts, reports, and logs retain their original evidence and attribution. See [current team ownership](../../docs/team-and-ownership.md).
+
 **Owner:** AC (Aishwary) · **Week:** W2 · **Prepared:** 2026-12-05
 **Task:** AQS-W02-AC — Final data contract and ingest quality checks
 **Acceptance deliverable:** Versioned schema and runnable ingest/check script with a sample report.
@@ -29,7 +31,7 @@ The SJ pilot decision is integrated, but its provisional values are not confirme
 ## Directory
 
 ```text
-AquaInSAR_W2/
+software/AquaInSAR_W2/
 ├── README.md
 ├── contracts/
 │   ├── AquaInSAR_Data_Contract_v1.0.0.md
@@ -51,24 +53,24 @@ AquaInSAR_W2/
 From `<repo-root>`, Python 3.10+ (stdlib only for the tool):
 
 ```powershell
-$env:PYTHONPATH = "AquaInSAR_W2\src"
-python -m json.tool AquaInSAR_W2\contracts\AquaInSAR_Data_Contract_v1.0.0.json > $null
-python -m aquainsar_w2.ingest check-contract --contract AquaInSAR_W2\contracts\AquaInSAR_Data_Contract_v1.0.0.json
-python -m unittest discover -s AquaInSAR_W2\tests -v
-python -m pytest -q AquaInSAR_W2\tests
+$env:PYTHONPATH = "software/AquaInSAR_W2\src"
+python -m json.tool software/AquaInSAR_W2\contracts\AquaInSAR_Data_Contract_v1.0.0.json > $null
+python -m aquainsar_w2.ingest check-contract --contract software/AquaInSAR_W2\contracts\AquaInSAR_Data_Contract_v1.0.0.json
+python -m unittest discover -s software/AquaInSAR_W2\tests -v
+python -m pytest -q software/AquaInSAR_W2\tests
 ```
 
 Regenerate the synthetic sample report:
 
 ```powershell
-python AquaInSAR_W2\scripts\generate_sample_report.py
+python software/AquaInSAR_W2\scripts\generate_sample_report.py
 ```
 
 Validate a real CSV once MF/AV provide one:
 
 ```powershell
 python -m aquainsar_w2.ingest check-csv `
-  --contract AquaInSAR_W2\contracts\AquaInSAR_Data_Contract_v1.0.0.json `
+  --contract software/AquaInSAR_W2\contracts\AquaInSAR_Data_Contract_v1.0.0.json `
   --dataset AQS-GW-CGWB-WELL --csv path\to\table.csv
 ```
 
@@ -87,7 +89,7 @@ Batch runs accept a JSON config:
 
 ```powershell
 python -m aquainsar_w2.ingest run-checks `
-  --contract AquaInSAR_W2\contracts\AquaInSAR_Data_Contract_v1.0.0.json `
+  --contract software/AquaInSAR_W2\contracts\AquaInSAR_Data_Contract_v1.0.0.json `
   --config path\to\config.json --output path\to\report.json
 ```
 

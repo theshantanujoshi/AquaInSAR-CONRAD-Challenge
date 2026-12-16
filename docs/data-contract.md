@@ -1,8 +1,8 @@
 # Shared Data Contract (Draft)
 
-**Status:** Draft requirements. AC coordinates the final contract with MF, AV, and AP; no pilot-specific CRS, grid, resolution, exchange format, or canonical physical units have been approved yet.
+**Status:** Draft requirements. AC coordinates the final contract with MF, SJ, and AP; no pilot-specific CRS, grid, resolution, exchange format, or canonical physical units have been approved yet.
 
-**2026-12-11 integration review:** [AQS-DC v1.0.0 and the W02 ingest checker](../AquaInSAR_W2/README.md) now implement the tabular schema and validation rules. CRS, units and study period are explicitly adopted-provisional, not confirmed scientific conventions. [MF's package](../deliverables/week-02/AQS-W02-MF-reference-data-package.md) contains district aggregates without station geometry; it must not be relabelled as well-level records to fit the checker. No real station/scene ingestion or spatial join is established by the synthetic sample report.
+**2026-12-11 integration review:** [AQS-DC v1.0.0 and the W02 ingest checker](../software/AquaInSAR_W2/README.md) now implement the tabular schema and validation rules. CRS, units and study period are explicitly adopted-provisional, not confirmed scientific conventions. [MF's package](../deliverables/week-02/AQS-W02-MF-reference-data-package.md) contains district aggregates without station geometry; it must not be relabelled as well-level records to fit the checker. No real station/scene ingestion or spatial join is established by the synthetic sample report.
 
 **2026-12-03 update:** The pilot is conditionally selected as C1 (rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar) under `AQ-01-2026-12-03`, but the boundary is not frozen. The pilot decision provisionally proposes EPSG:4326 for exchange and EPSG:32643 (UTM 43N) for analysis; AC must confirm these against the versioned boundary and actual sources in contract v1. See [AQS-W02-SJ pilot decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md).
 
@@ -65,8 +65,8 @@ Applicability depends on the data type. Raster products may express geometry and
 2. Project study period and temporal matching rule.
 3. Source-specific canonical variables and units.
 4. Common grid/resolution, if any, with justified resampling rules.
-5. Processed file formats compatible with AV's pipeline and AP's dashboard.
+5. Processed file formats compatible with SJ's pipeline and AP's dashboard.
 6. Missing-value and quality-flag vocabularies.
 7. Dataset naming and versioning convention.
 
-AC owns coordinating contract v1; MF and AV supply domain/source fields, AP confirms product-consumption needs, and SJ reviews cross-vertical decisions. The planned dates are in [tasks/plan.md](../tasks/plan.md).
+AC owns coordinating contract v1; MF and SJ supply domain/source fields, AP confirms product-consumption needs, and SJ reviews cross-vertical decisions. The planned dates are in [planning/plan.md](../planning/plan.md).

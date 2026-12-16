@@ -4,15 +4,16 @@
 
 | Initials | Name | Position / role |
 |---|---|---|
-| SJ | Shantanu Joshi | Coach / Project Lead / Technical Advisor |
+| SJ | Shantanu Joshi | Coach / Project Lead / Technical Advisor; Geospatial Research owner |
 | MF | Maryam Fatima | Student Team Member — Groundwater Research Scientist |
 | AC | Aishwarya | Student Team Member — Machine Learning / Research Engineer |
-| AV | Aditya Vikram Singh | Student Team Member — Geospatial Research Engineer |
 | AP | Angel | Student Team Member — Product & Venture Development Engineer |
 
 Use these initials consistently in internal task tracking. AC is Aishwarya; AP is Angel.
 
-**Member change (2026-12-02):** SM (Samiksha Mishra) was replaced by AV (Aditya Vikram Singh) in the Geospatial Research Engineer role. Existing task and subtask IDs formerly suffixed `-SM` now use `-AV`; the role, ownership, and deliverables are unchanged.
+**Current handover (2026-12-16):** AV (Aditya Vikram Singh) is no longer on the team. SJ takes responsibility for all outstanding geospatial tasks, dependencies, pilot conditions, and technical handovers previously assigned to AV. The seven `AQS-Wxx-AV` task IDs and their 28 subtask IDs remain unchanged to preserve tracker references; their current owner is **SJ**. No task is marked complete by this transfer. See [the handover decision](decisions/0003-repository-and-geospatial-handover.md).
+
+**Earlier change (2026-12-02):** SM (Samiksha Mishra) was replaced by AV in the Geospatial Research Engineer role. Dated evidence retains this historical attribution.
 
 ## Role ownership
 
@@ -34,7 +35,7 @@ Use these initials consistently in internal task tracking. AC is Aishwarya; AP i
 
 **Primary outputs:** integrated modelling dataset; reproducible analytical pipeline; justified stress/risk indicator or model; evaluation and uncertainty report; risk maps and classifications where supported.
 
-### AV — Geospatial Research Engineer
+### SJ — Geospatial Research (additional responsibility)
 
 **Owns:** satellite data acquisition and ground-deformation analysis. Research Sentinel-1 SAR and interferometry; acquire and preprocess imagery; develop the InSAR workflow; estimate displacement and investigate subsidence; produce deformation maps/time series; document noise, atmospheric effects, and processing limits.
 
@@ -54,8 +55,8 @@ Use these initials consistently in internal task tracking. AC is Aishwarya; AP i
 - Keep task status distinct from milestone completion and validated capability.
 - Record task ID, owner, vertical, objective, deliverable, deadline, dependencies, acceptance criteria, status, and evidence.
 - Status meanings: **Not Started**, **In Progress**, **Blocked**, **In Review**, and **Completed**.
-- Do not invent progress, deadlines, or evidence. The current task register is [tasks/todo.md](../tasks/todo.md); detailed definitions are in [tasks/plan.md](../tasks/plan.md).
+- Do not invent progress, deadlines, or evidence. The current task register is [planning/todo.md](../planning/todo.md); detailed definitions are in [planning/plan.md](../planning/plan.md).
 
 ## Collaboration boundaries
 
-The data contract connects the four student verticals. Each owner documents input/output fields and quality limitations before integration. SJ coordinates the interfaces and reviews claims. Student owners remain responsible for understanding and defending their own work.
+The data contract connects groundwater research (MF), geospatial research (SJ), analytics (AC), and product development (AP). Each owner documents input/output fields and quality limitations before integration. SJ also coordinates the interfaces and reviews claims. Student owners remain responsible for understanding and defending their own work. For SJ-produced geospatial work, record the producer and reviewer explicitly; MF reviews hydrogeological interpretation and AC reviews ingest/analysis compatibility. This handover does not establish independent scientific validation.

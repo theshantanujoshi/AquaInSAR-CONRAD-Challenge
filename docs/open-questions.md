@@ -2,13 +2,15 @@
 
 This register separates unresolved choices from established project context. No answer should be inferred from the weekly plan. The named owner is accountable for bringing evidence or a decision to the stated gate; it does not mean the work is complete.
 
+**Ownership update (2026-12-16):** SJ owns the outstanding geospatial conditions and evidence previously assigned to AV. The original December 6 and December 13 gates remain overdue until a disposition is recorded; this handover does not close them. See [the handover decision](decisions/0003-repository-and-geospatial-handover.md).
+
 | ID | Question / open decision | Accountable owner(s) | Planned gate | Evidence needed |
 |---|---|---|---|---|
-| AQ-01 | Which Uttar Pradesh district/area provides the best combination of groundwater-stress evidence, reference records, Sentinel-1 feasibility, geology, and validation access? | SJ decides; MF and AV provide evidence | Dec 6 | Candidate matrix, source inventories, and documented trade-offs. |
+| AQ-01 | Which Uttar Pradesh district/area provides the best combination of groundwater-stress evidence, reference records, Sentinel-1 feasibility, geology, and validation access? | SJ decides; MF and SJ provide evidence | Dec 6 | Candidate matrix, source inventories, and documented trade-offs. |
 | AQ-02 | What are the official competition submission components and the exact January 7, 2027 cutoff time/timezone? | SJ | Nov 29 | Official competition instructions/checklist. |
 | AQ-03 | Which groundwater-level, rainfall, geology, and aquifer datasets are actually accessible for the chosen region and study period? | MF | Dec 6 | Dataset manifests, source links/files, coverage, units, access terms, and quality gaps. |
-| AQ-04 | Are there Sentinel-1 scenes with adequate coverage and processing quality for a useful deformation analysis in the chosen region? | AV | Dec 13 | Scene manifest, processing feasibility run, and quality assessment. |
-| AQ-05 | What CRS, study boundary, temporal conventions, spatial/temporal resolution, canonical units, exchange formats, missing-data codes, and version rules should contract v1 use? | AC coordinates; MF, AV, AP contribute; SJ reviews | Dec 6 | Actual source schemas, pipeline constraints, and dashboard integration needs. |
+| AQ-04 | Are there Sentinel-1 scenes with adequate coverage and processing quality for a useful deformation analysis in the chosen region? | SJ | Dec 13 | Scene manifest, processing feasibility run, and quality assessment. |
+| AQ-05 | What CRS, study boundary, temporal conventions, spatial/temporal resolution, canonical units, exchange formats, missing-data codes, and version rules should contract v1 use? | AC coordinates; MF, SJ, AP contribute; SJ reviews | Dec 6 | Actual source schemas, pipeline constraints, and dashboard integration needs. |
 | AQ-06 | Do available ground measurements support a meaningful satellite-to-ground validation, including spatial/temporal matching and uncertainty? | MF | Dec 20 | Validation protocol and data-coverage assessment; later comparison results. |
 | AQ-07 | Is there enough labeled, representative data to support classification or forecasting, and what evaluation design is defensible? | AC, with MF references | Dec 20 | Sample size, outcome definitions, evaluation split, metrics, and uncertainty analysis. |
 | AQ-08 | Which user types need which decisions, how should uncertainty be communicated, and is there evidence of demand or willingness to pay? | AP | Jan 3 | Interview notes/findings, outreach gaps, and assumptions explicitly separated from findings. |
@@ -22,8 +24,8 @@ This register separates unresolved choices from established project context. No 
 
 **2026-12-03 — AQ-02:** Resolved for the working deadline: **January 7, 2027, 11:59 PM Central Time (CST, UTC−6)**, converting to **January 8, 2027, 11:29 AM IST**. The general overview's January 8 date conflicts with the Student Guide, Innovation Stage page, and calendar; the team will use January 7 and confirm the portal display. Official sources are preserved in [deliverables/week-02/sources](../deliverables/week-02/sources/README.md); the owner map is in [the official checklist](../deliverables/week-02/AQS-W02-SJ-official-checklist.md).
 
-**2026-12-03 — AQ-05:** Still open. AC must use MF's reference-data manifest and AV's scene manifest to freeze CRS, fields, units, missing-value rules, and exchange formats; the pilot decision provisionally proposes EPSG:4326 for exchange and EPSG:32643 for analysis pending that contract.
+**2026-12-03 — AQ-05:** Still open. AC must use MF's reference-data manifest and SJ's scene manifest to freeze CRS, fields, units, missing-value rules, and exchange formats; the pilot decision provisionally proposes EPSG:4326 for exchange and EPSG:32643 for analysis pending that contract.
 
 ## Current baseline
 
-The pilot is **conditionally selected** as C1 (rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar) under `AQ-01-2026-12-03`; it is not an approved pilot. Datasets, CRS, processing stack, model type, customer demand, pricing, operational alert behavior, and validation results are not yet established. The [weekly plan](../tasks/plan.md) assigns the evidence-gathering tasks. Update this register when a decision is supported by reviewed evidence; preserve the evidence link and decision date.
+The pilot is **conditionally selected** as C1 (rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar) under `AQ-01-2026-12-03`; it is not an approved pilot. Datasets, CRS, processing stack, model type, customer demand, pricing, operational alert behavior, and validation results are not yet established. The [weekly plan](../planning/plan.md) assigns the evidence-gathering tasks. Update this register when a decision is supported by reviewed evidence; preserve the evidence link and decision date.

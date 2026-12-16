@@ -1,5 +1,7 @@
 # AquaInSAR_W1 — AC deliverable package
 
+**Current ownership (2026-12-16):** SJ now owns geospatial inputs and all outstanding work formerly assigned to AV. Dated contracts, reports, and logs retain their original evidence and attribution. See [current team ownership](../../docs/team-and-ownership.md).
+
 **Owner:** AC (Aishwary) · **Week:** W1 · **Prepared:** 2026-11-24 · **Review gate:** 2026-11-29
 **Task:** AQS-W01-AC — data contract and exploratory satellite-to-ground comparison protocol.
 
@@ -21,7 +23,7 @@ AQ-01 (pilot), AQ-03 (reference data), AQ-04 (Sentinel-1 feasibility) and AQ-05 
 ## Directory
 
 ```text
-AquaInSAR_W1/
+software/AquaInSAR_W1/
 ├── README.md                          this file
 ├── contracts/
 │   ├── AquaInSAR_Data_Contract_v0.9.0.md          human-readable contract
@@ -46,17 +48,17 @@ AquaInSAR_W1/
 From the repository root (`AquaInSAR-CONRAD-Challenge`), Python 3.10+:
 
 ```powershell
-$env:PYTHONPATH = "AquaInSAR_W1\src"
-python -m aquainsar_w1.contract_tools check-contract --contract AquaInSAR_W1\contracts\AquaInSAR_Data_Contract_v0.9.0.json
-python -m unittest discover -s AquaInSAR_W1\tests -v
-python -m pytest -q AquaInSAR_W1\tests
+$env:PYTHONPATH = "software/AquaInSAR_W1\src"
+python -m aquainsar_w1.contract_tools check-contract --contract software/AquaInSAR_W1\contracts\AquaInSAR_Data_Contract_v0.9.0.json
+python -m unittest discover -s software/AquaInSAR_W1\tests -v
+python -m pytest -q software/AquaInSAR_W1\tests
 ```
 
 Validate a real CSV once one exists (the fixture below is not scientific data):
 
 ```powershell
 python -m aquainsar_w1.contract_tools validate-csv `
-  --contract AquaInSAR_W1\contracts\AquaInSAR_Data_Contract_v0.9.0.json `
+  --contract software/AquaInSAR_W1\contracts\AquaInSAR_Data_Contract_v0.9.0.json `
   --dataset AQS-GW-CGWB-WELL --csv path\to\table.csv
 ```
 

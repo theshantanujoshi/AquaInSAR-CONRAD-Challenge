@@ -6,7 +6,7 @@
 **Package:** `AquaInSAR_W1` · **Contract:** `AQS-DC` v0.9.0 (draft revision 1) · **Protocol:** `AQS-ECP` v0.9.0 (draft)
 **Executor of record:** AI-assisted work directed for AC; independent reviewer (SJ) review not yet recorded.
 
-All commands were run from `<repo-root>` with Python 3.13.5. `PYTHONPATH` was set to `AquaInSAR_W1\src` (plus `AquaInSAR_W1\tests` for CLI fixture commands). No network access and no real AquaInSAR data were used. CI runs the same checks on Python 3.12 via `.github/workflows/validate.yml`.
+All commands were run from `<repo-root>` with Python 3.13.5. `PYTHONPATH` was set to `software/AquaInSAR_W1\src` (plus `software/AquaInSAR_W1\tests` for CLI fixture commands). No network access and no real AquaInSAR data were used. CI runs the same checks on Python 3.12 via `.github/workflows/validate.yml`.
 
 ## 1. Executed checks and actual results (final, 2026-11-27)
 
@@ -14,8 +14,8 @@ All commands were run from `<repo-root>` with Python 3.13.5. `PYTHONPATH` was se
 |---|---|---|---|---|---|---|
 | 1 | JSON syntax | `python -m json.tool <repo-root>/AquaInSAR_W1/contracts/AquaInSAR_Data_Contract_v0.9.0.json` | Valid JSON, exit 0 | `JSON_TOOL_EXIT=0` | **PASS** | None |
 | 2 | Contract internal consistency | `python -m aquainsar_w1.contract_tools check-contract --contract ...` | `status: PASS`, no issues | `{"contract_id":"AQS-DC","contract_version":"0.9.0","status":"PASS","issues":[]}`, `EXITCODE=0` | **PASS** | Checks are internal, not an external JSON Schema |
-| 3 | Full unittest suite | `python -m unittest discover -s AquaInSAR_W1/tests -v` | All tests pass | `Ran 54 tests ... OK`, `EXITCODE=0` | **PASS** | Includes negative contract tests and all PR/follow-up review fix tests |
-| 4 | Independent runner | `python -m pytest -q AquaInSAR_W1/tests` | All tests pass | `54 passed, 90 subtests passed in 2.55s`, `EXITCODE=0` | **PASS** | pytest is optional; stdlib unittest is canonical |
+| 3 | Full unittest suite | `python -m unittest discover -s software/AquaInSAR_W1/tests -v` | All tests pass | `Ran 54 tests ... OK`, `EXITCODE=0` | **PASS** | Includes negative contract tests and all PR/follow-up review fix tests |
+| 4 | Independent runner | `python -m pytest -q software/AquaInSAR_W1/tests` | All tests pass | `54 passed, 90 subtests passed in 2.55s`, `EXITCODE=0` | **PASS** | pytest is optional; stdlib unittest is canonical |
 | 5 | Human/machine contract agreement | `test_docs_consistency.py` (IDs, field names incl. new geometry/interval/reason-map fields, rule IDs, version, status) | Every JSON definition appears in Markdown | All doc-consistency tests pass | **PASS** | Agreement is checked for names/IDs/rules, not full prose equivalence |
 | 6 | Protocol QA | `test_docs_consistency.py` sections, no-results, draft version, numbering note | Sections 4.1–4.7 present; explicit no-results; v0.9.0 draft; assignment numbering explained | Pass | **PASS** | Methodological review by SJ still pending |
 | 7 | Contract checker negative tests | `ContractStructureNegativeTests` | Detect duplicate dataset ids, invalid pattern, missing description, missing provenance, invalid conditional flags | All 5 negative tests pass | **PASS** | Checker is now exercised beyond the happy path |
