@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groundwater atlas · AquaInSAR</title>
+<link rel="stylesheet" href="atlas.css">
+<script defer src="snapshot.js"></script><script defer src="atlas.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="#atlas"><i aria-hidden="true"></i>AquaInSAR</a>
+<nav aria-label="Main"><a href="#atlas">Survey atlas</a><a href="#evaluation">Model evaluation</a></nav></div></header>
+<main id="atlas" class="wrap">
+<section class="mast"><div><p class="eyebrow">Uttar Pradesh · India</p><h1>Groundwater atlas</h1>
+<p class="deck">Explore the depth of monitored wells across four seasonal surveys.</p></div>
+<div class="vintage"><b>2023 — 24</b><small>CGWB groundwater yearbook</small></div></section>
+<section class="filters" aria-label="Survey selection"><label>District<select id="district"></select></label>
+<label>Survey<select id="period"></select></label><span id="region"></span></section>
+<div id="selection" class="sr" aria-live="polite"></div>
+<div class="panels"><section class="distribution"><p class="eyebrow">Survey observations</p>
+<h2>Depth distribution</h2><p>Share of analysed wells by depth below ground level</p>
+<div id="bands"></div><a id="source" href="https://cgwb.gov.in/cgwbpnm/public/publication-detail/1730"></a></section>
+<aside><p class="eyebrow">Field notes</p><h2 id="place"></h2><dl id="facts"></dl></aside></div>
+<section id="evaluation"><p class="eyebrow">Model evaluation · January 2024 holdout</p>
+<h2>Estimating the next survey</h2><p>How closely does a linear model estimate the share of surveyed wells in the three deepest bands, starting at 20 m?</p>
+<div class="scores" id="scores"></div><p id="result"></p><p id="local"></p>
+<details><summary>Method and limits</summary><p>The model fits May → August and August → November transitions. It uses November's observed share to estimate January for the same districts. Each district counts equally. The carry-forward benchmark repeats November's share.</p><p>Sample sizes and monitored wells can change between surveys. One held-out season provides limited evidence about future years. These district estimates describe survey composition. Individual well risk and satellite deformation are outside this experiment.</p><a href="evaluation.json">Open full evaluation data</a></details></section>
+</main><footer class="wrap">AquaInSAR research prototype · Central Ground Water Board, Uttar Pradesh</footer>
+<noscript>Enable JavaScript to explore the surveys.</noscript></body></html>
