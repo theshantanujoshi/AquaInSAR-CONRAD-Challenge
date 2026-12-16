@@ -13,7 +13,7 @@ This charter records the project definition and operating scope provided by SJ a
 | Team | The Oopsies |
 | Category | Aerospace & Aviation |
 | Innovation classification | New, original concept, as identified in the project context |
-| Initial geography | An agricultural region in Uttar Pradesh, India; **conditional pilot** — rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar, pending the 2026-12-06 evidence gate |
+| Initial geography | An agricultural region in Uttar Pradesh, India; **deferred pilot** — rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar, deferred at the [December 16 desk review](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) |
 | Working deadline | **January 7, 2027, 11:59 PM Central Time (CST, UTC−6)** = January 8, 2027, 11:29 AM IST; verified from the 2026–27 Student Guide, Innovation Stage page, and calendar on 2026-12-03. See [the official checklist](../deliverables/week-02/AQS-W02-SJ-official-checklist.md). |
 
 ## Problem
@@ -37,7 +37,7 @@ The planned end-to-end workflow is:
 
 **Research question:** In the rural, over-exploited alluvial assessment blocks of Baghpat, Shamli, and Muzaffarnagar districts in western Uttar Pradesh, during the longest common Sentinel-1 and groundwater-record window (provisionally 2017–2026), is there a spatially and temporally consistent association between Sentinel-1 line-of-sight surface deformation and measured groundwater-level change after accounting for rainfall seasonality, aquifer geology, and observation quality — and is that association strong and coherent enough to support a regional, non-predictive groundwater-stress indicator?
 
-The project must be able to support either a positive, negative, or inconclusive result. A scientifically useful outcome may be evidence that deformation is not a reliable groundwater-stress indicator in the selected setting, or that available ground data are insufficient to evaluate it. The pilot is **conditional** until the station-level well metadata, Sentinel-1 archive/coherence test, validation/data-access route, versioned boundary, and common study period close at the 2026-12-06 gate. See [AQS-W02-SJ](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) and [ADR-0002](decisions/0002-conditional-pilot-selection.md).
+The project must be able to support either a positive, negative, or inconclusive result. A scientifically useful outcome may be evidence that deformation is not a reliable groundwater-stress indicator in the selected setting, or that available ground data are insufficient to evaluate it. The December 16 review deferred the pilot. Reconsider when station metadata, radar quality, the access route, boundary and common study period meet the existing criteria. See [AQS-W02-SJ](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) and [ADR-0002](decisions/0002-conditional-pilot-selection.md).
 
 ## Users and beneficiaries
 
@@ -47,7 +47,7 @@ Potential users include groundwater-dependent farmers, agricultural cooperatives
 
 The weekly plan targets a defensible prototype demonstration: select a pilot using evidence, establish data availability, produce a reproducible deformation observation if feasible, compare it with real reference data, represent uncertainty, and show supported outputs in a dashboard. The plan includes a documented feasibility result if usable data or processing conditions cannot be obtained in time.
 
-The current scope is the conditional C1 pilot: rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar, excluding urban municipal units. The project will not claim individual well-failure prediction, causation from correlation, validated accuracy or warning lead time, an operational alert service, or a statewide subsidence map. If C1-A to C1-E fail at the 2026-12-06 gate, the project records No-go/Defer and presents the feasibility gap rather than an implied capability.
+The current demonstration covers district reference records, software quality checks and the static product design. The scope review sets the claims supported at each stop.
 
 The deadline does not imply that AquaInSAR will establish a universal subsidence-groundwater relationship, predict an individual well failure, or prove measurable community impact. Such claims require stronger evidence and validation than the current project record contains.
 

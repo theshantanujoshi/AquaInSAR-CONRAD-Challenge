@@ -8,10 +8,12 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W01-SJ — Pilot-region scoring rubric and checkpoints (SJ)
 
-- [ ] **AQS-W01-SJ-01:** List the evidence dimensions for candidate selection: groundwater-stress records, reference-data coverage, Sentinel-1 feasibility, local geology, and validation access.
-- [ ] **AQS-W01-SJ-02:** Define how each dimension will be scored and what evidence is required; leave unsupported dimensions marked unknown.
-- [ ] **AQS-W01-SJ-03:** Set the weekly review checkpoints and record who must provide inputs before each checkpoint.
-- [ ] **AQS-W01-SJ-04:** Publish the dated rubric and source requirements for MF and SJ to use.
+Dec 16 review: **Completed**. [Deliverable](../deliverables/week-01/AQS-W01-SJ-pilot-region-rubric.md).
+
+- [x] **AQS-W01-SJ-01:** List the evidence dimensions for candidate selection: groundwater-stress records, reference-data coverage, Sentinel-1 feasibility, local geology, and validation access.
+- [x] **AQS-W01-SJ-02:** Define how each dimension will be scored and what evidence is required; leave unsupported dimensions marked unknown.
+- [x] **AQS-W01-SJ-03:** Set the weekly review checkpoints and record who must provide inputs before each checkpoint.
+- [x] **AQS-W01-SJ-04:** Publish the dated rubric and source requirements for MF and SJ to use.
 
 ### AQS-W01-MF — Candidate-region groundwater/reference-data inventory (MF)
 
@@ -45,12 +47,14 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ)
 
-**Delivery status (2026-12-03):** all four subtasks drafted in [the pilot decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) and [official checklist](../deliverables/week-02/AQS-W02-SJ-official-checklist.md). The decision is **Conditional select C1** (AQ-01-2026-12-03); conditions C1-A to C1-E are open until the 2026-12-06 gate. Checkboxes remain open until that review, per the repository rule. SJ's W01 archive screen was not available, so Dimension 3 is `U` for every candidate and no unconditional selection is claimed.
+Dec 16 review: **Completed**. [Deliverable](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md).
 
-- [ ] **AQS-W02-SJ-01:** Compare candidate evidence against the W01 rubric with MF and SJ; identify missing evidence separately from low scores.
-- [ ] **AQS-W02-SJ-02:** Select the pilot region or record a no-go/conditional decision if the evidence is inadequate; document rejected alternatives and uncertainty.
-- [ ] **AQS-W02-SJ-03:** Write the research question and scope for the selected region, including what the project will not claim.
-- [ ] **AQS-W02-SJ-04:** Locate the official Conrad Challenge checklist and cutoff time/timezone; map required items to owners and save the source.
+The [December 16 project-lead review](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) records acceptance of the planning artifacts and deferral of the pilot.
+
+- [x] **AQS-W02-SJ-01:** Compare candidate evidence against the W01 rubric with MF and SJ; identify missing evidence separately from low scores.
+- [x] **AQS-W02-SJ-02:** Select the pilot region or record a no-go/conditional decision if the evidence is inadequate; document rejected alternatives and uncertainty.
+- [x] **AQS-W02-SJ-03:** Write the research question and scope for the selected region, including what the project will not claim.
+- [x] **AQS-W02-SJ-04:** Locate the official Conrad Challenge checklist and cutoff time/timezone; map required items to owners and save the source.
 
 ### AQS-W02-MF — Reference-data package for selected region (MF)
 
@@ -88,10 +92,12 @@ Actionable subtasks for every owner-specific deliverable in [the weekly plan](pl
 
 ### AQS-W03-SJ — Feasibility gate and blocker actions (SJ)
 
-- [ ] **AQS-W03-SJ-01:** Review MF's reference-data package, SJ's scene/setup manifest, AC's ingest checks, and AP's discovery findings.
-- [ ] **AQS-W03-SJ-02:** Decide what can be credibly demonstrated by Jan 7 and record technical/scientific limits for each candidate feature.
-- [ ] **AQS-W03-SJ-03:** Create a blocker list with impact, owner, next action, and date; resolve cross-vertical dependencies where possible.
-- [ ] **AQS-W03-SJ-04:** Publish gate notes with go/no-go or scope-reduction decisions and recovery actions.
+Dec 16 review: **Completed**. [Deliverable](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md).
+
+- [x] **AQS-W03-SJ-01:** Review MF's reference-data package, SJ's scene/setup manifest, AC's ingest checks, and AP's discovery findings.
+- [x] **AQS-W03-SJ-02:** Decide what can be credibly demonstrated by Jan 7 and record technical/scientific limits for each candidate feature.
+- [x] **AQS-W03-SJ-03:** Create a blocker list with impact, owner, next action, and date; resolve cross-vertical dependencies where possible.
+- [x] **AQS-W03-SJ-04:** Publish gate notes with go/no-go or scope-reduction decisions and recovery actions.
 
 ### AQS-W03-MF — Clean reference records and hydrogeology note (MF)
 

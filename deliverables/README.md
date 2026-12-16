@@ -1,5 +1,7 @@
 # Evidence bundles
 
+Project-lead reviews by week: [project-lead gate review](week-03/AQS-W03-SJ-feasibility-gate.md).
+
 These folders preserve dated submissions and their supporting artifacts:
 
 - [Week 1 pilot rubric](week-01/AQS-W01-SJ-pilot-region-rubric.md) and

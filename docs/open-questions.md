@@ -28,4 +28,6 @@ This register separates unresolved choices from established project context. No 
 
 ## Current baseline
 
-The pilot is **conditionally selected** as C1 (rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar) under `AQ-01-2026-12-03`; it is not an approved pilot. Datasets, CRS, processing stack, model type, customer demand, pricing, operational alert behavior, and validation results are not yet established. The [weekly plan](../planning/plan.md) assigns the evidence-gathering tasks. Update this register when a decision is supported by reviewed evidence; preserve the evidence link and decision date.
+**December 16 disposition:** defer C1 under the existing closure rule. [Project-lead gate review](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md).
+
+The December 3 decision **conditionally selected** C1 (rural over-exploited blocks of Baghpat, Shamli, and Muzaffarnagar) under `AQ-01-2026-12-03`; it is not an approved pilot. Datasets, CRS, processing stack, model type, customer demand, pricing, operational alert behavior, and validation results are not yet established. The [weekly plan](../planning/plan.md) assigns the evidence-gathering tasks. Update this register when a decision is supported by reviewed evidence; preserve the evidence link and decision date.

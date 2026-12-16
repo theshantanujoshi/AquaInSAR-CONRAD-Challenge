@@ -6,9 +6,9 @@ All tasks start **Not Started**. Update status only after the named evidence is 
 
 ## Week 1 — Nov 23–29
 
-SJ draft submitted 2026-11-21; review at the 2026-11-29 gate. Checkbox stays open until the evidence is reviewed.
+The [December 16 project-lead review](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) records acceptance of the planning artifacts and deferral of the pilot.
 
-- [ ] AQS-W01-SJ — Pilot-region scoring rubric and checkpoints (SJ) — **In Review** · [rubric](../deliverables/week-01/AQS-W01-SJ-pilot-region-rubric.md)
+- [x] AQS-W01-SJ — Pilot-region scoring rubric and checkpoints (SJ) — **Completed** · [Deliverable](../deliverables/week-01/AQS-W01-SJ-pilot-region-rubric.md)
 - [ ] AQS-W01-MF — Candidate-region groundwater/reference-data inventory (MF)
 - [ ] AQS-W01-AV — Sentinel-1 feasibility screen (SJ)
 - [ ] AQS-W01-AC — Data contract and exploratory comparison protocol (AC)
@@ -16,11 +16,11 @@ SJ draft submitted 2026-11-21; review at the 2026-11-29 gate. Checkbox stays ope
 
 ## Week 2 — Nov 30–Dec 6
 
-SJ delivery submitted 2026-12-03; decision gate and conditions at 2026-12-06. The decision is a **conditional selection**, not an approved pilot; checkboxes stay open until the conditions are reviewed.
+The [December 16 project-lead review](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md) records acceptance of the planning artifacts and deferral of the pilot.
 
 MF selection-neutral package is also In Review; district aggregates do not close C1-A or C1-D.
 
-- [ ] AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ) — **In Review** · [decision](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md) · [checklist and cutoff](../deliverables/week-02/AQS-W02-SJ-official-checklist.md) · [ADR-0002](../docs/decisions/0002-conditional-pilot-selection.md)
+- [x] AQS-W02-SJ — Evidence-based pilot decision and official checklist (SJ) — **Completed** · [Deliverable](../deliverables/week-02/AQS-W02-SJ-pilot-decision.md)
 - [ ] AQS-W02-MF — Reference-data package for selected region (MF) — **In Review** · [package](../deliverables/week-02/AQS-W02-MF-reference-data-package.md)
 - [ ] AQS-W02-AV — Sentinel-1 scenes and repeatable processing setup (SJ)
 - [ ] AQS-W02-AC — Final data contract and ingest quality checks (AC) — **In Review** · [contract/checker package](../software/AquaInSAR_W2/README.md); reviewed software passes 47 W2 tests, with a synthetic-only sample and real station/scene inputs still unavailable.
@@ -28,7 +28,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 ## Week 3 — Dec 7–13
 
-- [ ] AQS-W03-SJ — Feasibility gate and blocker actions (SJ)
+- [x] AQS-W03-SJ — Feasibility gate and blocker actions (SJ) — **Completed** · [Deliverable](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md)
 - [ ] AQS-W03-MF — Clean reference records and hydrogeology note (MF)
 - [ ] AQS-W03-AV — First deformation result or documented feasibility report (SJ)
 - [ ] AQS-W03-AC — Exploratory joined-data workflow (AC)
