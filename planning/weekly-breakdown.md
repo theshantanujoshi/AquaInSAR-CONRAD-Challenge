@@ -131,10 +131,12 @@ Dec 16 review: **Completed**. [Deliverable](../deliverables/week-03/AQS-W03-SJ-f
 
 ### AQS-W04-SJ — Claim/evidence review and approved prototype scope (SJ)
 
-- [ ] **AQS-W04-SJ-01:** Collect the current outputs from all four verticals and list every scientific/product claim planned for the demo.
-- [ ] **AQS-W04-SJ-02:** Link each claim to its evidence, quality limits, and known confounders; mark unsupported claims for removal or qualification.
-- [ ] **AQS-W04-SJ-03:** Review the W03 feasibility findings and approve a reduced scope if data or method quality is insufficient.
-- [ ] **AQS-W04-SJ-04:** Record scope decisions and update the risk/decision log for the remaining weeks.
+Dec 16 review: **Completed**. [Deliverable](../deliverables/week-04/AQS-W04-SJ-claim-review.md).
+
+- [x] **AQS-W04-SJ-01:** Collect the current outputs from all four verticals and list every scientific/product claim planned for the demo.
+- [x] **AQS-W04-SJ-02:** Link each claim to its evidence, quality limits, and known confounders; mark unsupported claims for removal or qualification.
+- [x] **AQS-W04-SJ-03:** Review the W03 feasibility findings and approve a reduced scope if data or method quality is insufficient.
+- [x] **AQS-W04-SJ-04:** Record scope decisions and update the risk/decision log for the remaining weeks.
 
 ### AQS-W04-MF — Satellite-to-ground validation protocol (MF)
 

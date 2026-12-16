@@ -1,6 +1,6 @@
 # Evidence bundles
 
-Project-lead reviews by week: [project-lead gate review](week-03/AQS-W03-SJ-feasibility-gate.md).
+Project-lead reviews by week: [project-lead gate review](week-03/AQS-W03-SJ-feasibility-gate.md) · [scope review](week-04/AQS-W04-SJ-claim-review.md).
 
 These folders preserve dated submissions and their supporting artifacts:
 
