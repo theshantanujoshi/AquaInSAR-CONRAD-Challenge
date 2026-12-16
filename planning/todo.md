@@ -60,7 +60,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 
 ## Week 7 — Jan 4–7
 
-- [ ] AQS-W07-SJ — Final submission check and demo rehearsal (SJ)
+- [ ] AQS-W07-SJ — Final submission check and demo rehearsal (SJ) — **Blocked** · [Deliverable](../deliverables/week-07/AQS-W07-SJ-readiness.md)
 - [ ] AQS-W07-MF — Scientific accuracy review and Q&A notes (MF)
 - [ ] AQS-W07-AV — Archived workflow and final technical summary (SJ)
 - [ ] AQS-W07-AC — Frozen analytics and model/indicator defense (AC)

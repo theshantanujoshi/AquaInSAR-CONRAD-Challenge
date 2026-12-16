@@ -10,4 +10,4 @@ Desk walkthrough conducted 16 December using the repository evidence. Use this o
 | 2:45–3:40 | AP | Open the [dashboard wireframe](../week-02/ap/AQS-W02-AP-04-refined-dashboard-wireframe.svg). Explain what its proposed user would see when data are unavailable. | SVG parsed successfully. Keep the display labelled as a design and describe user demand as an open question. |
 | 3:40–4:00 | MF / AP | Identify the missing measurements and the user decision that still needs testing. | The [claim matrix](../week-04/AQS-W04-SJ-claim-review.md) sets the limits for the close. |
 
-SJ's desk review releases this outline for rehearsal. Durations are targets. The actual recording, student wording and public links require a final review. The requirement-by-requirement check identifies which evidence belongs in each competition component.
+SJ's desk review releases this outline for rehearsal. Durations are targets. The actual recording, student wording and public links require a final review. The [requirement-by-requirement check](../week-07/AQS-W07-SJ-readiness.md) identifies which evidence belongs in each competition component.
