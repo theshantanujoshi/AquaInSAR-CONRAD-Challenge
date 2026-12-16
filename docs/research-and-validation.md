@@ -2,7 +2,7 @@
 
 ## Purpose and claim boundary
 
-This explanation records the proposed scientific approach. It is not evidence that the work has been performed. AquaInSAR treats surface deformation as an indirect observation that may be associated with groundwater stress under some geological and hydrological conditions. Subsidence alone does not establish aquifer depletion, causation, or an individual well's future failure.
+AquaInSAR treats surface deformation as an indirect observation that may be associated with groundwater stress under some geological and hydrological conditions. The completed same-well experiment establishes a groundwater benchmark. Testing the satellite hypothesis requires paired deformation and well observations.
 
 Deformation may also reflect geology, soil compaction, tectonic activity, seasonal movement, atmospheric artefacts, decorrelation, processing noise, or other factors. The team must investigate these alternatives and report uncertainty.
 
@@ -10,7 +10,7 @@ Deformation may also reflect geology, soil compaction, tectonic activity, season
 
 For a selected agricultural area and period in Uttar Pradesh, satellite-derived deformation may covary with measured groundwater conditions after accounting for temporal coverage, seasonal patterns, geological setting, and observation quality.
 
-The hypothesis is not yet tested. The study region is conditionally C1 (Baghpat, Shamli, and Muzaffarnagar rural blocks); the timeframe, actual datasets, spatial/temporal matching rules, and thresholds remain to be determined from evidence. The conditional selection does not establish groundwater stress or InSAR feasibility.
+The satellite hypothesis remains open. The conditional pilot identifies rural blocks in Baghpat, Shamli, and Muzaffarnagar. The same-well retrospective study uses observations from those three districts plus Meerut and Saharanpur. Thresholds, coverage, and spatial and temporal matching rules for paired observations remain part of the satellite study design.
 
 ## Proposed workflow
 
@@ -53,4 +53,8 @@ Urban municipal units are excluded from the agricultural analysis. The boundary 
 
 ## Current evidence status
 
-As of December 3, 2026, the repository contains a conditional pilot decision, an official competition checklist, a candidate-region screening matrix, and research notes. It does **not** contain acquired study datasets, a Sentinel-1 scene manifest, a coherence test, processed deformation outputs, comparison results, model evaluations, field observations, or user-research findings. The pilot is not approved and no technical capability is validated. This section should be updated only when artifacts and sources have been reviewed.
+The trained model estimates next month's median groundwater depth minus the current month's median depth for the same monitored well. Positive values indicate deeper groundwater under the provisional telemetry convention. The study selected a LightGBM model using 2023 and 2024 validation periods and checked its performance on 1,346 well-months from 2025. Mean absolute error was **0.481 m**, versus **0.517 m** for predicting no change. Well history, climate, and surface covariates supplied the inputs. [Modeling report](../reports/phase3_modeling_report.md)
+
+The result supports a retrospective benchmark for monitored wells. The telemetry sign and measurement datum need independent confirmation. Five observed changes above 10 m accounted for **97.6% of squared error**. Keep these cases in the headline evaluation while investigating possible sensor resets or reference changes. [Assumptions and limitations](../reports/phase3_assumptions.md)
+
+To test the satellite contribution, align quality-checked InSAR observations with the relevant wells and forecast dates. Compare a groundwater benchmark with and without radar features on the **same eligible wells and months**, using the same split and information available at forecast time. Report coverage and performance on that shared subset. The current dual-frame quality and reference checks limit where this comparison can be made. [C1 feasibility audit](../reports/phase1_audit.md)

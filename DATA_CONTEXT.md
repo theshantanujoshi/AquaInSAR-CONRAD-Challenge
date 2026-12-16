@@ -25,8 +25,21 @@ C1 in this audit means the union of Baghpat, Meerut, Muzaffarnagar, Saharanpur a
 | `boundaries/UTTAR_PRADESH_DISTRICTS.geojson` | District geometry EPSG:4326, `Dist_LGD` for district join and `dtname` for matching source label. Equal-area calculations use EPSG:6933. |
 | `boundaries/LGD_Blocks.parquet`, `C1_LGD_BLOCKS.geojson`, UP block/subdistrict layers | LGD Parquet has 7,146 rows, WKB geometry, and `state_lgd`, `dist_lgd`, `block_lgd`, `block_ver`. No explicit CRS in GeoParquet metadata, whose default is CRS84. Batched tabular filter found 43 C1 blocks. Cached district, block and subdistrict perimeters are distinct. |
 
-Depth below ground level is positive down. Elevation/head in metres AMSL is positive up and requires a compatible surveyed reference elevation to convert. A negative telemetry value could be signed relative to a measuring point. The files do not establish this datum. `RL_MSL` presence alone does not establish the referenced quantity. Preserve raw signs, negative sentinels and reference metadata during audit; quarantine suspect data ahead of any harmonization.
+Depth below ground level is positive down. Elevation or head in metres AMSL is positive up and requires a compatible surveyed reference elevation to convert. A negative telemetry value could be signed relative to a measuring point. The signed-depth interpretation and the meaning of `RL_MSL` still need source confirmation. Preserve raw signs, negative sentinels and reference metadata during audit, and quarantine suspect data ahead of harmonization.
 
 E/N/U describe LOS viewing geometry. Verified N-vector ranges are roughly −0.12 to −0.10 over C1. A two-track vertical/east solution needs an explicit north-motion assumption and compatible epochs, LOS sign, units and reference. The velocity files have no declared nodata value, so a finite pixel cannot establish validity. The coherence products are bytes with nodata 0 and scale tag 1. Normalizing bytes by 255 is a **provisional screening assumption** requiring product confirmation. The frame epoch indexes do not establish the velocity fit window.
 
 Meerut (14.28%) and Muzaffarnagar (5.20%) extend east of 78°E. Saharanpur does not. Tile edges and the DEM half-cell offset matter for static covariates. GNSS overlap in the frame indexes is not proof of a stable datum tie.
+
+## Same-well model outputs
+
+| Output | Grain and use |
+|---|---|
+| `data/processed/c1_upgw_monthly_v1.parquet` | One screened monthly median per `station_key` and `period` in the main UPGW network. |
+| `data/processed/c1_upgw_forecast_v1.parquet` | One row per `station_key` and forecast-origin `period`. Includes `label_month` and `drawdown_m`, the following month's median depth minus the origin month's median depth. |
+| `models/c1_drawdown_holdout_v1.parquet` | Predictions, observations, and baseline estimates for eligible 2025 well-months. |
+| `models/c1_drawdown_v1.json` | Evaluation metrics, model selection results, and diagnostics. |
+
+These paths are relative to `D:\AquaInSAR-work\`. From the repository root, run the feature builder followed by the training script using the audit environment on `D:`. The modeling report lists installation and execution commands. [Feature builder](src/features/build.py) · [Training script](src/models/train_drawdown.py) · [Reproduction instructions](reports/phase3_modeling_report.md#audit-checks-and-reproduction)
+
+[Feature table](/D:/AquaInSAR-work/data/processed/c1_upgw_forecast_v1.parquet) · [Held-out predictions](/D:/AquaInSAR-work/models/c1_drawdown_holdout_v1.parquet) · [Evaluation results](/D:/AquaInSAR-work/models/c1_drawdown_v1.json)
