@@ -44,6 +44,8 @@ function render() {
     return row;
   }));
   const result = SURVEY.holdout.districts[name];
+  byId("history-local").textContent = name + " · January 2024 seasonal estimate " +
+    fmt.format(HISTORY.estimates[name]) + "%, yearbook observation " + fmt.format(result.actual) + "%.";
   byId("local").textContent = name + " · January estimate " + fmt.format(result.estimated) +
     "%, observed " + fmt.format(result.actual) + "%, previous survey " + fmt.format(result.previous) + "%.";
 }
@@ -63,4 +65,15 @@ byId("result").textContent = difference === 0 ? "Both methods had the same avera
   " reduced average error by " + fmt.format(Math.abs(difference)) + " percentage points across " +
   Object.keys(SURVEY.areas).length + " districts.";
 period.addEventListener("change", render);
+byId("history-data").textContent = fmt.format(HISTORY.measurements) + " depth readings form " +
+  fmt.format(HISTORY.campaigns) + " district survey summaries. On the original January yearbook comparison, " +
+  "mean error was " + fmt.format(HISTORY.january.estimate) + " percentage points for the seasonal model, " +
+  fmt.format(HISTORY.january.original_ols) + " for linear regression and " + fmt.format(HISTORY.january.previous) +
+  " for carry-forward.";
+byId("history-holdout").textContent = "Across " + HISTORY.cases + " historical test cases from January 2022 through January 2024, " +
+  "average error was " + fmt.format(HISTORY.holdout.estimate) + " percentage points for the seasonal model and " +
+  fmt.format(HISTORY.holdout.previous) + " for carry-forward.";
+byId("history-forward").textContent = "On a separate pre-monsoon 2024 check, the frozen model's error was " +
+  fmt.format(HISTORY.forward.estimate) + " percentage points, compared with " + fmt.format(HISTORY.forward.previous) +
+  " for carry-forward. Changing well coverage limits comparisons across campaigns.";
 render();

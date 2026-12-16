@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Groundwater atlas · AquaInSAR</title>
 <link rel="stylesheet" href="atlas.css">
-<script defer src="snapshot.js"></script><script defer src="atlas.js"></script>
+<script defer src="snapshot.js"></script><script defer src="history.js"></script><script defer src="atlas.js"></script>
 </head>
 <body>
 <header><div class="wrap top"><a class="brand" href="#atlas"><i aria-hidden="true"></i>AquaInSAR</a>
@@ -24,5 +24,11 @@
 <h2>Estimating the next survey</h2><p>How closely does a linear model estimate the share of surveyed wells in the three deepest bands, starting at 20 m?</p>
 <div class="scores" id="scores"></div><p id="result"></p><p id="local"></p>
 <details><summary>Method and limits</summary><p>The model fits May → August and August → November transitions. It uses November's observed share to estimate January for the same districts. Each district counts equally. The carry-forward benchmark repeats November's share.</p><p>Sample sizes and monitored wells can change between surveys. One held-out season provides limited evidence about future years. These district estimates describe survey composition. Individual well risk and satellite deformation are outside this experiment.</p><a href="evaluation.json">Open full evaluation data</a></details></section>
+<section class="history"><p class="eyebrow">Historical monitoring · 2004–2024</p>
+<h2>What does a longer record add?</h2><p id="history-data"></p>
+<p id="history-holdout"></p><p id="history-local"></p>
+<details><summary>How the seasonal model works</summary>
+<p>For each district, the model combines the last campaign, the same campaign one year earlier and a seasonal adjustment estimated from earlier years. We selected the model using 2019–21 observations and froze its weights before evaluating later campaigns.</p><p id="history-forward"></p>
+<a href="https://cgwb.gov.in/en/ground-water-level-monitoring">CGWB monitoring archive</a></details></section>
 </main><footer class="wrap">AquaInSAR research prototype · Central Ground Water Board, Uttar Pradesh</footer>
 <noscript>Enable JavaScript to explore the surveys.</noscript></body></html>
