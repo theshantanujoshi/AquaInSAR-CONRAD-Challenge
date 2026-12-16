@@ -1,0 +1,14 @@
+﻿# Task B assumptions and decision log
+
+| Assumption or decision | Confidence | Effect and evidence required |
+|---|---|---|
+| Negative UPGW readings are signed depth relative to a stable measuring point. Use depth = −source value. | Low | NWIC describes depth below the surface but does not specify the sign convention or measuring-point reference. Hold reported model as a conditional experiment until the agency supplies the field definition or paired measurements. |
+| Exact source station name and coordinates identify a consistent sensor. | Medium | Metadata changes can split or merge physical wells. Holdout groups rounded coordinates together, but near-coordinate aliases or well replacement can remain. Rich metadata came from unmatched exports and is not transferred. |
+| Recorded acquisition month is the local survey month, and preceding month climate is available at issue. | Medium | Kept raw clock and enforced a one-month climate gap. Vintage and historical publication latency are unverified. |
+| Filter calendar-day sampling without imputing omissions. | Medium | Need at least two screened reads on 75% of month days; removes most sparse months. Duplicate and spike/flatline filters operate within each month, with no reads from subsequent months. |
+| The 0–200 m physical range is a permissive eligibility rule. | Low | It catches sentinels and allows deep water tables, but does not establish well-specific physically consistent changes. Five holdout changes exceeded 10 m, requiring review against sensor resets and reference changes. |
+| Seasonal indices are empirical proxies. | Medium | May/August/November use available monthly medians. May–November change and the fraction of May–August recovery retained by November can reflect pumping as well as recharge. The ratio is not recharge volume. |
+| District point climate is a proxy for station climate. | Medium | IMD precipitation minus POWER `EVPTRNS` is a precipitation-minus-transpiration proxy. A full water balance requires total evapotranspiration and runoff/recharge information. |
+| Physical coordinates and terrain checks use 250 m buffers in EPSG:4326 local metric approximation. | Medium | A buffer must be contained in one tile and ≥90% valid. Boundaries can leave nulls. Soil covariates retain native scale and characterize shallow material, not aquifer compressibility. |
+| A fixed calendar hindcast forecasts the next median with one origin per reliable month. | High | Split on target month with historical features allowed from the same monitored location. Spatial transfer result uses rounded-coordinate groups reserved before tuning. |
+| C1-wide vertical velocity is a separate unapproved target. | High | Both-frame screening currently covers only 1.09% under provisional coherence interpretation. Radar vertical reference and velocity fit period are unresolved; no InSAR target or feature enters Task B. |
