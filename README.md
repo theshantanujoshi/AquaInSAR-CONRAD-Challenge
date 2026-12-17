@@ -32,6 +32,10 @@ From the repository root, run all offline checks with Python 3.10+:
 python scripts/check_project.py
 ```
 
+## Model package
+
+The [native model and inference guide](src/models/README.md) provides the trained artifact, environment locks, data manifest and release-bundle instructions.
+
 ## Project documentation
 
 - [Project charter](docs/project-charter.md) — concept, scope, users, milestones, and current evidence status.
