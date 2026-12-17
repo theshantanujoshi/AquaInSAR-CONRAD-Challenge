@@ -6,3 +6,5 @@ deliverables/week-02/raw/*.txt text eol=lf
 deliverables/week-02/tools/*.py text eol=lf
 deliverables/week-02/*.md text eol=lf
 software/historical_model/history.csv text eol=lf
+# Native model checksums cover the exact serialized bytes across platforms.
+src/models/artifacts/model.txt -text
