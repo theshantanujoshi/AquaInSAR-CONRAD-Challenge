@@ -29,7 +29,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 ## Week 3 — Dec 7–13
 
 - [x] AQS-W03-SJ — Feasibility gate and blocker actions (SJ) — **Completed** · [Deliverable](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md)
-- [ ] AQS-W03-MF — Clean reference records and hydrogeology note (MF)
+- [ ] AQS-W03-MF - Clean reference records and hydrogeology note (MF) - **In Review** · [package](../deliverables/week-03/mf/AQS-W03-MF-clean-reference-records.md) — provisional C1 alignment; C1-A/C1-D still open
 - [ ] AQS-W03-AV — First deformation result or documented feasibility report (SJ)
 - [ ] AQS-W03-AC — Exploratory joined-data workflow (AC)
 - [ ] AQS-W03-AP — Dashboard shell with provenance and uncertainty panel (AP)
