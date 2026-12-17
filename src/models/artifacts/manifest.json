@@ -38,7 +38,7 @@
     "season_sin",
     "season_cos"
   ],
-  "model_sha256": "fe83fbb614ed4e3527a792a91bf468ba526254511c97c0198d2ba4799deca2c2",
+  "model_sha256": "2c7a4adee15819db3227c926dc143ba4cc87ee23f3725990086307d3b5727992",
   "trained_through": "2024-12",
   "evaluation_year": 2025,
   "holdout": {
