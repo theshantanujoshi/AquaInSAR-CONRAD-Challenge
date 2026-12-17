@@ -6,5 +6,10 @@ deliverables/week-02/raw/*.txt text eol=lf
 deliverables/week-02/tools/*.py text eol=lf
 deliverables/week-02/*.md text eol=lf
 software/historical_model/history.csv text eol=lf
+# Keep the Week 3 MF working copies byte-stable so manifest hashes remain valid.
+deliverables/week-03/mf/data/*.csv text eol=lf
+deliverables/week-03/mf/manifest/*.json text eol=lf
+deliverables/week-03/mf/tools/*.py text eol=lf
+deliverables/week-03/mf/*.md text eol=lf
 # Native model checksums cover the exact serialized bytes across platforms.
 src/models/artifacts/model.txt -text

@@ -11,6 +11,9 @@ These folders preserve dated submissions and their supporting artifacts:
   [reference-data package](week-02/AQS-W02-MF-reference-data-package.md).
 - [Week 1 product design](week-01/ap/AQS-W01-AP-04-design-rationale-and-checklist.md)
   and [Week 2 discovery/design status](week-02/ap/AQS-W02-AP-completion-checklist.md).
+- [Week 3 clean reference records](week-03/mf/AQS-W03-MF-clean-reference-records.md),
+  [pilot hydrogeology note](week-03/mf/AQS-W03-MF-pilot-hydrogeology-note.md), and
+  [quality log](week-03/mf/AQS-W03-MF-quality-log.md).
 
 Reference CSVs, raw extracts, manifests, and validation tools stay together to
 preserve provenance and file hashes. Runnable AC packages are in

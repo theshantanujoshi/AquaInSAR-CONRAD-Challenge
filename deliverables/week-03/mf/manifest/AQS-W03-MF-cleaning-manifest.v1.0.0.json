@@ -1,0 +1,304 @@
+{
+  "manifest_schema": "AQS-W03-MF-cleaning-manifest/1.0.0",
+  "manifest_id": "AQS-W03-MF-CLEANING-MANIFEST",
+  "manifest_version": "1.0.0",
+  "task_id": "AQS-W03-MF",
+  "parent_task": "Clean reference records and hydrogeology note",
+  "owner": "MF",
+  "created": "2026-12-17",
+  "status": "In Review",
+  "sj_gate": "No-go/Defer for a measured C1 pilot (AQS-W03-SJ-feasibility-gate-2026-12-11.md)",
+  "inputs": [
+    {
+      "input_id": "I01",
+      "title": "CGWB UP Year Book 2023-24 extracted text (received unchanged from W02)",
+      "path": "deliverables/week-02/raw/AQS-W02-MF-cgwb-up-yearbook-2023-24.extracted-text.txt",
+      "role": "raw_source_extract",
+      "sha256": "E2DC848AE55517732227CF46E5B4493114DD131CCA65ADBA55C67AB57754DE46",
+      "bytes": 370982,
+      "received_unchanged": true,
+      "source_or_access": "https://cgwb.gov.in/cgwbpnm/public/publication-detail/1730",
+      "notes": "Original PDF is not committed because redistribution terms are unstated."
+    },
+    {
+      "input_id": "I02",
+      "title": "W02 groundwater-level summary v1.0.0",
+      "path": "deliverables/week-02/data/AQS-W02-MF-groundwater-level-summary.v1.0.0.csv",
+      "role": "received_working_input",
+      "sha256": "5E90D1DCD833308B3B47206B40AD727B1E6D3C7B73FDFB834FEDB825E0A4DA76",
+      "bytes": 8341,
+      "received_unchanged": true,
+      "source_or_access": "deliverables/week-02/AQS-W02-MF-reference-data-package.md",
+      "notes": "60 district-season rows; source lines trace to I01."
+    },
+    {
+      "input_id": "I03",
+      "title": "W02 rainfall 2023 v1.0.0",
+      "path": "deliverables/week-02/data/AQS-W02-MF-rainfall-2023.v1.0.0.csv",
+      "role": "received_working_input",
+      "sha256": "B6690E1A223C9F6791F0350037B6512C15890436FE213807F00A3204DE670426",
+      "bytes": 3384,
+      "received_unchanged": true,
+      "source_or_access": "deliverables/week-02/AQS-W02-MF-reference-data-package.md",
+      "notes": "15 district rows; Hapur is Missing after the 2026-12-11 correction."
+    },
+    {
+      "input_id": "I04",
+      "title": "W02 monitoring-well inventory v1.0.0",
+      "path": "deliverables/week-02/data/AQS-W02-MF-well-inventory.v1.0.0.csv",
+      "role": "received_working_input",
+      "sha256": "AD37CCA27938AC241661E53B6F64EDB321F1FB20E728028761DE12A6EE2C53CE",
+      "bytes": 2018,
+      "received_unchanged": true,
+      "source_or_access": "deliverables/week-02/AQS-W02-MF-reference-data-package.md",
+      "notes": "16 rows including statewide cross-check; counts as on 2023-03-31."
+    },
+    {
+      "input_id": "I05",
+      "title": "Week 1 MF candidate matrix and source inventory",
+      "path": "deliverables/week-01/AQS-W01-MF-candidate-matrix-source-inventory.md",
+      "role": "hydrogeology_context",
+      "sha256": "B2967D2FFCC0C6CC1FAC489A700E5652BE3EDE9B724F6725B29528714827B6B1",
+      "bytes": 42232,
+      "received_unchanged": true,
+      "source_or_access": "deliverables/week-01/AQS-W01-MF-candidate-matrix-source-inventory.md",
+      "notes": "Records [S8] NAQUIM aquifer descriptions and the source-availability claim boundary."
+    },
+    {
+      "input_id": "I06",
+      "title": "Historical CGWB district-campaign aggregates",
+      "path": "software/historical_model/history.csv",
+      "role": "received_derived_input",
+      "sha256": "68A3C1B87817C6BAD0CC51C9BF300C51A5C2197CE2ECA3728ED5B2DCD48CECAE",
+      "bytes": 25430,
+      "received_unchanged": true,
+      "source_or_access": "software/historical_model/README.md",
+      "notes": "Derived by another owner from five pinned CGWB PDFs; counts and deep-share only, no head values."
+    },
+    {
+      "input_id": "I07",
+      "title": "Historical CGWB PDF provenance and hashes",
+      "path": "software/historical_model/sources.json",
+      "role": "provenance",
+      "sha256": "F2C8D3389B906EE8344227F20811882E42DA425C381C72D229E6B24CEB437172",
+      "bytes": 1830,
+      "received_unchanged": true,
+      "source_or_access": "software/historical_model/README.md",
+      "notes": "URLs, SHA-256 values, page counts and extraction counts for I06."
+    },
+    {
+      "input_id": "I08",
+      "title": "Week 3 SJ feasibility gate and blocker log",
+      "path": "deliverables/week-03/AQS-W03-SJ-feasibility-gate-2026-12-11.md",
+      "role": "decision_context",
+      "sha256": "515EBF8C9C8B78558F9A2F5AD08AF74C4F7E2C4EE3AA1959211929C73F2B61A0",
+      "bytes": 12677,
+      "received_unchanged": true,
+      "source_or_access": "deliverables/week-03/AQS-W03-SJ-feasibility-gate.md",
+      "notes": "Records No-go/Defer for a measured C1 pilot and the B03-01 boundary blocker."
+    },
+    {
+      "input_id": "I09",
+      "title": "W02 MF dataset manifest v1.0.0",
+      "path": "deliverables/week-02/manifest/AQS-W02-MF-dataset-manifest.v1.0.0.json",
+      "role": "provenance",
+      "sha256": "2A6578FCA1D618E62FDFCC27316FD0649152D0748ACAA83CCA1C8320E2E0FA6A",
+      "bytes": 37372,
+      "received_unchanged": true,
+      "source_or_access": "deliverables/week-02/AQS-W02-MF-reference-data-package.md",
+      "notes": "Source access, permissions and W02 claim boundary inherited by this package."
+    }
+  ],
+  "derived_files": [
+    {
+      "path": "deliverables/week-03/mf/data/AQS-W03-MF-groundwater-clean.v1.0.0.csv",
+      "rows": 20,
+      "sha256": "DA069CA186C6EF6C8E62DD721E3FFA83B893C8BCA5E757F0F756E64E4930EBAD",
+      "bytes": 10001,
+      "description": "C1 district groundwater snapshots, normalized units/timestamps/flags"
+    },
+    {
+      "path": "deliverables/week-03/mf/data/AQS-W03-MF-rainfall-clean.v1.0.0.csv",
+      "rows": 60,
+      "sha256": "41392A0D26F9C526BC50BF1B505AAC14E47FCF10FD2C5E11ECEE867BE5481075",
+      "bytes": 22241,
+      "description": "C1 district monthly rainfall 2023, long format with explicit missingness"
+    },
+    {
+      "path": "deliverables/week-03/mf/data/AQS-W03-MF-well-inventory-clean.v1.0.0.csv",
+      "rows": 10,
+      "sha256": "85CE96EE35244AA5C86D0EFDC4924EC68CACADAB7542FA8EAD1972B2D1E448E9",
+      "bytes": 3253,
+      "description": "C1 district station counts by category, as on 2023-03-31"
+    },
+    {
+      "path": "deliverables/week-03/mf/data/AQS-W03-MF-reference-series.v1.0.0.csv",
+      "rows": 772,
+      "sha256": "6F703EC77A98B5D3140B437A5DB3D40331D96437BFA9426DEA80860DA7D278C5",
+      "bytes": 253745,
+      "description": "Only supported series: 2023 monthly rainfall and 2004-2024 campaign counts/deep share"
+    },
+    {
+      "path": "deliverables/week-03/mf/data/AQS-W03-MF-coverage-summary.v1.0.0.csv",
+      "rows": 5,
+      "sha256": "E7C98AB033E7CD8BDC36E2764D60851A68E0C945462713C900A5964930647F42",
+      "bytes": 1697,
+      "description": "Per-district coverage, gaps and metadata status"
+    }
+  ],
+  "transformations": [
+    {
+      "id": "T01",
+      "name": "Input freeze",
+      "rule": "Read received files only; record SHA-256 and byte counts; write exclusively under deliverables/week-03/mf/.",
+      "outputs": "manifest.inputs"
+    },
+    {
+      "id": "T02",
+      "name": "C1 scope filter",
+      "rule": "Keep candidate C1 only. Baghpat, Shamli and Muzaffarnagar are boundary_status=core; Meerut and Saharanpur are envelope_context. All C2-C4 rows are excluded.",
+      "outputs": "groundwater, rainfall, wells, coverage"
+    },
+    {
+      "id": "T03",
+      "name": "Identifier normalization",
+      "rule": "Mint deterministic record_id values and retain source_dataset/source_line. No station identifier is invented where the source gives only a district aggregate; station_id is empty with an explicit status.",
+      "outputs": "all cleaned tables"
+    },
+    {
+      "id": "T04",
+      "name": "Depth unit normalization",
+      "rule": "Keep depth-positive-down in metres below ground level (m bgl). Do not convert to hydraulic head or elevation above datum. Preserve all seven source depth bins as a JSON object.",
+      "outputs": "groundwater"
+    },
+    {
+      "id": "T05",
+      "name": "Timestamp normalization",
+      "rule": "Source YYYY-MM values become the first day of that month, tagged timestamp_basis=month_start_proxy. The original season_label is preserved. No exact observation day is implied.",
+      "outputs": "groundwater, rainfall, reference series"
+    },
+    {
+      "id": "T06",
+      "name": "Rainfall reshape",
+      "rule": "Convert the twelve wide monthly columns into long rows with variable=rainfall_monthly_mm and unit=mm. Retain the printed annual total and monthly-sum note in the coverage summary.",
+      "outputs": "rainfall, reference series"
+    },
+    {
+      "id": "T07",
+      "name": "Blank PZ-cell encoding",
+      "rule": "Where the printed piezometer cell is blank and the printed total equals the dug-well count, encode 0 with count_basis=blank_cell_total_equals_dw_inferred_zero and a quality flag. Zero is not used as a generic missing-value code.",
+      "outputs": "wells"
+    },
+    {
+      "id": "T08",
+      "name": "Historical campaign decode",
+      "rule": "Map season codes 0/1/2/3 to January / pre-monsoon (Apr-Jun) / August / post-monsoon (Oct-Dec) windows from I07. Compute deep share as 100 * locations_ge20 / locations. No groundwater-head value is created.",
+      "outputs": "reference series"
+    },
+    {
+      "id": "T09",
+      "name": "Missingness encoding",
+      "rule": "Use empty values with data_status=Missing and a reason. Do not substitute Shamli rainfall, invent station IDs, or fill gaps. Flag single-well and analysed-count-exceeds-inventory cases.",
+      "outputs": "all cleaned tables"
+    },
+    {
+      "id": "T10",
+      "name": "CRS and geometry handling",
+      "rule": "No received input contains station coordinates or boundary geometry. Leave crs empty and set crs_status=not_supplied_no_geometry. Record EPSG:4326/32643 only as an unconfirmed W02 proposal, never as an applied transformation.",
+      "outputs": "all cleaned tables, manifest"
+    },
+    {
+      "id": "T11",
+      "name": "Reference-series inclusion rule",
+      "rule": "Include only 2023 monthly rainfall for the four districts with values and 2004-2024 historical campaign counts/deep share for five C1 districts. Do not turn the four seasonal 2023-24 depth snapshots into a groundwater-level time series.",
+      "outputs": "reference series"
+    }
+  ],
+  "units_and_crs": {
+    "depth": "m bgl, positive down; no hydraulic-head conversion because datum/reference elevation is not supplied",
+    "rainfall": "mm per calendar month",
+    "station_counts": "count of stations, dimensionless",
+    "deep_share": "percent of sampled locations with median depth >= 20 m bgl; derived from I06",
+    "crs": "not applied: no station coordinates or boundary geometry in any received input",
+    "unconfirmed_proposal": "W02 proposed EPSG:4326 for exchange and EPSG:32643 for analysis; recorded only as a proposal, not an applied transformation"
+  },
+  "timestamps": {
+    "groundwater": "source YYYY-MM -> YYYY-MM-01 with month_start_proxy; source season_label retained",
+    "rainfall": "calendar month 2023-01 to 2023-12 with month_start_proxy",
+    "historical_campaigns": "campaign month window only; exact two-digit survey date not retained in I06",
+    "well_inventory": "snapshot as on 2023-03-31"
+  },
+  "boundary_alignment": {
+    "status": "provisional_not_frozen",
+    "candidate": "C1",
+    "core_districts": [
+      "Baghpat",
+      "Shamli",
+      "Muzaffarnagar"
+    ],
+    "envelope_context_districts": [
+      "Meerut",
+      "Saharanpur"
+    ],
+    "geometry_file": null,
+    "geometry_crs": null,
+    "block_assignability": "not supported: no block polygons or station-to-block mapping received",
+    "source": "AQ-01-2026-12-03 conditional C1 decision and 2026-12-11 W03 No-go/Defer gate",
+    "blocker": "B03-01 remains open; this package does not close C1-A or C1-D"
+  },
+  "reference_series_rule": {
+    "included": [
+      "rainfall_monthly_mm for 2023, four C1 districts with a source row",
+      "gwl_sampling_locations_count and gwl_deep_ge20_share_pct for five C1 districts, 2004-2024 campaigns"
+    ],
+    "excluded": [
+      "four seasonal 2023-24 depth snapshots are not a groundwater-level time series",
+      "Shamli rainfall: no source row, therefore no synthetic series",
+      "station-level head series: no station identifiers, coordinates or repeated station values received"
+    ]
+  },
+  "claim_boundary": [
+    "No approved pilot region or versioned boundary is established by this package.",
+    "C1 remains a candidate for recovery work; SJ's No-go/Defer gate is not reversed here.",
+    "C1-A and C1-D remain open; no station-level records or block geometry are supplied.",
+    "District aggregates are not station or block values.",
+    "m bgl depth is not hydraulic head and is not InSAR displacement.",
+    "Four seasonal snapshots do not establish a groundwater-level trend.",
+    "The historical series measures sampling locations and deep-share, not water-level change at a well.",
+    "One year of monthly rainfall is seasonal context, not a climate trend.",
+    "No deformation, validation, risk score, forecast or operational alert is produced."
+  ],
+  "verification": {
+    "expected_rows": {
+      "AQS-W03-MF-groundwater-clean.v1.0.0.csv": 20,
+      "AQS-W03-MF-rainfall-clean.v1.0.0.csv": 60,
+      "AQS-W03-MF-well-inventory-clean.v1.0.0.csv": 10,
+      "AQS-W03-MF-reference-series.v1.0.0.csv": 772,
+      "AQS-W03-MF-coverage-summary.v1.0.0.csv": 5
+    },
+    "expected_districts": [
+      "Baghpat",
+      "Shamli",
+      "Muzaffarnagar",
+      "Meerut",
+      "Saharanpur"
+    ],
+    "core_districts": [
+      "Baghpat",
+      "Shamli",
+      "Muzaffarnagar"
+    ],
+    "expected_variables": [
+      "rainfall_monthly_mm",
+      "gwl_sampling_locations_count",
+      "gwl_deep_ge20_share_pct"
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-17",
+      "change": "First Week 3 cleaning package derived from unchanged Week 2 and historical-archive inputs."
+    }
+  ]
+}
