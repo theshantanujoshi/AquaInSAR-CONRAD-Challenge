@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "model_type": "LightGBM regression",
+  "target": "next month median minus current month median",
+  "sign": "provisional signed-depth convention, depth = -source value",
+  "features": [
+    "depth_m",
+    "delta_1m",
+    "delta_3m",
+    "delta_6m",
+    "delta_12m",
+    "seasonal_naive",
+    "trend_m_month",
+    "pre_post_drawdown",
+    "recharge_recovery",
+    "valid_days",
+    "spike_count",
+    "flat_count",
+    "dem_m",
+    "slope_deg",
+    "built_fraction",
+    "crop_fraction",
+    "clay_raw",
+    "sand_raw",
+    "silt_raw",
+    "bulk_density_raw",
+    "rain_1m",
+    "rain_3m",
+    "rain_6m",
+    "rain_12m",
+    "transpiration_1m",
+    "soil_1m",
+    "temp_1m",
+    "p_minus_transpiration_1m",
+    "p_minus_transpiration_3m",
+    "p_minus_transpiration_6m",
+    "p_minus_transpiration_12m",
+    "season_sin",
+    "season_cos"
+  ],
+  "model_sha256": "2c7a4adee15819db3227c926dc143ba4cc87ee23f3725990086307d3b5727992",
+  "trained_through": "2024-12",
+  "evaluation_year": 2025,
+  "holdout": {
+    "prediction": {
+      "n": 1346,
+      "mae": 0.4806821960549073,
+      "rmse": 3.7055847397570263,
+      "r2": 0.008233221522876644,
+      "bias_m": 0.08846842952914703
+    },
+    "carry_forward": {
+      "n": 1346,
+      "mae": 0.5169578380386329,
+      "rmse": 3.721086348534824,
+      "r2": -8.186974731239083e-05,
+      "bias_m": 0.03366771916790486
+    },
+    "seasonal_or_zero": {
+      "n": 1346,
+      "mae": 0.5294444650817235,
+      "rmse": 3.7237575510855088,
+      "r2": -0.00151821378147865,
+      "bias_m": 0.04528138930163445
+    },
+    "seasonal_available": 379
+  },
+  "status": "research_backtest_provisional_datum",
+  "source_training_commit": "e27d365",
+  "training_implementation": "src/models/train_drawdown.py"
+}
