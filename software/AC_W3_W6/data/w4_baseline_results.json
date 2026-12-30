@@ -1,0 +1,135 @@
+{
+  "inputs": {
+    "history_csv": "software\\historical_model\\history.csv",
+    "history_rows": 1082,
+    "existing_evaluation": "software\\historical_model\\evaluation.json",
+    "feature_logic": "software/historical_model/train.py (imported, unmodified)"
+  },
+  "baseline_definition": {
+    "target": "share of sampled monitoring locations with groundwater >=20 m bgl, next district-campaign, in percentage points",
+    "weights": {
+      "previous_campaign": 0.5,
+      "previous_year": 0.3,
+      "season_adjusted_previous": 0.2,
+      "recent_season_median": 0.0
+    },
+    "carry_forward_reference": "previous campaign share",
+    "splits": {
+      "fit_through_2021": 823,
+      "chronological_holdout_2022_2024": 126,
+      "forward_premonsoon_2024": 14
+    }
+  },
+  "holdout_2022_2024": {
+    "seasonal_baseline": {
+      "n": 126,
+      "mae": 8.3178,
+      "rmse": 17.0203,
+      "bias_signed": -0.0943,
+      "median_abs_error": 1.0357,
+      "p90_abs_error": 26.6667,
+      "p95_abs_error": 35.0,
+      "max_abs_error": 100.0
+    },
+    "carry_forward": {
+      "n": 126,
+      "mae": 8.4625,
+      "rmse": 18.7052,
+      "bias_signed": -0.4625,
+      "median_abs_error": 0.0,
+      "p90_abs_error": 30.0,
+      "p95_abs_error": 50.0,
+      "max_abs_error": 100.0
+    },
+    "seasonal_mae_bootstrap_95ci": [
+      5.8356,
+      11.154
+    ],
+    "paired_abs_error_diff_bootstrap_95ci": [
+      -1.2769,
+      0.9506
+    ],
+    "by_district_mae_pp": {
+      "Baghpat": 13.8889,
+      "Gautam Buddha Nagar": 10.8333,
+      "Ghaziabad": 24.4444,
+      "Hapur": 21.2963,
+      "Hardoi": 0.0,
+      "Jhansi": 2.7169,
+      "Kanpur Dehat": 6.2593,
+      "Lalitpur": 0.0,
+      "Lucknow": 2.4338,
+      "Meerut": 7.5066,
+      "Muzaffarnagar": 6.5079,
+      "Saharanpur": 0.0056,
+      "Shamli": 20.5556,
+      "Unnao": 0.0
+    },
+    "by_campaign_mae_pp": {
+      "2022-August": 4.0272,
+      "2022-January": 4.1502,
+      "2022-Post-monsoon": 7.6498,
+      "2022-Pre-monsoon": 5.4768,
+      "2023-August": 13.0023,
+      "2023-January": 8.1692,
+      "2023-Post-monsoon": 9.3185,
+      "2023-Pre-monsoon": 16.3244,
+      "2024-January": 6.7417
+    },
+    "sample_size_slices": {
+      "locations_le_2": {
+        "n": 24,
+        "mae_pp": 20.9722
+      },
+      "locations_gt_2": {
+        "n": 102,
+        "mae_pp": 5.3402
+      }
+    }
+  },
+  "forward_premonsoon_2024": {
+    "seasonal_baseline": {
+      "n": 14,
+      "mae": 10.158,
+      "rmse": 18.3848,
+      "bias_signed": -0.9949,
+      "median_abs_error": 2.4121,
+      "p90_abs_error": 33.0,
+      "p95_abs_error": 43.5,
+      "max_abs_error": 50.0
+    },
+    "carry_forward": {
+      "n": 14,
+      "mae": 13.0164,
+      "rmse": 21.2071,
+      "bias_signed": 2.7793,
+      "median_abs_error": 6.3961,
+      "p90_abs_error": 42.5,
+      "p95_abs_error": 50.0,
+      "max_abs_error": 50.0
+    }
+  },
+  "cross_check_against_existing_evaluation": {
+    "published_holdout_mae_pp": {
+      "previous": 8.4625,
+      "yearAgo": 10.1488,
+      "estimate": 8.3178
+    },
+    "reproduced_holdout_mae_pp": {
+      "carry_forward": 8.4625,
+      "seasonal_estimate": 8.3178
+    }
+  },
+  "model_no_model_decision": {
+    "satellite_risk_classification": "NO-MODEL",
+    "reasons": [
+      "No paired Sentinel-1/InSAR deformation observations exist in the repository.",
+      "Phase 1 audit reports only 1.09% of C1 passing the provisional dual-frame quality screen and no well crosswalk.",
+      "No station-level well metadata, versioned boundary or validation labels exist (C1-A, C1-D open; Dec 16 gate No-go/Defer).",
+      "No well-failure events, warning lead-time labels or operational outcome definitions exist."
+    ],
+    "groundwater_only_seasonal_baseline": "RETAIN_AS_EXPLORATORY_BENCHMARK",
+    "claim_level": "Observed/Associated for district-campaign retrospective benchmark only; not Validated or Predicted for operational use.",
+    "forecasting_supported": false
+  }
+}

@@ -79,6 +79,7 @@ def run_checks() -> int:
             (["-m", "unittest", "discover", "-s", f"{package}/tests", "-v"], None),
         ])
     checks.extend([
+        (["-m", "unittest", "discover", "-s", "software/AC_W3_W6/tests", "-v"], None),
         (["deliverables/week-02/tools/check_w02_mf_package.py"], None),
         (["-m", "unittest", "discover", "-s", "deliverables/week-02/tools",
           "-p", "test_mf_*.py", "-v"], None),

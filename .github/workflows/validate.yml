@@ -74,5 +74,15 @@ jobs:
           python deliverables/week-02/tools/check_w02_mf_package.py
           python -m unittest discover -s deliverables/week-02/tools -p 'test_mf_*.py' -v
 
+      - name: Validate AC W3-W6 analytics package
+        run: |
+          if [ ! -d software/AC_W3_W6 ]; then
+            echo "software/AC_W3_W6 is not present on this ref; skipping AC analytics checks."
+            exit 0
+          fi
+          python software/AC_W3_W6/scripts/run_ac_w3_w6.py
+          python -m unittest discover -s software/AC_W3_W6/tests -v
+          python -m compileall -q software/AC_W3_W6/src software/AC_W3_W6/scripts software/AC_W3_W6/tests
+
       - name: Check repository links and ownership
         run: python scripts/check_project.py --structure-only
