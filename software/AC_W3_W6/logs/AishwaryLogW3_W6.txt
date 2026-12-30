@@ -1,0 +1,107 @@
+AQUAINSAR — WEEKS 3–6 ANALYTICS ENGINEERING LOG
+Contributor: Aishwary (AC)
+Weeks: W3–W6 (Dec 7, 2026 – Jan 3, 2027)
+Prepared: 2026-12-30
+Assigned deliverables: AQS-W03-AC, AQS-W04-AC, AQS-W05-AC, AQS-W06-AC
+
+STATUS OF THIS LOG
+Created on 2026-12-30 in an AI-assisted working session directed for AC.
+Entries record tool-verifiable work from that session only. No working hours,
+meetings, approvals or conversations are claimed. AI-assisted work is labelled
+as such and is not represented as personally reviewed or adopted by AC unless
+a separate review is recorded.
+
+1. PROJECT CONTEXT
+AquaInSAR investigates whether satellite radar deformation is useful evidence
+of groundwater stress in agricultural Uttar Pradesh. Current main branch has
+restructured software/ and planning/ folders; AV left on 2026-12-16 and SJ took
+over geospatial ownership. SJ's December 16 feasibility gate recorded No-go/Defer
+for a measured C1 pilot. No Sentinel-1 deformation product, station-level well
+metadata, versioned boundary or well-failure labels exist in the checked-out tree.
+
+2. CHRONOLOGICAL ACTIVITY (2026-12-30)
+Entry 1 — Repository pull and forensics
+  Activity: Pulled origin/main into a new branch feat/AC-W3-W6 and inspected
+    current task specs, MF W03 clean data, historical_model code/evaluation,
+    phase1 audit and phase3 modeling report.
+  Objective: Determine what real data and precedents exist before writing code.
+  Tools: git pull --ff-only, shell inspection, file reader.
+  Files created: new branch feat/AC-W3-W6 at 2c7064b (from origin/main).
+  Decisions: Build a stdlib-only package under software/AC_W3_W6; use only
+    tracked real data; report deformation as NOT_AVAILABLE; do not claim a
+    satellite risk model or well-failure forecast.
+  Verification: git status clean; D:/AquaInSAR-work cache absent.
+  Remaining: implement W3-W6 modules, tests, reports.
+
+Entry 2 — W3 exploratory join
+  Activity: Implemented src/ac_w3_w6/common.py and w3_join.py; ran pipeline.
+  Objective: Produce an auditable join with source IDs, explicit spatial/temporal
+    matching rules, coverage/missingness report and exploratory SVG plots.
+  Files created: common.py, w3_join.py, data/w3_joined_reference.csv,
+    data/w3_join_coverage.json, plots/w3_historical_deep_share.svg,
+    plots/w3_rainfall_vs_deep_share_2023.svg, reports/W3_Join_Quality_Report.md.
+  Results: 362 C1 district-campaigns joined (2004-2024); MF/history agreement
+    max abs diff 0.0046 pp; 16 rainfall campaign matches in 2023; deformation
+    NOT_AVAILABLE on all rows.
+  Defect corrected: MF historical campaign intervals are in observation_interval
+    when observation_date is empty.
+  Verification: coverage JSON and unit tests.
+
+Entry 3 — W4 baseline and model/no-model decision
+  Activity: Implemented w4_baseline.py importing historical_model/train.py
+    unmodified; recomputed pooled seasonal weights and chronological holdout.
+  Files created: w4_baseline.py, data/w4_baseline_results.json,
+    reports/W4_Baseline_and_Model_Decision.md.
+  Results: 2022-2024 holdout MAE 8.3178 pp vs carry-forward 8.4625 pp; exact
+    match with historical_model/evaluation.json; forward pre-monsoon 2024
+    reported separately. Decision: NO-MODEL for satellite risk classification;
+    retain groundwater-only seasonal baseline as exploratory benchmark.
+  Defect corrected: used year/season keys from scored() instead of nonexistent time.
+  Verification: test_w4_reproduces_published_holdout_metrics passed.
+
+Entry 4 — W5 evaluation, uncertainty and error modes
+  Activity: Implemented w5_evaluate.py with bootstrap CIs, by-district/campaign
+    slices, extreme-error retention and an exploratory 50% threshold diagnostic.
+  Files created: w5_evaluate.py, data/w5_evaluation.json,
+    reports/W5_Evaluation_and_Uncertainty.md.
+  Results: MAE bootstrap 95% CI [5.8356, 11.154] pp; paired difference CI
+    [-1.2769, 0.9506] pp includes zero; warning lead time NOT_ESTIMABLE;
+    risk classification/forecasting/alert justified = False.
+  Defect corrected: missing PACKAGE_ROOT import.
+  Verification: test_w5_verdict_and_threshold_diagnostic passed.
+
+Entry 5 — W6 freeze, integration and QA
+  Activity: Implemented w6_freeze.py, CLI runner, tests, README, QA report and
+    planning/CI integration.
+  Files created/modified: w6_freeze.py, scripts/run_ac_w3_w6.py, tests/test_pipeline.py,
+    README.md, reports/W6_Frozen_Package.md, reports/manifest.json,
+    data/w6_output_layer.csv, plots/w5_mae_by_district.svg,
+    reports/W3_W6_QA_Report.md, planning/todo.md, planning/plan.md,
+    .github/workflows/validate.yml, scripts/check_project.py, software/README.md.
+  Results: 140-row frozen output layer; 17 frozen input hashes; 7 unit tests OK;
+    repository check passed after link fixes.
+  Defects corrected: time key in w6_freeze.py; plan.md link targets.
+  Verification: reports/W3_W6_QA_Report.md.
+
+3. DECISIONS AND JUSTIFICATIONS
+  - Exact district-name spatial join: no boundary geometry or station coordinates exist.
+  - +/-15 day deformation window: pre-registered before any deformation input exists.
+  - NO-MODEL for satellite risk classification: no paired InSAR, 1.09% joint quality
+    area in phase1 audit, no station metadata or failure labels.
+  - Groundwater-only seasonal baseline retained as Observed/Associated benchmark only.
+  - 50% threshold diagnostic is exploratory, not a validated classifier or alert rule.
+  - Task statuses set to In Review, not Completed, pending AC/SJ evidence review.
+
+4. OUTSTANDING ISSUES
+  - No deformation product, station-level well metadata, boundary geometry or
+    validation labels in the checked-out tree (SJ/MF dependencies).
+  - AC/SJ review of W3-W6 drafts pending.
+  - AP must not present the W6 output layer as a warning or forecast layer.
+
+5. HANDOVER AND W7 PREPARATION
+  W7 AC (AQS-W07-AC) requires freezing analytics and preparing a model/indicator
+  defense. The W6 frozen manifest and output layer provide that basis; any radar
+  feature comparison first requires SJ's deformation product and a joint review
+  of coverage and quality. No W7 work is performed here.
+
+END OF LOG

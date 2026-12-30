@@ -1,0 +1,89 @@
+{
+  "spatial_rule": "exact district name; no boundary geometry or station coordinates available",
+  "temporal_rule": "exact campaign date for reference series; +/-15 days for deformation",
+  "districts": [
+    "Baghpat",
+    "Meerut",
+    "Muzaffarnagar",
+    "Saharanpur",
+    "Shamli"
+  ],
+  "core_districts": [
+    "Baghpat",
+    "Shamli",
+    "Muzaffarnagar"
+  ],
+  "campaign_rows": 362,
+  "date_range": [
+    "2004-01-01",
+    "2024-05-01"
+  ],
+  "sources": {
+    "mf_reference_series": {
+      "rows_read": 772,
+      "out_of_scope": {},
+      "matched_campaigns": 362,
+      "unmatched_campaigns": 0
+    },
+    "historical_model_history": {
+      "rows_read": 1082,
+      "out_of_scope": {
+        "Gautam Buddha Nagar": 78,
+        "Ghaziabad": 80,
+        "Hapur": 80,
+        "Hardoi": 81,
+        "Jhansi": 80,
+        "Kanpur Dehat": 79,
+        "Lalitpur": 80,
+        "Lucknow": 82,
+        "Unnao": 80
+      },
+      "matched_campaigns": 362,
+      "unmatched_campaigns": 0
+    },
+    "mf_rainfall_2023": {
+      "months_available": 48,
+      "campaign_matches": 16,
+      "note": "Only 2023 monthly rainfall; Shamli absent; no historical rainfall series in repo"
+    },
+    "deformation": {
+      "input_path": null,
+      "rows_read": 0,
+      "matched": 0,
+      "status": "NOT_AVAILABLE"
+    }
+  },
+  "mf_vs_history_share_agreement": {
+    "paired_campaigns": 362,
+    "max_abs_diff_pp": 0.0046,
+    "p95_abs_diff_pp": 0.0033,
+    "count_gt_1pp": 0
+  },
+  "missingness": {
+    "join_id": 0,
+    "district": 0,
+    "district_role": 0,
+    "year": 0,
+    "season_code": 0,
+    "season": 0,
+    "campaign_date": 0,
+    "mf_share_pct": 0,
+    "mf_locations": 0,
+    "mf_record_id_share": 0,
+    "mf_record_id_count": 0,
+    "history_share_pct": 0,
+    "history_locations": 0,
+    "history_measurements": 0,
+    "share_difference_pp": 0,
+    "rainfall_month": 0,
+    "rainfall_monthly_mm": 346,
+    "rain_record_id": 346,
+    "deformation_observation_id": 362,
+    "deformation_value": 362,
+    "deformation_unit": 362,
+    "deformation_quality_flag": 362,
+    "deformation_status": 0,
+    "join_notes": 16
+  },
+  "claim_boundary": "Exploratory ground-reference join only. No deformation observations, groundwater-stress association, validation or risk prediction is claimed."
+}

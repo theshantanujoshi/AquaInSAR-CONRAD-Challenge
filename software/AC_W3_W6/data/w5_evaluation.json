@@ -1,0 +1,262 @@
+{
+  "evaluation_design": {
+    "object": "W4 groundwater-only seasonal district deep-share baseline",
+    "sample_size": 126,
+    "split": "chronological: fit through 2021, holdout 2022-2024; plus 14-case forward pre-monsoon 2024",
+    "horizon": "one CGWB survey campaign ahead",
+    "target": "share of sampled locations >=20 m bgl (percentage points)",
+    "labels_available": "continuous district-campaign deep share only; no well-failure or risk-class labels",
+    "no_shuffled_split": true
+  },
+  "continuous_performance": {
+    "seasonal_baseline": {
+      "n": 126,
+      "mae": 8.3178,
+      "rmse": 17.0203,
+      "bias_signed": -0.0943,
+      "median_abs_error": 1.0357,
+      "p90_abs_error": 26.6667,
+      "p95_abs_error": 35.0,
+      "max_abs_error": 100.0
+    },
+    "carry_forward": {
+      "n": 126,
+      "mae": 8.4625,
+      "rmse": 18.7052,
+      "bias_signed": -0.4625,
+      "median_abs_error": 0.0,
+      "p90_abs_error": 30.0,
+      "p95_abs_error": 50.0,
+      "max_abs_error": 100.0
+    },
+    "mae_bootstrap_95ci_pp": [
+      5.8356,
+      11.154
+    ],
+    "paired_abs_error_diff_bootstrap_95ci_pp": [
+      -1.2769,
+      0.9506
+    ]
+  },
+  "error_modes": {
+    "by_district_mae_pp": {
+      "Baghpat": 13.8889,
+      "Gautam Buddha Nagar": 10.8333,
+      "Ghaziabad": 24.4444,
+      "Hapur": 21.2963,
+      "Hardoi": 0.0,
+      "Jhansi": 2.7169,
+      "Kanpur Dehat": 6.2593,
+      "Lalitpur": 0.0,
+      "Lucknow": 2.4338,
+      "Meerut": 7.5066,
+      "Muzaffarnagar": 6.5079,
+      "Saharanpur": 0.0056,
+      "Shamli": 20.5556,
+      "Unnao": 0.0
+    },
+    "by_campaign_mae_pp": {
+      "2022-August": 4.0272,
+      "2022-January": 4.1502,
+      "2022-Post-monsoon": 7.6498,
+      "2022-Pre-monsoon": 5.4768,
+      "2023-August": 13.0023,
+      "2023-January": 8.1692,
+      "2023-Post-monsoon": 9.3185,
+      "2023-Pre-monsoon": 16.3244,
+      "2024-January": 6.7417
+    },
+    "sample_size_slices": {
+      "locations_le_2": {
+        "n": 24,
+        "mae_pp": 20.9722
+      },
+      "locations_gt_2": {
+        "n": 102,
+        "mae_pp": 5.3402
+      }
+    },
+    "extreme_errors_gt_20pp": {
+      "count": 15,
+      "cases": [
+        {
+          "district": "Baghpat",
+          "year": 2023,
+          "season": "January",
+          "locations": 10,
+          "actual": 40.0,
+          "estimate": 100.0,
+          "error_pp": -60.0
+        },
+        {
+          "district": "Baghpat",
+          "year": 2023,
+          "season": "August",
+          "locations": 7,
+          "actual": 28.571428571428573,
+          "estimate": 65.0,
+          "error_pp": -36.43
+        },
+        {
+          "district": "Gautam Buddha Nagar",
+          "year": 2022,
+          "season": "Post-monsoon",
+          "locations": 5,
+          "actual": 40.0,
+          "estimate": 60.67,
+          "error_pp": -20.67
+        },
+        {
+          "district": "Ghaziabad",
+          "year": 2022,
+          "season": "Post-monsoon",
+          "locations": 1,
+          "actual": 100.0,
+          "estimate": 50.0,
+          "error_pp": 50.0
+        },
+        {
+          "district": "Ghaziabad",
+          "year": 2023,
+          "season": "January",
+          "locations": 2,
+          "actual": 50.0,
+          "estimate": 85.0,
+          "error_pp": -35.0
+        },
+        {
+          "district": "Ghaziabad",
+          "year": 2023,
+          "season": "Pre-monsoon",
+          "locations": 1,
+          "actual": 100.0,
+          "estimate": 50.0,
+          "error_pp": 50.0
+        },
+        {
+          "district": "Ghaziabad",
+          "year": 2023,
+          "season": "August",
+          "locations": 2,
+          "actual": 50.0,
+          "estimate": 85.0,
+          "error_pp": -35.0
+        },
+        {
+          "district": "Ghaziabad",
+          "year": 2023,
+          "season": "Post-monsoon",
+          "locations": 1,
+          "actual": 100.0,
+          "estimate": 65.0,
+          "error_pp": 35.0
+        },
+        {
+          "district": "Hapur",
+          "year": 2022,
+          "season": "January",
+          "locations": 4,
+          "actual": 0.0,
+          "estimate": 35.0,
+          "error_pp": -35.0
+        },
+        {
+          "district": "Hapur",
+          "year": 2023,
+          "season": "Pre-monsoon",
+          "locations": 3,
+          "actual": 33.333333333333336,
+          "estimate": 0.0,
+          "error_pp": 33.33
+        },
+        {
+          "district": "Hapur",
+          "year": 2023,
+          "season": "August",
+          "locations": 2,
+          "actual": 0.0,
+          "estimate": 23.33,
+          "error_pp": -23.33
+        },
+        {
+          "district": "Hapur",
+          "year": 2023,
+          "season": "Post-monsoon",
+          "locations": 2,
+          "actual": 50.0,
+          "estimate": 0.0,
+          "error_pp": 50.0
+        },
+        {
+          "district": "Hapur",
+          "year": 2024,
+          "season": "January",
+          "locations": 2,
+          "actual": 0.0,
+          "estimate": 35.0,
+          "error_pp": -35.0
+        },
+        {
+          "district": "Shamli",
+          "year": 2023,
+          "season": "Pre-monsoon",
+          "locations": 1,
+          "actual": 100.0,
+          "estimate": 0.0,
+          "error_pp": 100.0
+        },
+        {
+          "district": "Shamli",
+          "year": 2023,
+          "season": "August",
+          "locations": 1,
+          "actual": 100.0,
+          "estimate": 70.0,
+          "error_pp": 30.0
+        }
+      ],
+      "mae_excluding_extreme_pp": 3.7773,
+      "note": "Extreme cases are retained in headline metrics; the trimmed value is diagnostic only."
+    }
+  },
+  "exploratory_threshold_diagnostic": {
+    "status": "EXPLORATORY_ONLY_NOT_A_VALIDATED_CLASSIFIER",
+    "definition": "predicted/observed deep share >= 50% labelled positive",
+    "seasonal_baseline": {
+      "threshold_pp": 50.0,
+      "tp": 16,
+      "fp": 5,
+      "fn": 4,
+      "tn": 101,
+      "n": 126,
+      "precision": 0.7619,
+      "recall": 0.8,
+      "false_positive_rate": 0.0472
+    },
+    "carry_forward": {
+      "threshold_pp": 50.0,
+      "tp": 16,
+      "fp": 6,
+      "fn": 4,
+      "tn": 100,
+      "n": 126,
+      "precision": 0.7273,
+      "recall": 0.8,
+      "false_positive_rate": 0.0566
+    },
+    "warning_lead_time": "NOT_ESTIMABLE: no well-failure event dates or event definitions exist"
+  },
+  "uncertainty_summary": [
+    "Bootstrap 95% CI of holdout MAE quantifies sampling variability on this fixed holdout, not prospective uncertainty.",
+    "District and campaign MAE ranges show uneven coverage; some district-campaigns have 1-2 sampled locations.",
+    "The 50% threshold is a post-hoc descriptive cut of a continuous deep-share estimate, not an approved alert rule.",
+    "Telemetry sign convention and measurement datum remain provisional (reports/phase3_assumptions.md)."
+  ],
+  "verdict": {
+    "risk_classification_justified": false,
+    "forecasting_justified": false,
+    "operational_alert_justified": false,
+    "retained_output": "exploratory groundwater-only seasonal district baseline with uncertainty and coverage masks",
+    "reason": "No paired InSAR deformation data, no station-level ground reference, no failure labels and no independent displacement validation."
+  }
+}

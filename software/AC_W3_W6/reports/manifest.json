@@ -1,0 +1,108 @@
+{
+  "package": "software/AC_W3_W6",
+  "version": "1.0.0",
+  "frozen_utc": "2026-12-30T16:26:41.739769Z",
+  "python_version": "3.13.5",
+  "owner": "AC (Aishwary)",
+  "status": "FROZEN_DRAFT_PENDING_REVIEW",
+  "config": {
+    "spatial_join": "exact district name (no boundary geometry or station coordinates)",
+    "temporal_join": "exact campaign date for reference series; +/-15 days for optional deformation",
+    "baseline": "pooled seasonal weights from software/historical_model/train.py fitted through 2021",
+    "holdout": "2022-2024 chronological campaigns (126) plus pre-monsoon 2024 (14)",
+    "threshold_diagnostic_pp": 50.0,
+    "deformation_inputs": "NOT_AVAILABLE"
+  },
+  "inputs": {
+    "mf_reference_series": {
+      "path": "deliverables\\week-03\\mf\\data\\AQS-W03-MF-reference-series.v1.0.0.csv",
+      "sha256": "6f703ec77a98b5d3140b437a5db3d40331d96437bfa9426dea80860da7d278c5"
+    },
+    "mf_groundwater_clean": {
+      "path": "deliverables\\week-03\\mf\\data\\AQS-W03-MF-groundwater-clean.v1.0.0.csv",
+      "sha256": "da069ca186c6ef6c8e62dd721e3ffa83b893c8bca5e757f0f756e64e4930ebad"
+    },
+    "mf_rainfall_clean": {
+      "path": "deliverables\\week-03\\mf\\data\\AQS-W03-MF-rainfall-clean.v1.0.0.csv",
+      "sha256": "41392a0d26f9c526bc50bf1b505aac14e47fcf10fd2c5e11ecee867be5481075"
+    },
+    "historical_model_history": {
+      "path": "software\\historical_model\\history.csv",
+      "sha256": "68a3c1b87817c6bad0cc51c9bf300c51a5c2197ce2eca3728ed5b2dcd48cecae"
+    },
+    "historical_model_evaluation": {
+      "path": "software\\historical_model\\evaluation.json",
+      "sha256": "8956117d103f7f1ec3383a8c461a66714f08d0c1e52742cf9259749ac2ce84a5"
+    },
+    "historical_model_train": {
+      "path": "software\\historical_model\\train.py",
+      "sha256": "869d92b1a1114c375b2137fa93cb0bad7cc7b4bb28f5c17cab91b7b006f933bf"
+    },
+    "w2_contract": {
+      "path": "software\\AquaInSAR_W2\\contracts\\AquaInSAR_Data_Contract_v1.0.0.json",
+      "sha256": "3cc15cc32f19eafb01abd6cd0d3cf2ae4f3db0beb7efc5d6dc621aaf50feb8a4"
+    },
+    "phase1_audit": {
+      "path": "reports\\phase1_audit.md",
+      "sha256": "a9faffe29437b35df78917e6fe4ecaf503ee3e82ffc164701bad832d9508a894"
+    },
+    "phase3_modeling_report": {
+      "path": "reports\\phase3_modeling_report.md",
+      "sha256": "470a79dbf1287116fde5a7126a099e6a9aa9c5c763291f961e03a27fa1f382a0"
+    },
+    "phase3_assumptions": {
+      "path": "reports\\phase3_assumptions.md",
+      "sha256": "d4e18cbf3cedcf4a3d133f6ca04f392ad78c7da3e907fdcf3e38eee8b9a8d2a5"
+    },
+    "__init__.py": {
+      "path": "software\\AC_W3_W6\\src\\ac_w3_w6\\__init__.py",
+      "sha256": "84706d591b1bf2b7bf203696e69cebccb53decaa5039fa87063ef38cb526d2ae"
+    },
+    "common.py": {
+      "path": "software\\AC_W3_W6\\src\\ac_w3_w6\\common.py",
+      "sha256": "284f31864980e6c0ff0d9d3abe877b593fe7c7cec6680b1c903e5216d91117cc"
+    },
+    "w3_join.py": {
+      "path": "software\\AC_W3_W6\\src\\ac_w3_w6\\w3_join.py",
+      "sha256": "3a38d48a104745322e120b0a795bb0adc2f8747954b3bed167411d767df8bca7"
+    },
+    "w4_baseline.py": {
+      "path": "software\\AC_W3_W6\\src\\ac_w3_w6\\w4_baseline.py",
+      "sha256": "9e3ac4fbf7a9ba43e7e5921857e5ff58aa43c20a3df102d7521c85dd4e9ab879"
+    },
+    "w5_evaluate.py": {
+      "path": "software\\AC_W3_W6\\src\\ac_w3_w6\\w5_evaluate.py",
+      "sha256": "434fe12f8b5c91a804729de7d5daddaaaca25d5b64634295e3fd137f2e7ce082"
+    },
+    "w6_freeze.py": {
+      "path": "software\\AC_W3_W6\\src\\ac_w3_w6\\w6_freeze.py",
+      "sha256": "51fc31a6e88ab23afd50af0bbe6b17e6561624bc9994080949ffbe257dfca05d"
+    }
+  },
+  "outputs": {
+    "output_layer": {
+      "path": "software\\AC_W3_W6\\data\\w6_output_layer.csv",
+      "rows": 140,
+      "sha256": "3768fd48a9877b3b537bdd6058409387c8205e32f56b561e479b7b142dcc2a4a"
+    },
+    "w3_join_coverage": {
+      "path": "software/AC_W3_W6/data/w3_join_coverage.json",
+      "sha256": "ddd8338d70b7d641b9c28e2e47f8c69fc38cfc67d9474353c171db6f5423ff77"
+    },
+    "w4_baseline_results": {
+      "path": "software/AC_W3_W6/data/w4_baseline_results.json",
+      "sha256": "1c6b1a71c86a351bc9ee64f574095a29f2e1db8a90450574dd074b8fcff9772f"
+    },
+    "w5_evaluation": {
+      "path": "software/AC_W3_W6/data/w5_evaluation.json",
+      "sha256": "49e871d0b63b8f5293e500d557990e49bbbf47b58ee0cc1dc1af9cd434b9cf19"
+    }
+  },
+  "claims": {
+    "claim_level": "Observed/Associated exploratory benchmark only",
+    "predictive_model_justified": false,
+    "risk_classification_justified": false,
+    "operational_warning_justified": false,
+    "deformation_association_tested": false
+  }
+}

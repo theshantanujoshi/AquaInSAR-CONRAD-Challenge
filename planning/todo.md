@@ -31,7 +31,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 - [x] AQS-W03-SJ — Feasibility gate and blocker actions (SJ) — **Completed** · [Deliverable](../deliverables/week-03/AQS-W03-SJ-feasibility-gate.md)
 - [ ] AQS-W03-MF - Clean reference records and hydrogeology note (MF) - **In Review** · [package](../deliverables/week-03/mf/AQS-W03-MF-clean-reference-records.md) — provisional C1 alignment; C1-A/C1-D still open
 - [ ] AQS-W03-AV — First deformation result or documented feasibility report (SJ)
-- [ ] AQS-W03-AC — Exploratory joined-data workflow (AC)
+- [ ] AQS-W03-AC — Exploratory joined-data workflow (AC) — **In Review** · [join report](../software/AC_W3_W6/reports/W3_Join_Quality_Report.md)
 - [ ] AQS-W03-AP — Dashboard shell with provenance and uncertainty panel (AP)
 
 ## Week 4 — Dec 14–20
@@ -39,7 +39,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 - [ ] AQS-W04-SJ — Claim/evidence review and approved prototype scope (SJ)
 - [ ] AQS-W04-MF — Satellite-to-ground validation protocol (MF)
 - [ ] AQS-W04-AV — Expanded processing and quality-controlled products (SJ)
-- [ ] AQS-W04-AC — Simple baseline and model/no-model decision (AC)
+- [ ] AQS-W04-AC — Simple baseline and model/no-model decision (AC) — **In Review** · [baseline report](../software/AC_W3_W6/reports/W4_Baseline_and_Model_Decision.md)
 - [ ] AQS-W04-AP — First research layer integrated in dashboard (AP)
 
 ## Week 5 — Dec 21–27
@@ -47,7 +47,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 - [ ] AQS-W05-SJ — Evidence/integration review and closure actions (SJ)
 - [ ] AQS-W05-MF — Satellite-to-ground comparison report (MF)
 - [ ] AQS-W05-AV — Reproducible processing run and QA outputs (SJ)
-- [ ] AQS-W05-AC — Risk-indicator/model evaluation and uncertainty report (AC)
+- [ ] AQS-W05-AC — Risk-indicator/model evaluation and uncertainty report (AC) — **In Review** · [evaluation report](../software/AC_W3_W6/reports/W5_Evaluation_and_Uncertainty.md)
 - [ ] AQS-W05-AP — User discovery report and alert-flow prototype (AP)
 
 ## Week 6 — Dec 28–Jan 3
@@ -55,7 +55,7 @@ MF selection-neutral package is also In Review; district aggregates do not close
 - [ ] AQS-W06-SJ — End-to-end review and approved claims/narrative (SJ)
 - [ ] AQS-W06-MF — Final hydrogeology and validation report (MF)
 - [ ] AQS-W06-AV — Reproducible pipeline and deformation products packaged (SJ)
-- [ ] AQS-W06-AC — Frozen justified indicator and evaluation package (AC)
+- [ ] AQS-W06-AC — Frozen justified indicator and evaluation package (AC) — **In Review** · [frozen package](../software/AC_W3_W6/reports/W6_Frozen_Package.md)
 - [ ] AQS-W06-AP — Integrated dashboard demo and venture assumptions (AP)
 
 ## Week 7 — Jan 4–7
